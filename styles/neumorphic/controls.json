@@ -1,38 +1,72 @@
 {
-  "$comment": "Come lo stile Neumorphic disegna ogni controllo semantico. 'map' = default dello stile; una composizione di card può scegliere un'altra parte dello stile se lo motiva nella sua specifica. Le parti sono esclusive dello stile (styles/neumorphic/parts/).",
+  "$comment": "How the Neumorphic style draws each semantic control. 'map' = the style's default; a card composition may choose another part of the style if its spec gives the reason. Parts are exclusive to the style (styles/neumorphic/parts/).",
   "style": "neumorphic",
   "parts": {
-    "key":         "tasto estruso che si preme, icona arancione quando ON",
-    "pill":        "pozzetto con testo di stato",
-    "hero":        "lettura grande, peso bold",
-    "track":       "pozzetto con riempimento sfumato",
-    "dots":        "fila di tasti piccoli, uno per passo (passi discreti pochi)",
-    "arc":         "arco trascinabile per obiettivi e modalità",
-    "segment":     "pill segmentata, un segmento per opzione",
-    "stepper":     "due tasti piccoli − / + con lettura",
-    "swatch-row":  "fila di campioni colore estrusi",
-    "sparkline":   "linea ink-muted in un pozzetto",
-    "chip":        "pill rialzata",
-    "log":         "elenco in un pozzetto",
-    "key-row":     "fila di tasti estrusi",
-    "frame":       "riquadro incassato per immagini e stream",
-    "keypad":      "tastierino a tasti estrusi"
+    "key": "extruded key that presses in, orange icon when ON",
+    "pill": "well with state text",
+    "hero": "large reading, bold weight",
+    "track": "well with gradient fill",
+    "dots": "row of small keys, one per step (few discrete steps)",
+    "arc": "draggable arc for targets and modes",
+    "segment": "segmented pill, one segment per option",
+    "stepper": "two small − / + keys with a reading",
+    "swatch-row": "row of extruded colour swatches",
+    "sparkline": "ink-muted line in a well",
+    "chip": "raised pill",
+    "log": "list in a well",
+    "key-row": "row of extruded keys",
+    "frame": "recessed frame for images and streams",
+    "keypad": "keypad with extruded keys"
   },
   "map": {
-    "toggle":      { "default": "key" },
-    "state":       { "default": "pill" },
-    "reading":     { "default": "hero" },
-    "level":       { "continuous": "track", "discrete-few": "dots", "discrete-many": "track" },
-    "setpoint":    { "default": "arc" },
-    "mode-select": { "few": "arc", "many": "segment" },
-    "action":      { "default": "key", "primary": "key" },
-    "duration":    { "default": "stepper" },
-    "color":       { "default": "swatch-row" },
-    "trend":       { "default": "sparkline" },
-    "summary":     { "default": "chip" },
-    "events":      { "default": "log" },
-    "transport":   { "default": "key-row" },
-    "media-frame": { "default": "frame" },
-    "keypad":      { "default": "keypad" }
+    "toggle": {
+      "default": "key"
+    },
+    "state": {
+      "default": "pill"
+    },
+    "reading": {
+      "default": "hero"
+    },
+    "level": {
+      "continuous": "track",
+      "discrete-few": "dots",
+      "discrete-many": "track"
+    },
+    "setpoint": {
+      "default": "arc"
+    },
+    "mode-select": {
+      "few": "arc",
+      "many": "segment"
+    },
+    "action": {
+      "default": "key",
+      "primary": "key"
+    },
+    "duration": {
+      "default": "stepper"
+    },
+    "color": {
+      "default": "swatch-row"
+    },
+    "trend": {
+      "default": "sparkline"
+    },
+    "summary": {
+      "default": "chip"
+    },
+    "events": {
+      "default": "log"
+    },
+    "transport": {
+      "default": "key-row"
+    },
+    "media-frame": {
+      "default": "frame"
+    },
+    "keypad": {
+      "default": "keypad"
+    }
   }
 }

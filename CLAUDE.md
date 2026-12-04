@@ -1,92 +1,132 @@
-# Regole del progetto NH Cards
+# NH Cards — project rules
 
-## 0. Come lavora Claude in questo progetto
-1. All'inizio di ogni sessione Claude legge questo file, `STATO.md` e `CHECKLIST.md`, poi **propone** il passo successivo secondo `docs/04-procedura.md`, nel formato "Dove siamo / Fatto / Propongo / Ti serve / Gate".
-2. Claude non modifica file prima della risposta dell'utente alla proposta, non supera un gate senza un "ok" esplicito e non lavora su più di un elemento alla volta.
-3. A fine passo Claude aggiorna `STATO.md` (e `CHECKLIST.md` quando un gate è superato), fa il commit sul branch dell'elemento e propone il passo seguente.
-4. Il lavoro vive nel repository GitHub secondo `docs/05-github.md`: un branch per elemento, un commit per passo, pull request alla chiusura, **merge solo da parte del proprietario**.
+NH is a **full-screen Home Assistant panel** (primary) whose building blocks also ship as **Lovelace cards** (secondary). Both hosts share the same logic, compositions and skin (§13).
 
-Queste regole sono vincolanti per ogni modifica, fatta a mano o da Claude.
-Se una richiesta le contraddice, va segnalato prima di procedere, proponendo come restare conformi.
-I dettagli stanno in `docs/`; qui c'è ciò che non si discute.
+## 0. How Claude works in this project
+1. At the start of every session Claude reads this file, `STATUS.md` and `CHECKLIST.md`, then **proposes** the next step following `docs/04-procedure.md`, in the format "Where we are / Done / I propose / Need from you / Gate".
+2. Claude does not change files before the owner answers the proposal, does not pass a gate without an explicit "ok", and never works on more than one element at a time.
+3. At the end of each step Claude updates `STATUS.md` (and `CHECKLIST.md` when a gate is passed), commits on the element's branch and proposes the next step.
+4. The work lives in the GitHub repository according to `docs/05-github.md`: one branch per element, one commit per step, a pull request at closing, **merge by the owner only**.
 
-## 1. Tre strati: logica, composizione, pelle
-| Strato | Decide | Dove | Quante volte |
+These rules bind every change, made by hand or by Claude.
+If a request contradicts them, say so before proceeding and propose how to stay compliant.
+Details live in `docs/`; this file holds what is not up for debate.
+
+## 1. Three layers: logic, composition, skin
+| Layer | Decides | Where | How many |
 |---|---|---|---|
-| **Logica** | entità, config, stati, azioni, view-model fatto di **controlli semantici** | `src/cards/<card>/logic.ts` | una per card |
-| **Composizione** | quali parti, dove, come cambiano per taglia; quale parte disegna ogni controllo | `styles/<stile>/cards/<card>.ts` | una per card **per stile** |
-| **Pelle** | colori, ombre, raggi, tipografia, misure | `styles/<stile>/tokens.json` + `parts.css` | una per stile |
+| **Logic** | entities, config, states, actions, a view-model made of **semantic controls** | `src/cards/<card>/logic.ts` | one per card |
+| **Composition** | which parts, where, how they change by size; which part draws each control | `styles/<style>/cards/<card>.ts` | one per card **per style** |
+| **Skin** | colours, shadows, radii, typography, sizes | `styles/<style>/tokens.json` + `parts.css` | one per style |
 
-1. La logica non conosce gli stili: vietato `if (stile === …)` in `src/`. Ogni differenza tra stili vive nella cartella dello stile.
-2. La composizione usa **solo** il view-model della card e le parti del proprio stile. Non chiama servizi HA, non legge `hass` direttamente.
-3. Colori, ombre, raggi, font e dimensioni letterali sono vietati in `src/` e nelle composizioni: solo `var(--nh-…)` e layout strutturale.
-4. Lo stile si sceglie con `material: <stile>`; la config YAML di una card è **identica in ogni stile**.
+1. Logic knows nothing about styles: `if (style === …)` is forbidden in `src/`. Every difference between styles lives in the style's folder.
+2. A composition uses **only** the card's view-model and the parts of its own style. It does not call HA services and does not read `hass` directly.
+3. Literal colours, shadows, radii, fonts and sizes are forbidden in `src/` and in compositions: only `var(--nh-…)` and structural layout.
+4. The style is chosen with `material: <style>`; a card's YAML config is **identical in every style the card exists in** (§12).
+5. Logic, controls, compositions and skin are **host-independent**: `src/cards/`, `src/controls/` and `src/panel/` import nothing from Lovelace or from HA's frontend; they work from a minimal HA state interface. Only `hosts/` knows where it is mounted.
 
-## 2. Contratto dei token (la pelle)
-1. Ogni stile fornisce **tutte** le chiavi di `tokens/contract.json`, in chiaro e scuro dove richiesto. `scripts/build-tokens.mjs` deve passare.
-2. I nomi sono **semantici** (`surface`, `elevation-pressed`), mai propri di uno stile. La corrispondenza con il Design System sta in `styles/<stile>/SOURCE.md`.
-3. Un token nuovo entra nel contratto solo se ha un valore sensato in **ogni** stile esistente.
+## 2. Token contract (the skin)
+1. Every style provides **all** keys of `tokens/contract.json`, in light and dark where required. `scripts/build-tokens.mjs` must pass.
+2. Names are **semantic** (`surface`, `elevation-pressed`), never specific to one style. The mapping to the Design System lives in `styles/<style>/SOURCE.md`.
+3. A new token enters the contract only if it has a sensible value in **every** existing style.
+4. Every style also ships a **Home Assistant theme**, `styles/<style>/theme.yaml`, generated from its tokens through `tokens/ha-theme-map.json` and never edited by hand. It gives HA's own UI (sidebar, dialogs, native cards) the style's colours, radii, shadows and font — not its layout or parts — and sets `nh-material`.
+5. The active style is resolved in this order: the card's `material` → the panel layout's `material` → the HA theme's `nh-material` → the first style in `styles/`.
 
-## 3. Controlli semantici e parti
-1. Il view-model di ogni card è fatto di controlli presi da `controls/vocabulary.json` (`toggle`, `level`, `setpoint`, `mode-select`…). La logica dice **cosa** si controlla, mai **come** si disegna.
-2. Ogni controllo espone tutti i campi del vocabolario (gamma, passi, etichette, opzioni), così ogni stile ha ciò che serve per qualunque rappresentazione.
-3. Ogni stile dichiara le sue **parti** e la mappa **controllo → parte** in `styles/<stile>/controls.json` (es. `mode-select` → manopola in Rams, arco in Neumorphic; `level` a pochi passi → scala in Rams, fila di tasti in Neumorphic).
-4. **Completezza:** ogni stile mappa ogni controllo e ogni suo caso (`continuous`, `discrete-few`…). Lo script lo verifica.
-5. La mappa è il **default** dello stile. Una composizione può usare un'altra parte dello stesso stile per un controllo, se la scelta è scritta nella specifica della card.
-6. Un controllo nuovo entra nel vocabolario solo insieme alla sua mappa in **ogni** stile. Una parte nuova di uno stile si aggiunge a `controls.json`, `parts.css` e al Design System nella stessa modifica.
+## 3. Semantic controls and parts
+1. Every card's view-model is made of controls from `controls/vocabulary.json` (`toggle`, `level`, `setpoint`, `mode-select`…). Logic says **what** is controlled, never **how** it is drawn.
+2. Every control exposes all the fields of the vocabulary (range, steps, labels, options), so every style has what it needs for any representation.
+3. Every style declares its **parts** and the **control → part** map in `styles/<style>/controls.json` (e.g. `mode-select` → knob in Rams, arc in Neumorphic; `level` with few steps → scale in Rams, row of keys in Neumorphic).
+4. **Completeness:** every style maps every control and every case (`continuous`, `discrete-few`…). The script checks it.
+5. The map is the style's **default**. A composition may use another part of the same style for a control if the choice is written in the card's spec.
+6. A new control enters the vocabulary only together with its mapping in **every** style. A new part of a style is added to `controls.json`, `parts.css` and the Design System in the same change.
 
-## 4. Mockup in Claude Design
-1. Ogni stile ha **il suo Design System** e la sua **tela di mockup**.
-2. Il mockup di una card in uno stile **è** la sua composizione: usa solo le classi `nh-*` delle parti dello stile e i suoi `tokens.css` e `parts.css`. CSS ad hoc solo per disporre l'artboard.
-3. Ogni card si disegna prima di scriverla, per **ogni stile attivo**, in tutti gli stati (**spenta, accesa, in attesa, non disponibile, errore**), nelle taglie **S, M, L**, in **chiaro e scuro**, e in tutti i casi dei controlli che usa (es. 3 velocità e 100 velocità).
-4. Se un mockup richiede una parte che lo stile non ha, la si aggiunge allo stile (regola 3.6), non la si inventa nel mockup.
+## 4. Mockups in Claude Design
+1. Every style has **its own Design System** and its own **mockup canvas**.
+2. A card's mockup in a style **is** its composition: it uses only the style's `nh-*` part classes and its `tokens.css` and `parts.css`. Ad-hoc CSS only to lay out the artboard.
+3. Every card is drawn before it is written, for **every active style**, in all states (**off, on, pending, unavailable, error**), in sizes **S, M, L**, in **light and dark**, and in every case of the controls it uses (e.g. 3 speeds and 100 speeds).
+4. If a mockup needs a part the style lacks, the part is added to the style (rule 3.6), not invented in the mockup.
 
-## 5. Fonti di verità
-| Cosa | Fonte di verità | Copie |
+## 5. Sources of truth
+| What | Source of truth | Copies |
 |---|---|---|
-| Valori dei token di uno stile | Design System dello stile | `styles/<stile>/tokens.json` |
-| Contratto token, vocabolario controlli | `tokens/contract.json`, `controls/vocabulary.json` | sezione "Mapping to Lovelace" di ogni Design System |
-| Parti e mappa di uno stile | `styles/<stile>/controls.json` + `parts.css` | componenti del Design System |
-| Composizione di una card in uno stile | mockup approvato sulla tela dello stile | `styles/<stile>/cards/<card>.ts` |
-| Logica, config, azioni | `src/` | — |
+| Token values of a style | The style's Design System | `styles/<style>/tokens.json` → generated `tokens.css` and `theme.yaml` |
+| Token contract, control vocabulary | `tokens/contract.json`, `controls/vocabulary.json` | "Mapping to Lovelace" section of every Design System |
+| Parts and map of a style | `styles/<style>/controls.json` + `parts.css` | Design System components |
+| A card's composition in a style | Approved mockup on the style's canvas | `styles/<style>/cards/<card>.ts` |
+| Logic, config, actions | `src/` | — |
+| Panel layout (views, slots, conditions) | the layout file (`nh-layout.yaml`) | — |
 
-Un cambio a una fonte di verità si propaga alle copie **nella stessa modifica**.
+A change to a source of truth propagates to its copies **in the same change**.
 
-## 6. Contratto delle card
-1. La card (`custom:nh-<nome>`) estende `BaseCard`: config comune (`entity`/`entities`, `name`, `icon`, `size`, `material`, `tap_action`, `hold_action`, `double_tap_action`, `confirm`), validazione con schema, `watched()`, stati comuni (**unavailable, pending, error** con isolamento degli errori), `getGridOptions()` S/M/L, `getStubConfig()`, editor generato dallo schema.
-2. `logic.ts` produce il view-model; `BaseCard` sceglie la composizione dello stile attivo e gliela passa. Se uno stile non ha la composizione di una card, la card mostra lo stato **error** con il messaggio "composizione mancante per <stile>": nessun ripiego silenzioso su un altro stile.
-3. Registrazione con `define()` (controllo `customElements.get`), tag `nh-<nome>`, parti `nh-<stile>-<parte>` se sono custom element.
+## 6. Card contract
+1. Every card is one custom element `nh-<name>` that works on its own given `hass` and its config; the panel places it in its layout, and the Lovelace adapter (`custom:nh-<name>`, `BaseCard`) adds the Lovelace API. Common config (`entity`/`entities`, `name`, `icon`, `size`, `material`, `tap_action`, `hold_action`, `double_tap_action`, `confirm`), schema validation, `watched()`, common states (**unavailable, pending, error** with error isolation), `getGridOptions()` S/M/L, `getStubConfig()`, editor generated from the schema.
+2. `logic.ts` produces the view-model; the card element picks the composition of the active style and passes it the view-model. If the card is not available for the active style (`catalog.json`), it shows the **error** state with "card not available for <style>"; if it is available but the composition is missing, "composition missing for <style>". Never a silent fallback to another style.
+3. Registration through `define()` (checks `customElements.get`), tag `nh-<name>`, parts `nh-<style>-<part>` when they are custom elements.
 
-## 7. Azioni e sicurezza
-1. Le azioni passano dall'evento nativo `hass-action`; i controlli chiamano solo le funzioni del view-model.
-2. **ConfirmGate obbligatoria** (hold-to-confirm o PIN, campo `confirm` del controllo) per serrature, allarme, cancelli, garage, `cover` esterne. Ogni stile deve rappresentarla.
-3. Nessun PIN in chiaro nella config. Il codice si chiede a runtime e va direttamente al servizio.
-4. Azioni sensibili per non admin tramite script che verificano `context.user_id`; nascondere una card non è una protezione.
+## 7. Actions and safety
+1. Actions go through HA's native `hass-action` event; controls only call view-model functions.
+2. **ConfirmGate is mandatory** (hold-to-confirm or PIN, the control's `confirm` field) for locks, alarm, gates, garage doors, outdoor `cover`s. Every style must represent it.
+3. No PIN in plain text in config. The code is asked at runtime and goes straight to the service.
+4. Sensitive actions for non-admins go through scripts that check `context.user_id`; hiding a card is not protection.
 
-## 8. Layout: lo fa Home Assistant
-1. Sezioni, griglia, viste e visibilità condizionale sono **native di HA**; vietate card contenitore che le replicano.
-2. Il contesto (fascia oraria, presenza, allarme) si esprime con condizioni di visibilità su entità.
+## 8. Layout
+1. **Lovelace host:** sections, grid, views and conditional visibility are **native to HA**; container cards that replicate them are forbidden.
+2. **Panel host:** NH's layout engine does it, driven by the layout file: views, slots, sizes and visibility conditions written in **HA's condition schema** (`state`, `numeric_state`, `user`, `screen`, `time`, `and`/`or`/`not`), so the same rules read the same in both hosts.
+3. In both hosts, context (time of day, presence, alarm) is expressed with conditions on entities, never with logic inside cards.
 
-## 9. Qualità
-1. **Accessibilità** in ogni composizione: contrasti da Design System, tocco ≥ 44px, focus visibile, ARIA coerente con il controllo (`aria-pressed`, `role="slider"`, `role="radiogroup"`…), `prefers-reduced-motion`.
-2. **Lingua**: UI in italiano prima, testi in file i18n; codice e commit in inglese.
-3. **Prestazioni**: niente polling; subscription WebSocket con disiscrizione.
-4. **Test**: la logica ha test sul view-model (tutti gli stati e i casi dei controlli); ogni composizione ha un test visivo per stile.
+## 9. Quality
+1. **Accessibility** in every composition: contrast as per Design System, touch targets ≥ 44px, visible focus, ARIA consistent with the control (`aria-pressed`, `role="slider"`, `role="radiogroup"`…), `prefers-reduced-motion`.
+2. **Languages**: the UI ships in **English, Italian, Spanish, German and French** (`i18n/<lang>.json`); the language follows the HA user, with English as fallback. Every UI text lives in the i18n files (never in templates) and must exist in **all five** languages; the script checks it. Code, identifiers, commits and documentation are in English.
+3. **Performance**: no polling; WebSocket subscriptions with unsubscribe.
+4. **Tests**: logic has view-model tests (all states and control cases); every composition has a visual test per style.
 
-## 10. Definition of Done di una card
-- [ ] specifica in `docs/specs/<card>.md`, con view-model e controlli usati;
-- [ ] mockup approvato per **ogni stile attivo** (stati × taglie × modi × casi);
-- [ ] parti necessarie presenti in ogni stile (`controls.json`, `parts.css`, Design System);
-- [ ] `logic.ts` con test verdi;
-- [ ] una composizione per **ogni stile attivo**, con test visivo;
-- [ ] `build-tokens` passa;
-- [ ] prova in HA superata in ogni stile, in chiaro e scuro;
-- [ ] **vetrina**: `showcase/<card>.html` per ogni stile, screenshot generati con `npm run screenshots`, riga della card nel README di ogni stile e nel confronto del README principale;
-- [ ] **esempio**: `examples/<card>.yaml` e sezione in `examples/dashboard-confronto.yaml`;
-- [ ] `CHECKLIST.md` e `STATO.md` aggiornati; pull request aperta e **fusa dal proprietario**.
+## 10. Definition of Done for a card
+- [ ] spec in `docs/specs/<card>.md`, with view-model and controls used;
+- [ ] the card's styles declared in `catalog.json` and in the spec;
+- [ ] mockup approved for **every style of the card** (states × sizes × modes × cases);
+- [ ] required parts present in every style (`controls.json`, `parts.css`, Design System);
+- [ ] `logic.ts` with green tests;
+- [ ] one composition for **every style of the card**, with a visual test;
+- [ ] all new texts present in the five languages (en, it, es, de, fr);
+- [ ] `build-tokens` passes;
+- [ ] HA test passed in **both hosts** (panel and Lovelace), in every style of the card, light and dark;
+- [ ] **showcase**: `showcase/<card>.html` for each style, screenshots generated with `npm run screenshots`, the card's row in every style README and in the comparison in the main README;
+- [ ] **example**: `examples/<card>.yaml` and a section in `examples/dashboard-comparison.yaml`;
+- [ ] `CHECKLIST.md` and `STATUS.md` updated; pull request opened and **merged by the owner**.
 
-## 11. Manutenzione
-1. Ogni modifica aggiorna `CHECKLIST.md` e `STATO.md`.
-2. Gli screenshot nel repository si generano solo con `scripts/screenshots.mjs`, mai a mano; solo combinazioni principali (taglia M; spenta, accesa, non disponibile; chiaro e scuro).
-3. Versioni semver; changelog; distribuzione via HACS.
-4. Nuovo stile: `docs/02-stili.md` § "Nuovo stile"; README di vetrina dello stile; colonne in checklist e nel confronto; poi una composizione per ogni card già chiusa.
+## 11. Maintenance
+1. Every change updates `CHECKLIST.md` and `STATUS.md`.
+2. Repository screenshots are generated only by `scripts/screenshots.mjs`, never by hand; main combinations only (size M; off, on, unavailable; light and dark).
+3. Semver versions; changelog; distribution via HACS.
+4. New style: `docs/02-styles.md` § "New style"; the style's showcase README; columns in the checklist and in the comparison; then a composition for every card already closed.
+
+## 12. Exclusive cards
+1. `catalog.json` says which styles each card exists in: `"*"` = all, a list = card **exclusive** to those styles. The script checks that every listed style exists.
+2. An exclusive card still has shared logic in `src/cards/<card>/`: extending it to another style only means adding mockup and composition (Path C from C.2) and updating `catalog.json`.
+3. An exclusive card speaks **only** its style's language: the style's tokens, parts and control map. A new part it needs enters the style in full (rule 3.6) and is reusable by every card of that style.
+4. Making a card exclusive is decided at step C.1, written in the spec with the reason, and approved at G1.
+5. Checklist and showcases show `—` for excluded styles; the comparison in the main README says "<style> only".
+
+## 13. Hosts: panel first, cards too
+1. **Panel host (primary):** a full-screen NH app registered as a Home Assistant panel by the custom integration `nh` (`custom_components/nh/`), which also serves the bundle and registers the Lovelace resource. `panel_custom` is acceptable only during development.
+2. **Lovelace host (secondary):** every card is also available as `custom:nh-<name>` for ordinary HA dashboards.
+3. **Panel elements** (navigation, header and status bar, views, room grid, sheets, wall-tablet mode) follow the three layers like cards: logic in `src/panel/`, one composition per style in `styles/<style>/panel/`, skin from the style's tokens. They are developed with Path C like cards.
+4. The panel's layout is **configuration, not code**: `nh-layout.yaml` describes views (home, rooms from HA areas and floors, security, energy…), slots with cards and sizes, and conditions (§8.2). A UI editor comes later; YAML first.
+5. Users and permissions are HA's: the panel shows what the HA user may see, and rule 7.4 still applies — hiding a view is not protection.
+6. Performance and fidelity are measured in both hosts (§14).
+
+## 14. Performance and fidelity
+1. Budgets, checked at the gates and measured on the **slowest real target: the wall tablet**, in both hosts:
+
+| Budget | Target | Checked at |
+|---|---|---|
+| Tap → visible feedback | < 100 ms, shown locally before HA confirms | G4 (tests) + G5 (device) |
+| Drag (slider, arc, knob) | 60 fps; the value follows the finger locally; service calls throttled | G5 (device) |
+| Unrelated state change | no re-render of the card (proven by a test) | G3 |
+| Bundle size | budget fixed at A.2, checked on every pull request | every PR |
+| Visual difference from the approved mockup | below the threshold fixed at G-B3 for the style | G4 |
+
+2. Animations use only `transform` and `opacity`; heavy blur and large shadows are measured on the tablet before they are approved at G-B3.
+3. **GlassHome benchmark:** GlassHome is installed temporarily as a Home Assistant add-on and compared side by side with NH on the wall tablet, with the same entities: once at G-A (baseline), and again after the first two cards are closed. Results go in `docs/benchmarks.md`.
+4. If NH is noticeably slower or less smooth than GlassHome, Claude stops and proposes the fix before starting another card.
+

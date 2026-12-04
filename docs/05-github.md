@@ -1,62 +1,64 @@
 # GitHub
 
-Il repository è la **fonte di verità** del progetto: regole, stato, codice, stili, vetrine.
-Le chat leggono e scrivono qui; i file caricati come conoscenza in un Project Claude sono solo copie di riserva.
+The repository is the project's **source of truth**: rules, status, code, styles, showcases.
+Chats read and write here; files uploaded as knowledge to a Claude Project are only backup copies.
 
 ## Repository
-- Privato sull'account del proprietario; diventa pubblico solo per la distribuzione via HACS, su decisione esplicita.
-- `main` è sempre funzionante: `build-tokens` verde, test verdi, screenshot aggiornati.
+- Private on the owner's account; it becomes public only for HACS distribution, by explicit decision.
+- `main` always works: `build-tokens` green, tests green, screenshots up to date, bundle within budget (CLAUDE.md §14).
 
-## Chi fa cosa
-| Azione | Chi |
+## Who does what
+| Action | Who |
 |---|---|
-| Branch, commit, push, apertura delle pull request | Claude |
-| Merge delle pull request in `main` | **solo il proprietario** — è l'ultimo gate di ogni elemento |
-| Release e tag | Claude propone, il proprietario approva |
+| Branches, commits, pushes, opening pull requests | Claude |
+| Merging pull requests into `main` | **the owner only** — it is the last gate of every element |
+| Releases and tags | Claude proposes, the owner approves |
 
-Claude non fa mai push diretto su `main`, non forza (`--force`) e non riscrive la storia.
+Claude never pushes directly to `main`, never forces (`--force`) and never rewrites history.
 
-## Branch
-Un branch per elemento della procedura:
+## Branches
+One branch per element of the procedure:
 
-| Lavoro | Branch |
+| Work | Branch |
 |---|---|
-| Percorso A | `setup` |
-| Percorso B | `style/<stile>` |
-| Percorso C | `card/<card>` |
-| Correzione | `fix/<descrizione-breve>` |
-| Regole e metodo | `method/<descrizione-breve>` |
+| Path A | `setup` |
+| Path B | `style/<style>` |
+| Path C | `card/<card>` |
+| Fix | `fix/<short-description>` |
+| Rules and method | `method/<short-description>` |
 
-Un solo branch di lavoro aperto alla volta, coerente con "un elemento alla volta" (CLAUDE.md §0).
+Only one working branch open at a time, consistent with "one element at a time" (CLAUDE.md §0).
 
-## Commit
-- Uno per passo chiuso, in inglese, con il passo nel messaggio: `card/fan: C.2 mockups approved (rams, neumorphic)`.
-- `STATO.md` aggiornato nello stesso commit.
-- Prima di ogni commit: `npm run tokens`; prima di ogni pull request: `npm run check` (token + screenshot) e i test.
+## Commits
+- One per closed step, in English, with the step in the message: `card/fan: C.2 mockups approved (rams, neumorphic)`.
+- `STATUS.md` updated in the same commit.
+- Before every commit: `npm run tokens`; before every pull request: `npm run check` (tokens + screenshots) and the tests.
 
-## Pull request (passo C.7, B.6, A.4)
-Claude apre la PR con:
-1. **Cosa:** l'elemento e il percorso.
-2. **Gate superati:** con data (G1…G5 o G-A, G-B1…G-B3).
-3. **Vetrina:** gli screenshot nuovi o cambiati, visibili nella PR, uno per stile.
-4. **Esempi:** il file `examples/<card>.yaml`.
-5. **Checklist:** le righe di `CHECKLIST.md` spuntate.
+## Pull requests (steps C.7, B.6, A.4)
+Claude opens the PR with:
+1. **What:** the element and the path.
+2. **Gates passed:** with dates (G1…G5 or G-A, G-B1…G-B3).
+3. **Showcase:** new or changed screenshots, visible in the PR, one per style.
+4. **Examples:** the `examples/<card>.yaml` file.
+5. **Checklist:** the `CHECKLIST.md` rows ticked.
 
-Il merge lo fa il proprietario dopo aver guardato la vetrina. Se chiede modifiche, Claude torna al passo indicato e aggiorna la stessa PR.
+The owner merges after looking at the showcase. If changes are requested, Claude goes back to the indicated step and updates the same PR.
 
-## Vetrine ed esempi
-| Cosa | Dove | Come si aggiorna |
+If Claude's GitHub integration cannot open the PR, Claude pushes the branch and sends the owner the compare link (`https://github.com/<owner>/nh-cards/compare/main...<branch>?expand=1`) with the PR text ready to paste.
+
+## Showcases and examples
+| What | Where | How it is updated |
 |---|---|---|
-| Galleria delle parti di uno stile | `styles/<stile>/screenshots/gallery-<modo>.png` | `npm run screenshots` da `gallery.html` |
-| Card in uno stile | `styles/<stile>/screenshots/cards/<card>-<modo>.png` | `npm run screenshots` da `styles/<stile>/showcase/<card>.html` |
-| Vetrina dello stile | `styles/<stile>/README.md` | Claude aggiunge la riga della card al passo C.7 |
-| Confronto fra stili | `README.md` (radice), sezione "Confronto" | Claude aggiunge la riga della card al passo C.7 |
-| Config di esempio | `examples/<card>.yaml` | una per card, identica per tutti gli stili |
-| Dashboard di confronto | `examples/dashboard-confronto.yaml` | ogni card affiancata in tutti gli stili |
+| A style's parts gallery | `styles/<style>/screenshots/gallery-<mode>.png` | `npm run screenshots` from `gallery.html` |
+| A card in a style | `styles/<style>/screenshots/cards/<card>-<mode>.png` | `npm run screenshots` from `styles/<style>/showcase/<card>.html` |
+| The style's showcase | `styles/<style>/README.md` | Claude adds the card's row at step C.7 |
+| Comparison across styles | `README.md` (root), "Comparison" section | Claude adds the card's row at step C.7 ("<style> only" for exclusive cards) |
+| Example config | `examples/<card>.yaml` | one per card, identical for all styles |
+| Comparison dashboard | `examples/dashboard-comparison.yaml` | every card side by side in all styles |
 
-Gli screenshot si generano sempre con lo script, mai a mano. Nel repository vanno solo le combinazioni principali (taglia M; spenta, accesa, non disponibile; chiaro e scuro); la griglia completa resta nei test visivi.
+Screenshots are always generated by the script, never by hand. Only the main combinations go into the repository (size M; off, on, unavailable; light and dark); the full grid stays in the visual tests.
 
-## Accesso dalle chat
-- Le chat di lavoro devono avere accesso **in scrittura** al repository (clone, script, test, push).
-- Il collegamento GitHub della conoscenza di un Project dà solo lettura: va bene per consultare, non per lavorare.
-- I mockup (passo C.2) si fanno in Claude Design; nel repository arrivano come `showcase/` e composizioni.
+## Access from chats
+- Working chats need **write** access to the repository (clone, scripts, tests, push).
+- A Project's GitHub knowledge link is read-only: fine for reading, not for working.
+- Mockups (step C.2) are made in Claude Design; they reach the repository as `showcase/` pages and compositions.

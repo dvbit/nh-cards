@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Neumorphic — galleria parti</title>
-<!-- Galleria delle parti dello stile, nella composizione tipica dello stile. ?mode=dark per il tema scuro.
-     Usa gli stessi tokens.css e parts.css delle card: è il riferimento per i mockup in Claude Design.
-     Il markup qui è un ESEMPIO di composizione Rams/Neumorphic, non un markup comune obbligatorio. -->
+<!-- Gallery of the style's parts, in the style's typical composition. ?mode=dark for the dark theme.
+     Uses the same tokens.css and parts.css as the cards: it is the reference for the mockups in Claude Design.
+     The markup here is an EXAMPLE of a Rams/Neumorphic composition, not a mandatory shared markup. -->
 <link rel="stylesheet" href="./tokens.css">
 <link rel="stylesheet" href="./parts.css">
 
 <style>
-  /* solo layout della galleria (CLAUDE.md §4.2) */
+  /* gallery layout only (CLAUDE.md §4.2) */
   body { margin: 0; }
   .nh-root { background: var(--nh-color-ground); padding: 24px; display: grid; grid-template-columns: repeat(3, 200px); grid-auto-rows: 200px; gap: 16px; box-sizing: border-box; width: max-content; }
   .wide { grid-column: span 2; }
@@ -20,7 +20,7 @@
 <body>
 <div class="nh-root">
 
-  <!-- toggle + state + level(continuous): key a sinistra, titolo e pill a destra, track in basso -->
+  <!-- toggle + state + level(continuous): key on the left, title and pill on the right, track at the bottom -->
   <div class="nh-tile" data-state="off">
     <header class="nh-tile__head"><button class="nh-key" data-state="off" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.6 10.8c.4.3.6.8.6 1.3V16h6v-.9c0-.5.2-1 .6-1.3A6 6 0 0 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 19h5M10.5 21.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
       <div class="nh-tile__body"><span class="nh-title">Soggiorno</span><span class="nh-pill" data-state="off">spento</span></div></header>
@@ -36,7 +36,7 @@
       <div class="nh-tile__body"><span class="nh-title">Lavatrice</span><span class="nh-pill" data-state="unavailable">Non disponibile</span></div></header>
     <div></div>
   </div>
-  <!-- reading (hero) + stepper (l'arco del setpoint è da disegnare) -->
+  <!-- reading (hero) + stepper (the setpoint arc is still to be drawn) -->
   <div class="nh-tile" data-state="on">
     <header class="nh-tile__head"><span class="nh-label">Studio</span></header>
     <span class="nh-hero">20,5°</span>

@@ -1,42 +1,52 @@
 # Checklist
 
-Modello di checklist per sviluppare un set di card: parte tutta da fare e si spunta solo durante lo sviluppo, al superamento dei gate (docs/04-procedura.md).
-Legenda: `[ ]` da fare · `[~]` in corso · `[x]` fatto (gate superato) · `—` non applicabile.
-Per un nuovo stile: aggiungi la sua colonna in D, la sua tabella in E e le sue tre colonne in F.
+Checklist template for developing a card set: everything starts open and is ticked only during development, when gates are passed (docs/04-procedure.md).
+Legend: `[ ]` to do · `[~]` in progress · `[x]` done (gate passed) · `—` not applicable.
+For a new style: add its column in D, its table in E and its three columns in F and H.
 
-## A. Avvio del progetto (Percorso A)
+## A. Project setup (Path A)
 
-| # | Elemento | Stato | Fase |
+| # | Item | Status | Phase |
 |---|---|---|---|
-| A1 | Stili da attivare scelti (A.1) | [ ] | F1 |
-| A2 | Repository: Vite + TS + Lit, bundle unico, lint, test runner, `mock-hass` (A.2) | [ ] | F1 |
-| A3 | Dashboard di test in HA con resource dal dev server (A.3, gate G-A) | [ ] | F1 |
-| A4 | Repository GitHub privato, regole di `docs/05-github.md` applicate | [ ] | F1 |
-| A4b | Script screenshot funzionante (`npm run screenshots`) | [ ] | F1 |
-| A4c | Project Claude con istruzioni che rimandano al repository | [ ] | F1 |
+| A1 | Styles to activate chosen (A.1) | [ ] | F1 |
+| A2 | Repository: Vite + TS + Lit, single bundle, lint, test runner, `mock-hass` (A.2)
+| A2b | Integration `nh`: registers the panel, serves the bundle, registers the Lovelace resource (A.2) | [ ] | F1 | | [ ] | F1 |
+| A3 | Panel visible in HA + Lovelace test dashboard, dev bundle from the dev server (A.3, gate G-A) | [ ] | F1 |
+| A3b | GlassHome installed temporarily as an add-on (benchmark) | [ ] | F1 |
+| A3c | Bundle-size budget fixed | [ ] | F1 |
+| A3d | Benchmark baseline at G-A (`docs/benchmarks.md`) | [ ] | F1 |
+| A3e | Benchmark after the first two cards | [ ] | F1 |
+| A4 | Private GitHub repository, rules of `docs/05-github.md` applied | [ ] | F1 |
+| A4b | Screenshot script working (`npm run screenshots`) | [ ] | F1 |
+| A4c | Claude Project with instructions pointing to the repository | [ ] | F1 |
 | A5 | Release + HACS | [ ] | F2 |
 
 ## B. Core
 
-| # | Modulo | Codice | Test | Fase |
+| # | Module | Code | Tests | Phase |
 |---|---|---|---|---|
-| B1 | `BaseCard`: config, `watched`, stati comuni, isolamento errori | [ ] | [ ] | F1 |
-| B2 | `define()` + `window.customCards` | [ ] | [ ] | F1 |
-| B3 | Azioni → `hass-action`, applicazione di `confirm` | [ ] | [ ] | F1 |
-| B4 | Schemi di config + validazione | [ ] | [ ] | F1 |
-| B5 | `nh-editor` generato dallo schema | [ ] | [ ] | F1 |
-| B6 | Registro stili: pelle + parti + composizioni, scelta da `material`, `data-mode` | [ ] | [ ] | F1 |
-| B7 | Errore "composizione mancante per <stile>" | [ ] | [ ] | F1 |
+| B1 | Card element `nh-<card>`: config, `watched`, common states, error isolation | [ ] | [ ] | F1 |
+| B1b | Lovelace adapter `BaseCard` + `window.customCards` | [ ] | [ ] | F1 |
+| B1c | Panel host `nh-panel`: receives `hass`, loads the layout, mounts views and cards | [ ] | [ ] | F1 |
+| B1d | Conditions evaluator (HA schema) | [ ] | [ ] | F1 |
+| B1e | Layout file `nh-layout.yaml`: schema + validation | [ ] | [ ] | F1 |
+| B2 | `define()` | [ ] | [ ] | F1 |
+| B3 | Actions → `hass-action`, applying `confirm` | [ ] | [ ] | F1 |
+| B4 | Config schemas + validation | [ ] | [ ] | F1 |
+| B5 | `nh-editor` generated from the schema | [ ] | [ ] | F1 |
+| B6 | Style registry: skin + parts + compositions, chosen by `material`, `data-mode` | [ ] | [ ] | F1 |
+| B7 | Errors "card not available for <style>" / "composition missing for <style>" | [ ] | [ ] | F1 |
 | B8 | `getGridOptions` S/M/L + `getStubConfig` | [ ] | [ ] | F1 |
-| B9 | i18n (it, en) | [ ] | [ ] | F1 |
-| B10 | Subscription: history, statistiche | [ ] | [ ] | F2 |
-| B11 | Subscription: logbook | [ ] | [ ] | F3 |
+| B9 | i18n: en, it, es, de, fr; language from the HA user, fallback en; completeness check | [ ] | [ ] | F1 |
+| B9b | Native-speaker review of it, es, de, fr before the first release | [ ] | — | F2 |
+| B10 | Subscriptions: history, statistics | [ ] | [ ] | F2 |
+| B11 | Subscriptions: logbook | [ ] | [ ] | F3 |
 
-## C. Controlli semantici (lato logica)
+## C. Semantic controls (logic side)
 
-Per ogni controllo: tipo TypeScript, helper di costruzione, calcolo del caso, test.
+For every control: TypeScript type, builder helper, case computation, tests.
 
-| # | Controllo | Casi | Tipo + helper | Test | Fase |
+| # | Control | Cases | Type + helper | Tests | Phase |
 |---|---|---|---|---|---|
 | C1 | `toggle` | — | [ ] | [ ] | F1 |
 | C2 | `state` | — | [ ] | [ ] | F1 |
@@ -54,71 +64,74 @@ Per ogni controllo: tipo TypeScript, helper di costruzione, calcolo del caso, te
 | C14 | `media-frame` | — | [ ] | [ ] | F3 |
 | C15 | `keypad` | — | [ ] | [ ] | F3 |
 
-## D. Stili (Percorso B)
+## D. Styles (Path B)
 
-| Passo | rams | neumorphic |
+| Step | rams | neumorphic |
 |---|---|---|
-| B.1 Linguaggio riassunto e approvato (G-B1) | [ ] | [ ] |
+| B.1 Language summarised and approved (G-B1) | [ ] | [ ] |
 | B.2 `tokens.json` + `SOURCE.md` | [ ] | [ ] |
-| B.3 Parti e mappa `controls.json` approvate (G-B2) | [ ] | [ ] |
-| B.4 `build-tokens` verde, `parts.css`, `parts/`, `gallery.html` | [ ] | [ ] |
-| B.5 Galleria approvata (G-B3) | [ ] | [ ] |
-| B.6 Design System allineato + "Mapping to Lovelace" | [ ] | [ ] |
-| B.6 Tela di mockup dello stile | [ ] | [ ] |
-| B.6 README di vetrina + screenshot galleria | [ ] | [ ] |
-| B.6 Pull request fusa | [ ] | [ ] |
+| B.3 Parts and `controls.json` map approved (G-B2) | [ ] | [ ] |
+| B.4 `build-tokens` green, `parts.css`, `parts/`, `gallery.html` | [ ] | [ ] |
+| B.4 HA theme `theme.yaml` generated | [ ] | [ ] |
+| B.5 Gallery approved (G-B3) | [ ] | [ ] |
+| B.5 HA theme tried in HA, light and dark (G-B3) | [ ] | [ ] |
+| B.5 Visual-difference threshold fixed; blur/shadows measured on the tablet (G-B3) | [ ] | [ ] |
+| B.6 Design System aligned + "Mapping to Lovelace" | [ ] | [ ] |
+| B.6 The style's mockup canvas | [ ] | [ ] |
+| B.6 Showcase README + gallery screenshots | [ ] | [ ] |
+| B.6 Pull request merged | [ ] | [ ] |
 
-Materiale di partenza già presente (da verificare nei passi B, non conta come fatto): `tokens.json`, `SOURCE.md`, `controls.json` in bozza, `parts.css` e `gallery.html` parziali.
+Starting material already present (to be verified in the B steps, does not count as done): `tokens.json`, `SOURCE.md`, draft `controls.json`, partial `parts.css` and `gallery.html`.
 
-## E. Parti per stile
+## E. Parts per style
 
 ### rams
 
-| Parte | Descrizione | CSS | Comportamento (`parts/`) | Galleria | Design System |
+| Part | Description | CSS | Behaviour (`parts/`) | Gallery | Design System |
 |---|---|---|---|---|---|
-| `key` | tasto rotondo che sporge e si incassa arancione | [ ] | — | [ ] | [ ] |
-| `key-primary` | tasto giallo, una sola azione primaria per vista | [ ] | — | [ ] | [ ] |
-| `indicator` | LED + parola minuscola | [ ] | — | [ ] | [ ] |
-| `hero` | lettura grande, peso light, cifre tabulari | [ ] | — | [ ] | [ ] |
-| `scale` | scala graduata con ago | [ ] | [ ] | [ ] | [ ] |
-| `scale-stepper` | scala graduata con ago e stepper − / + (obiettivo a passi) | [ ] | [ ] | [ ] | [ ] |
-| `knob` | manopola con legende stampate intorno | [ ] | [ ] | [ ] | [ ] |
-| `legend-row` | riga di legende selezionabili, quella attiva arancione | [ ] | [ ] | [ ] | [ ] |
-| `stepper` | due tasti piccoli − / + con lettura | [ ] | [ ] | [ ] | [ ] |
-| `swatch-row` | fila di campioni colore incassati | [ ] | [ ] | [ ] | [ ] |
-| `sparkline` | linea ink-muted, ultimo punto accent | [ ] | [ ] | [ ] | [ ] |
-| `chip` | etichetta con LED | [ ] | — | [ ] | [ ] |
-| `log` | elenco a righe con orario e LED | [ ] | [ ] | [ ] | [ ] |
-| `key-row` | fila di tasti | [ ] | — | [ ] | [ ] |
-| `frame` | riquadro incassato per immagini e stream | [ ] | [ ] | [ ] | [ ] |
-| `keypad` | tastierino a tasti rotondi | [ ] | [ ] | [ ] | [ ] |
-| `grille` | texture forata (decorativa) | [ ] | — | [ ] | [ ] |
+| `key` | round key that stands proud and latches in orange | [ ] | — | [ ] | [ ] |
+| `key-primary` | yellow key, one primary action per view | [ ] | — | [ ] | [ ] |
+| `indicator` | LED + lower-case word | [ ] | — | [ ] | [ ] |
+| `hero` | large reading, light weight, tabular figures | [ ] | — | [ ] | [ ] |
+| `scale` | graduated scale with needle | [ ] | [ ] | [ ] | [ ] |
+| `scale-stepper` | graduated scale with needle and − / + stepper (stepped target) | [ ] | [ ] | [ ] | [ ] |
+| `knob` | knob with legends printed around it | [ ] | [ ] | [ ] | [ ] |
+| `legend-row` | row of selectable legends, the active one orange | [ ] | [ ] | [ ] | [ ] |
+| `stepper` | two small − / + keys with a reading | [ ] | [ ] | [ ] | [ ] |
+| `swatch-row` | row of recessed colour swatches | [ ] | [ ] | [ ] | [ ] |
+| `sparkline` | ink-muted line, last point in accent | [ ] | [ ] | [ ] | [ ] |
+| `chip` | label with LED | [ ] | — | [ ] | [ ] |
+| `log` | list of rows with time and LED | [ ] | [ ] | [ ] | [ ] |
+| `key-row` | row of keys | [ ] | — | [ ] | [ ] |
+| `frame` | recessed frame for images and streams | [ ] | [ ] | [ ] | [ ] |
+| `keypad` | keypad with round keys | [ ] | [ ] | [ ] | [ ] |
+| `grille` | perforated texture (decorative) | [ ] | — | [ ] | [ ] |
 
 ### neumorphic
 
-| Parte | Descrizione | CSS | Comportamento (`parts/`) | Galleria | Design System |
+| Part | Description | CSS | Behaviour (`parts/`) | Gallery | Design System |
 |---|---|---|---|---|---|
-| `key` | tasto estruso che si preme, icona arancione quando ON | [ ] | — | [ ] | [ ] |
-| `pill` | pozzetto con testo di stato | [ ] | — | [ ] | [ ] |
-| `hero` | lettura grande, peso bold | [ ] | — | [ ] | [ ] |
-| `track` | pozzetto con riempimento sfumato | [ ] | [ ] | [ ] | [ ] |
-| `dots` | fila di tasti piccoli, uno per passo (passi discreti pochi) | [ ] | [ ] | [ ] | [ ] |
-| `arc` | arco trascinabile per obiettivi e modalità | [ ] | [ ] | [ ] | [ ] |
-| `segment` | pill segmentata, un segmento per opzione | [ ] | [ ] | [ ] | [ ] |
-| `stepper` | due tasti piccoli − / + con lettura | [ ] | [ ] | [ ] | [ ] |
-| `swatch-row` | fila di campioni colore estrusi | [ ] | [ ] | [ ] | [ ] |
-| `sparkline` | linea ink-muted in un pozzetto | [ ] | [ ] | [ ] | [ ] |
-| `chip` | pill rialzata | [ ] | — | [ ] | [ ] |
-| `log` | elenco in un pozzetto | [ ] | [ ] | [ ] | [ ] |
-| `key-row` | fila di tasti estrusi | [ ] | — | [ ] | [ ] |
-| `frame` | riquadro incassato per immagini e stream | [ ] | [ ] | [ ] | [ ] |
-| `keypad` | tastierino a tasti estrusi | [ ] | [ ] | [ ] | [ ] |
+| `key` | extruded key that presses in, orange icon when ON | [ ] | — | [ ] | [ ] |
+| `pill` | well with state text | [ ] | — | [ ] | [ ] |
+| `hero` | large reading, bold weight | [ ] | — | [ ] | [ ] |
+| `track` | well with gradient fill | [ ] | [ ] | [ ] | [ ] |
+| `dots` | row of small keys, one per step (few discrete steps) | [ ] | [ ] | [ ] | [ ] |
+| `arc` | draggable arc for targets and modes | [ ] | [ ] | [ ] | [ ] |
+| `segment` | segmented pill, one segment per option | [ ] | [ ] | [ ] | [ ] |
+| `stepper` | two small − / + keys with a reading | [ ] | [ ] | [ ] | [ ] |
+| `swatch-row` | row of extruded colour swatches | [ ] | [ ] | [ ] | [ ] |
+| `sparkline` | ink-muted line in a well | [ ] | [ ] | [ ] | [ ] |
+| `chip` | raised pill | [ ] | — | [ ] | [ ] |
+| `log` | list in a well | [ ] | [ ] | [ ] | [ ] |
+| `key-row` | row of extruded keys | [ ] | — | [ ] | [ ] |
+| `frame` | recessed frame for images and streams | [ ] | [ ] | [ ] | [ ] |
+| `keypad` | keypad with extruded keys | [ ] | [ ] | [ ] | [ ] |
 
-## F. Card (Percorso C)
+## F. Cards (Path C)
 
-Colonne per stile: **M** mockup approvato (G2) · **C** composizione con test visivi (G4) · **P** prova in HA (G5). **V** vetrina (screenshot, README, esempio) · **PR** pull request fusa.
+Exclusive cards (`catalog.json`): `—` in the columns of excluded styles. Columns per style: **M** mockup approved (G2) · **C** composition with visual tests (G4) · **P** HA test (G5). **V** showcase (screenshots, README, example) · **PR** pull request merged.
 
-| # | Card | Spec (G1) | Logica (G3) | rams M | rams C | rams P | neu M | neu C | neu P | V | PR | Fase |
+| # | Card | Spec (G1) | Logic (G3) | rams M | rams C | rams P | neu M | neu C | neu P | V | PR | Phase |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | F1 | Entity Tile | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F1 |
 | F2 | Light | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F1 |
@@ -135,24 +148,40 @@ Colonne per stile: **M** mockup approvato (G2) · **C** composizione con test vi
 | F13 | Media | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F4 |
 | F14 | Camera | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F4 |
 | F15 | Energy Flow | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F4 |
-| F16 | Appliance (forno) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F4 |
+| F16 | Appliance (oven) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F4 |
 
-## G. Layout (ricette native HA)
+## G. Layout in the Lovelace host (native HA recipes)
 
-| # | Ricetta | Esempio YAML | Prova HA | Fase |
+| # | Recipe | YAML example | HA test | Phase |
 |---|---|---|---|---|
-| G1 | Vista Sezioni + taglie S/M/L | [ ] | [ ] | F1 |
-| G2 | Stessa card affiancata in ogni stile (dashboard di test) | [ ] | [ ] | F1 |
-| G3 | Visibilità per fascia oraria (Mattina…Notte) | [ ] | [ ] | F2 |
-| G4 | Visibilità per presenza / allarme | [ ] | [ ] | F2 |
-| G5 | Dashboard per profilo + condizione `user` | [ ] | [ ] | F3 |
-| G6 | Script con controllo `context.user_id` | [ ] | [ ] | F3 |
-| G7 | Condizione `screen` | [ ] | [ ] | F3 |
-| G8 | Dashboard tablet a muro + kiosk | [ ] | [ ] | F4 |
+| G1 | Sections view + sizes S/M/L | [ ] | [ ] | F1 |
+| G2 | Same card side by side in every style (test dashboard) | [ ] | [ ] | F1 |
+| G3 | Visibility by time-of-day period (Morning…Night) | [ ] | [ ] | F2 |
+| G4 | Visibility by presence / alarm | [ ] | [ ] | F2 |
+| G5 | Dashboards per profile + `user` condition | [ ] | [ ] | F3 |
+| G6 | Scripts checking `context.user_id` | [ ] | [ ] | F3 |
+| G7 | `screen` condition | [ ] | [ ] | F3 |
+| G8 | Wall-tablet dashboard + kiosk | [ ] | [ ] | F4 |
 
-## Fasi (ordine di lavoro)
+## H. Panel elements (Path C)
 
-- **F1 — Fondamenta:** A1–A4c, B1–B9, C (toggle, state, reading, level, action), D per gli stili attivi, E (parti usate dalle card F1), F1–F2, G1–G2.
-- **F2 — Dashboard quotidiana:** A5, B10, C (setpoint, mode-select, duration, trend, summary, color), F3–F8, G3–G4.
-- **F3 — Ciò che GlassHome non dà:** B11, C (events, keypad), F9–F12, G5–G7.
-- **F4 — Rifinitura:** C (transport, media-frame), F13–F16, G8, nuovi stili.
+Same columns as section F.
+
+| # | Panel element | Spec (G1) | Logic (G3) | rams M | rams C | rams P | neu M | neu C | neu P | V | PR | Phase |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| H1 | Navigation (views, rooms by floor) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F1 |
+| H2 | Header and status bar (who is home, alarm, weather, alerts) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F1 |
+| H3 | Home view | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F1 |
+| H4 | Room view (from HA areas) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F1 |
+| H5 | Detail sheet (shared by cards) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F1 |
+| H6 | Security view | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |
+| H7 | Energy view | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |
+| H8 | Wall-tablet mode (kiosk, standby, wake) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |
+| H9 | Layout UI editor | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F4 |
+
+## Phases (work order)
+
+- **F1 — Foundations:** A1–A4c (with A2b, A3b–A3e), B1–B9 (with B1b–B1e), C (toggle, state, reading, level, action), D for the active styles, E (parts used by the F1 cards), F1–F2, H1–H5, G1–G2.
+- **F2 — Everyday dashboard:** A5, B10, C (setpoint, mode-select, duration, trend, summary, color), F3–F8, H6–H8, G3–G4.
+- **F3 — What GlassHome does not offer:** B11, C (events, keypad), F9–F12, G5–G7.
+- **F4 — Polish:** C (transport, media-frame), F13–F16, H9, G8, new styles.

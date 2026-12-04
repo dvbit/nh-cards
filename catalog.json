@@ -1,0 +1,70 @@
+{
+  "$comment": "Card catalogue: which styles each card exists in. \"*\" = every style in styles/ (except _template). A list = card EXCLUSIVE to those styles (CLAUDE.md §12). Each card's logic stays shared in src/cards/<card>/; the listed styles must have styles/<style>/cards/<card>.ts.",
+  "version": 1,
+  "cards": {
+    "entity-tile": {
+      "name": "Entity Tile",
+      "styles": "*"
+    },
+    "light": {
+      "name": "Light",
+      "styles": "*"
+    },
+    "cover": {
+      "name": "Cover",
+      "styles": "*"
+    },
+    "fan": {
+      "name": "Fan",
+      "styles": "*"
+    },
+    "climate": {
+      "name": "Climate",
+      "styles": "*"
+    },
+    "action-button": {
+      "name": "Action Button",
+      "styles": "*"
+    },
+    "metric": {
+      "name": "Metric",
+      "styles": "*"
+    },
+    "media": {
+      "name": "Media",
+      "styles": "*"
+    },
+    "camera": {
+      "name": "Camera",
+      "styles": "*"
+    },
+    "alarm-panel": {
+      "name": "Alarm Panel (Combivox)",
+      "styles": "*"
+    },
+    "timeline": {
+      "name": "Timeline",
+      "styles": "*"
+    },
+    "alert-banner": {
+      "name": "Alert Banner",
+      "styles": "*"
+    },
+    "presence": {
+      "name": "Presence",
+      "styles": "*"
+    },
+    "energy-flow": {
+      "name": "Energy Flow",
+      "styles": "*"
+    },
+    "room-summary": {
+      "name": "Room Summary",
+      "styles": "*"
+    },
+    "appliance": {
+      "name": "Appliance (oven)",
+      "styles": "*"
+    }
+  }
+}

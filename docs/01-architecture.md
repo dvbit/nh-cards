@@ -1,0 +1,207 @@
+# Architecture
+
+## Two hosts, one core
+
+```
+┌──────────────────────── Home Assistant ────────────────────────┐
+│  custom_components/nh   registers the panel, serves the bundle, │
+│                         registers the Lovelace resource         │
+│                                                                 │
+│  ┌──────── Panel host (primary) ───────┐  ┌── Lovelace host ──┐ │
+│  │ hosts/panel/  nh-panel element      │  │ hosts/lovelace/   │ │
+│  │ layout engine ← nh-layout.yaml      │  │ BaseCard adapter, │ │
+│  │ navigation · header · views · sheets│  │ editor, grid sizes│ │
+│  └──────────────┬──────────────────────┘  └─────────┬─────────┘ │
+└─────────────────┼───────────────────────────────────┼───────────┘
+                  │       same card elements nh-<card> │
+          ┌───────▼───────────────────────────────────▼───────┐
+          │ src/  core · controls · cards/*/logic · panel/*    │  host-independent
+          │ styles/<style>/  cards/ · panel/ · parts · skin    │
+          └────────────────────────────────────────────────────┘
+```
+
+- **Panel host:** a full-screen app in the HA sidebar. It owns navigation, layout and context, like a standalone dashboard, but uses HA's auth, the live `hass` object, the companion app and remote access.
+- **Lovelace host:** the same card elements wrapped by `BaseCard` for ordinary dashboards; there HA owns the layout.
+- **Integration `nh`:** a small custom integration (HACS) that registers the panel, serves the bundle, and adds the card resource, so one install gives both hosts.
+
+## Three layers
+
+```
+                       YAML config (identical in every style)
+                                    │
+                    ┌───────────────▼────────────────┐
+  LOGIC             │ src/cards/oven/logic.ts         │  one per card
+  (shared)          │ → view-model of controls        │
+                    │   power: toggle                 │
+                    │   mode: mode-select (5 options) │
+                    │   temp: setpoint 50–250°        │
+                    │   timer: duration               │
+                    └───────┬─────────────────┬──────┘
+                            │                 │
+            ┌───────────────▼───┐     ┌───────▼────────────────┐
+COMPOSITION │ styles/rams/      │     │ styles/neumorphic/     │  one per card
+(per style) │ cards/oven.ts     │     │ cards/oven.ts          │  per style
+            │ mode → knob       │     │ mode → arc             │
+            │ temp → scale      │     │ temp → arc             │
+            └───────┬───────────┘     └───────┬────────────────┘
+                    │                         │
+            ┌───────▼───────────┐     ┌───────▼────────────────┐
+SKIN        │ rams/tokens.css   │     │ neumorphic/tokens.css  │  one per style
+(per style) │ rams/parts.css    │     │ neumorphic/parts.css   │
+            └───────────────────┘     └────────────────────────┘
+```
+
+## Code structure
+
+```
+src/                         host-independent (no Lovelace / HA frontend imports)
+├── core/        card-element.ts · define.ts · actions.ts · schema.ts · style.ts · i18n.ts · hass-subscriptions.ts · conditions.ts
+├── controls/    TypeScript types of the semantic controls (from controls/vocabulary.json) + builder helpers
+├── cards/
+│   └── <card>/  logic.ts (view-model) · schema.ts (config) · logic.test.ts
+└── panel/       layout engine · navigation · views (home, room, security, energy…) · sheets · tablet mode — logic only
+hosts/
+├── panel/       nh-panel element: receives hass/panel/narrow from HA, loads nh-layout.yaml, mounts views and cards
+└── lovelace/    BaseCard adapter (getGridOptions, getStubConfig, editor nh-editor), window.customCards
+custom_components/nh/        Python: panel registration, static files, Lovelace resource, (later) layout storage
+styles/<style>/
+├── tokens.json · tokens.css · parts.css · controls.json · SOURCE.md · gallery.html
+├── parts/       the style's parts as custom elements, when needed (knob, arc…)
+├── cards/       <card>.ts — one composition per card
+└── panel/       compositions of the panel elements (navigation, header, views, sheets)
+test/            mock-hass.ts · logic tests · visual tests per style and per host
+```
+
+## Core
+
+| Module | Responsibility |
+|---|---|
+| `card-element.ts` | The card element `nh-<card>`: config, validation, `watched()`/`shouldUpdate`, common states, error isolation; calls `logic` → view-model → composition of the active style |
+| `hosts/lovelace/base-card.ts` | Lovelace adapter: `getGridOptions`, `getStubConfig`, editor, `window.customCards` |
+| `define.ts` | Safe registration of custom elements |
+| `conditions.ts` | Evaluates HA-schema conditions (`state`, `numeric_state`, `user`, `screen`, `time`, `and`/`or`/`not`) for the panel layout |
+| `actions.ts` | Gestures → `hass-action`; applies the controls' `confirm` |
+| `style.ts` | Style registry (skin + parts + compositions), chosen by `material`, `data-mode` from `hass.themes.darkMode` |
+| `schema.ts` | Config schemas used by `setConfig` and the editor |
+| `i18n.ts` | `t(key, params)` from `i18n/<lang>.json`; language from the HA user, fallback English; five languages: en, it, es, de, fr |
+| `hass-subscriptions.ts` | History, statistics, logbook over WebSocket |
+
+### Common config
+
+```yaml
+type: custom:nh-fan
+entity: fan.bedroom
+name: Bedroom fan        # optional
+size: m                  # s | m | l
+material: rams           # changes composition and skin, not the config
+tap_action: { action: toggle }
+hold_action: { action: more-info }
+```
+
+### Common states (every composition represents them)
+| State | When |
+|---|---|
+| `off` / `on` | entity state |
+| `pending` | command sent, state not yet updated |
+| `unavailable` | entity `unavailable`/`unknown` |
+| `error` | invalid config, exception, composition missing for the style |
+
+## Semantic controls
+
+Defined in `controls/vocabulary.json`. Summary:
+
+| Control | Meaning | Cases |
+|---|---|---|
+| `toggle` | on/off | — |
+| `state` | state text with a tone | — |
+| `reading` | read-only value | — |
+| `level` | adjustable value in a range | `continuous`, `discrete-few` (≤ 6 steps), `discrete-many` |
+| `setpoint` | target distinct from the current value | — |
+| `mode-select` | choice among named options | `few` (≤ 6), `many` |
+| `action` | stateless command | `default`, `primary` |
+| `duration` | timer, delay | — |
+| `color` | colour or colour temperature | — |
+| `trend` | historical trend | — |
+| `summary` | short clickable indicators | — |
+| `events` | chronological list | — |
+| `transport` | playback commands | — |
+| `media-frame` | image or stream | — |
+| `keypad` | code entry | — |
+
+Example — fan speed:
+
+```ts
+// src/cards/fan/logic.ts
+speed: level({
+  value: attr.percentage, min: 0, max: 100,
+  steps: stepsFrom(attr.percentage_step),     // e.g. [20,40,60,80,100] → case discrete-few
+  labels: ["1", "2", "3", "4", "5"],
+  set: (v) => call("fan", "set_percentage", { percentage: v }),
+})
+// Rams       → level.discrete-few → scale (needle snaps to the steps)
+// Neumorphic → level.discrete-few → dots  (one key per speed)
+// A continuous fan (100 steps) → case continuous → scale / track in both
+```
+
+## Card catalogue
+
+The styles each card exists in are listed in `catalog.json` (`"*"` = all; a list = exclusive card, CLAUDE.md §12).
+
+| Card | Domains | Main controls |
+|---|---|---|
+| Entity Tile | switch, input_boolean, light on/off, lock* | toggle, state |
+| Light | light | toggle, state, level, color |
+| Cover | cover | level, action, state |
+| Fan | fan | toggle, level, mode-select |
+| Climate | climate | setpoint, mode-select, reading, state |
+| Action Button | scene, script, button | action |
+| Metric | sensor | reading, trend, state |
+| Media | media_player | transport, level, media-frame, state |
+| Camera | camera | media-frame, action |
+| Alarm Panel (Combivox) | alarm_control_panel | state, mode-select, keypad, summary |
+| Timeline | logbook | events |
+| Alert Banner | template, binary_sensor | summary, state |
+| Presence | person | state, summary |
+| Energy Flow | energy sensors | reading, trend |
+| Room Summary | area | summary, reading, toggle |
+| Appliance (oven) | oven, washing machine… | toggle, mode-select, setpoint, duration, state |
+
+\* locks always with `confirm`.
+
+## Layout
+
+### Panel host
+
+`nh-layout.yaml` (YAML first, UI editor later):
+
+```yaml
+material: rams                 # default style of the panel
+views:
+  - id: home
+    title: { en: Home, it: Casa }
+    slots:
+      - card: nh-alert-banner
+        visible: { condition: state, entity: binary_sensor.any_window_open, state: "on" }
+      - card: nh-room-summary
+        area: kitchen
+        size: m
+      - card: nh-action-button
+        entity: scene.evening
+        visible: { condition: state, entity: input_select.day_period, state: Sera }
+  - id: rooms
+    source: areas               # one view per HA area, grouped by floor
+  - id: security
+    visible: { condition: user, users: [admin-id] }
+```
+
+### Lovelace host (native HA)
+
+| Recipe | HA tool |
+|---|---|
+| Grid and sizes | **Sections** view, `getGridOptions()` |
+| Time-of-day context | conditional visibility on the time-of-day period (Morning…Night) |
+| Presence / security | visibility on `person`, `zone`, `alarm_control_panel` |
+| Profiles | separate dashboards + `user` condition |
+| Device | `screen` condition |
+| Wall tablet | dedicated dashboard + kiosk |
+| Detail | the card's sheet; fallback `more-info` |

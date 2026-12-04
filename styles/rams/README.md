@@ -1,32 +1,36 @@
 # Rams
 
-*Weniger, aber besser.* Grigi caldi opachi, un arancione che significa **acceso**, un giallo per l'unica azione primaria della vista, nient'altro che non serva.
+*Weniger, aber besser.* Matte warm greys, one orange that means **on**, one yellow for the single primary action of a view, nothing that doesn't serve a purpose.
 
-- Design System: «GlassHome Rams» · tela mockup: «GlassHome — Rams theme» (link in `SOURCE.md`)
-- Disposizione tipica: legenda in alto a sinistra, tasto in alto a destra, titolo e LED al centro, lettura o scala in basso.
+- Design System: «GlassHome Rams» · mockup canvas: «GlassHome — Rams theme» (links in `SOURCE.md`)
+- Typical layout: legend top left, key top right, title and LED in the middle, reading or scale at the bottom.
 
-## Galleria delle parti
+## Parts gallery
 
-| Chiaro | Scuro |
+| Light | Dark |
 |---|---|
-| ![Galleria Rams, tema chiaro](screenshots/gallery-light.png) | ![Galleria Rams, tema scuro](screenshots/gallery-dark.png) |
+| ![Rams gallery, light](screenshots/gallery-light.png) | ![Rams gallery, dark](screenshots/gallery-dark.png) |
 
-## Come disegna i controlli
+## How it draws the controls
 
-| Controllo | Parte |
+| Control | Part |
 |---|---|
 | toggle | key |
-| state | indicator (LED + parola) |
-| reading | hero (light, cifre tabulari) |
-| level | scale con ago (scatta sui passi se discreto) |
+| state | indicator (LED + word) |
+| reading | hero (light, tabular figures) |
+| level | scale with needle (snaps to the steps when discrete) |
 | setpoint | scale + stepper |
-| mode-select | knob (≤ 6 opzioni) · legend-row (oltre) |
-| action | key · key gialla per la primaria |
+| mode-select | knob (≤ 6 options) · legend-row (more) |
+| action | key · yellow key for the primary one |
 
-Mappa completa: `controls.json`.
+Full map: `controls.json`.
 
-## Card
+## Home Assistant theme
 
-| Card | Chiaro | Scuro | Esempio |
+`theme.yaml` (theme **NH Rams**) gives HA's own UI and native cards this style's colours, radii, shadows and font, and makes NH follow this style by default. Generated from the tokens; copy it into `<config>/themes/`.
+
+## Cards
+
+| Card | Light | Dark | Example |
 |---|---|---|---|
-| *(nessuna card ancora chiusa)* | | | |
+| *(no card closed yet)* | | | |

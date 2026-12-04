@@ -1,24 +1,24 @@
-# <Stile>
+# <Style>
 
-Una frase sul linguaggio dello stile.
+One sentence about the style's language.
 
-- Design System: «…» · tela mockup: «…» (link in `SOURCE.md`)
-- Disposizione tipica: …
+- Design System: «…» · mockup canvas: «…» (links in `SOURCE.md`)
+- Typical layout: …
 
-## Galleria delle parti
+## Parts gallery
 
-| Chiaro | Scuro |
+| Light | Dark |
 |---|---|
-| ![Galleria, tema chiaro](screenshots/gallery-light.png) | ![Galleria, tema scuro](screenshots/gallery-dark.png) |
+| ![Gallery, light](screenshots/gallery-light.png) | ![Gallery, dark](screenshots/gallery-dark.png) |
 
-## Come disegna i controlli
+## How it draws the controls
 
-| Controllo | Parte |
+| Control | Part |
 |---|---|
 
-Mappa completa: `controls.json`.
+Full map: `controls.json`.
 
-## Card
+## Cards
 
-| Card | Chiaro | Scuro | Esempio |
+| Card | Light | Dark | Example |
 |---|---|---|---|
