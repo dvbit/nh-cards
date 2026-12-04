@@ -68,7 +68,9 @@ For every control: TypeScript type, builder helper, case computation, tests.
 | B.2 `tokens.json` + `SOURCE.md` | [ ] | [ ] |
 | B.3 Parts and `controls.json` map approved (G-B2) | [ ] | [ ] |
 | B.4 `build-tokens` green, `parts.css`, `parts/`, `gallery.html` | [ ] | [ ] |
+| B.4 HA theme `theme.yaml` generated | [ ] | [ ] |
 | B.5 Gallery approved (G-B3) | [ ] | [ ] |
+| B.5 HA theme tried in HA, light and dark (G-B3) | [ ] | [ ] |
 | B.6 Design System aligned + "Mapping to Lovelace" | [ ] | [ ] |
 | B.6 The style's mockup canvas | [ ] | [ ] |
 | B.6 Showcase README + gallery screenshots | [ ] | [ ] |

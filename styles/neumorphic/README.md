@@ -25,6 +25,10 @@ One single surface, two shadows with light from 315°, one orange that means **o
 
 Full map: `controls.json`.
 
+## Home Assistant theme
+
+`theme.yaml` (theme **NH Neumorphic**) gives HA's own UI and native cards this style's colours, radii, shadows and font, and makes NH follow this style by default. Generated from the tokens; copy it into `<config>/themes/`.
+
 ## Cards
 
 | Card | Light | Dark | Example |

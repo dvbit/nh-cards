@@ -31,15 +31,16 @@ nh-cards/
 │   └── specs/_template.md  ← card spec template
 ├── catalog.json            ← cards and the styles they exist in ("*" or exclusive cards)
 ├── tokens/contract.json    ← mandatory skin tokens
+├── tokens/ha-theme-map.json← how tokens become a Home Assistant theme
 ├── controls/vocabulary.json← semantic controls (toggle, level, setpoint, mode-select…) and their cases
 ├── styles/
 │   ├── _template/          ← starting point for a new style
-│   ├── rams/               ← README (showcase) · tokens · parts.css · controls.json · gallery.html · screenshots/ · SOURCE.md
+│   ├── rams/               ← README (showcase) · tokens · theme.yaml (HA theme) · parts.css · controls.json · gallery.html · screenshots/ · SOURCE.md
 │   └── neumorphic/         ← same
 ├── i18n/                   ← UI texts: en, it, es, de, fr
 ├── examples/               ← YAML config for each card + comparison dashboard across styles
 └── scripts/
-    ├── build-tokens.mjs    ← validates each style's skin, control completeness and the catalogue; generates tokens.css
+    ├── build-tokens.mjs    ← validates skin, control completeness, catalogue and i18n; generates tokens.css and theme.yaml
     └── screenshots.mjs     ← generates the showcase screenshots (galleries and card showcases)
 ```
 

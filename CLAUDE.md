@@ -29,6 +29,8 @@ Details live in `docs/`; this file holds what is not up for debate.
 1. Every style provides **all** keys of `tokens/contract.json`, in light and dark where required. `scripts/build-tokens.mjs` must pass.
 2. Names are **semantic** (`surface`, `elevation-pressed`), never specific to one style. The mapping to the Design System lives in `styles/<style>/SOURCE.md`.
 3. A new token enters the contract only if it has a sensible value in **every** existing style.
+4. Every style also ships a **Home Assistant theme**, `styles/<style>/theme.yaml`, generated from its tokens through `tokens/ha-theme-map.json` and never edited by hand. It gives HA's own UI (sidebar, dialogs, native cards) the style's colours, radii, shadows and font — not its layout or parts — and sets `nh-material`.
+5. The active style is resolved in this order: the card's `material` → the panel layout's `material` → the HA theme's `nh-material` → the first style in `styles/`.
 
 ## 3. Semantic controls and parts
 1. Every card's view-model is made of controls from `controls/vocabulary.json` (`toggle`, `level`, `setpoint`, `mode-select`…). Logic says **what** is controlled, never **how** it is drawn.
@@ -47,7 +49,7 @@ Details live in `docs/`; this file holds what is not up for debate.
 ## 5. Sources of truth
 | What | Source of truth | Copies |
 |---|---|---|
-| Token values of a style | The style's Design System | `styles/<style>/tokens.json` |
+| Token values of a style | The style's Design System | `styles/<style>/tokens.json` → generated `tokens.css` and `theme.yaml` |
 | Token contract, control vocabulary | `tokens/contract.json`, `controls/vocabulary.json` | "Mapping to Lovelace" section of every Design System |
 | Parts and map of a style | `styles/<style>/controls.json` + `parts.css` | Design System components |
 | A card's composition in a style | Approved mockup on the style's canvas | `styles/<style>/cards/<card>.ts` |
@@ -58,7 +60,7 @@ A change to a source of truth propagates to its copies **in the same change**.
 
 ## 6. Card contract
 1. Every card is one custom element `nh-<name>` that works on its own given `hass` and its config; the panel places it in its layout, and the Lovelace adapter (`custom:nh-<name>`, `BaseCard`) adds the Lovelace API. Common config (`entity`/`entities`, `name`, `icon`, `size`, `material`, `tap_action`, `hold_action`, `double_tap_action`, `confirm`), schema validation, `watched()`, common states (**unavailable, pending, error** with error isolation), `getGridOptions()` S/M/L, `getStubConfig()`, editor generated from the schema.
-2. `logic.ts` produces the view-model; `BaseCard` picks the composition of the active style and passes it the view-model. If the card is not available for the active style (`catalog.json`), it shows the **error** state with "card not available for <style>"; if it is available but the composition is missing, "composition missing for <style>". Never a silent fallback to another style.
+2. `logic.ts` produces the view-model; the card element picks the composition of the active style and passes it the view-model. If the card is not available for the active style (`catalog.json`), it shows the **error** state with "card not available for <style>"; if it is available but the composition is missing, "composition missing for <style>". Never a silent fallback to another style.
 3. Registration through `define()` (checks `customElements.get`), tag `nh-<name>`, parts `nh-<style>-<part>` when they are custom elements.
 
 ## 7. Actions and safety

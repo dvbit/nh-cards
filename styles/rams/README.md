@@ -25,6 +25,10 @@
 
 Full map: `controls.json`.
 
+## Home Assistant theme
+
+`theme.yaml` (theme **NH Rams**) gives HA's own UI and native cards this style's colours, radii, shadows and font, and makes NH follow this style by default. Generated from the tokens; copy it into `<config>/themes/`.
+
 ## Cards
 
 | Card | Light | Dark | Example |

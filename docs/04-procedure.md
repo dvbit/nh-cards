@@ -28,8 +28,8 @@ If `STATUS.md` is at the beginning, start from **Path A**.
 | B.1 | Reads the style's Design System (or proposes one) and summarises its language: principles, typical layout, parts | approve or correct | **G-B1:** language approved |
 | B.2 | Fills in `tokens.json` and `SOURCE.md` | — | — |
 | B.3 | Proposes the style's **parts** and the `controls.json` map (every control, every case) | approve the map | **G-B2:** map approved |
-| B.4 | Runs `build-tokens`; writes `parts.css`, parts with behaviour in `parts/`, `gallery.html`; generates the gallery screenshots | — | script passes |
-| B.5 | Shows you the gallery screenshots, light and dark | compare with the Design System | **G-B3:** parts approved |
+| B.4 | Runs `build-tokens` (tokens and HA theme); writes `parts.css`, parts with behaviour in `parts/`, `gallery.html`; generates the gallery screenshots | — | script passes |
+| B.5 | Shows you the gallery screenshots, light and dark, and gives you `theme.yaml` to try on a standard HA dashboard | compare with the Design System; try the theme | **G-B3:** parts and theme approved |
 | B.6 | Aligns the Design System (CSS, components, "Mapping to Lovelace"), creates the mockup canvas, writes the style's showcase README and opens the `style/<style>` pull request | merge the PR | merge |
 | B.7 | For every card already closed, opens Path C from step C.2 for this style | — | — |
 
