@@ -150,6 +150,19 @@ Exclusive cards (`catalog.json`): `—` in the columns of excluded styles. Colum
 | F15 | Energy Flow | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F4 |
 | F16 | Appliance (oven) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F4 |
 
+## G. Layout in the Lovelace host (native HA recipes)
+
+| # | Recipe | YAML example | HA test | Phase |
+|---|---|---|---|---|
+| G1 | Sections view + sizes S/M/L | [ ] | [ ] | F1 |
+| G2 | Same card side by side in every style (test dashboard) | [ ] | [ ] | F1 |
+| G3 | Visibility by time-of-day period (Morning…Night) | [ ] | [ ] | F2 |
+| G4 | Visibility by presence / alarm | [ ] | [ ] | F2 |
+| G5 | Dashboards per profile + `user` condition | [ ] | [ ] | F3 |
+| G6 | Scripts checking `context.user_id` | [ ] | [ ] | F3 |
+| G7 | `screen` condition | [ ] | [ ] | F3 |
+| G8 | Wall-tablet dashboard + kiosk | [ ] | [ ] | F4 |
+
 ## H. Panel elements (Path C)
 
 Same columns as section F.
@@ -165,19 +178,6 @@ Same columns as section F.
 | H7 | Energy view | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |
 | H8 | Wall-tablet mode (kiosk, standby, wake) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |
 | H9 | Layout UI editor | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F4 |
-
-## G. Layout in the Lovelace host (native HA recipes)
-
-| # | Recipe | YAML example | HA test | Phase |
-|---|---|---|---|---|
-| G1 | Sections view + sizes S/M/L | [ ] | [ ] | F1 |
-| G2 | Same card side by side in every style (test dashboard) | [ ] | [ ] | F1 |
-| G3 | Visibility by time-of-day period (Morning…Night) | [ ] | [ ] | F2 |
-| G4 | Visibility by presence / alarm | [ ] | [ ] | F2 |
-| G5 | Dashboards per profile + `user` condition | [ ] | [ ] | F3 |
-| G6 | Scripts checking `context.user_id` | [ ] | [ ] | F3 |
-| G7 | `screen` condition | [ ] | [ ] | F3 |
-| G8 | Wall-tablet dashboard + kiosk | [ ] | [ ] | F4 |
 
 ## Phases (work order)
 
