@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Neumorphic — galleria parti</title>
+<!-- Galleria delle parti dello stile, nella composizione tipica dello stile. ?mode=dark per il tema scuro.
+     Usa gli stessi tokens.css e parts.css delle card: è il riferimento per i mockup in Claude Design.
+     Il markup qui è un ESEMPIO di composizione Rams/Neumorphic, non un markup comune obbligatorio. -->
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./parts.css">
+
+<style>
+  /* solo layout della galleria (CLAUDE.md §4.2) */
+  body { margin: 0; }
+  .nh-root { background: var(--nh-color-ground); padding: 24px; display: grid; grid-template-columns: repeat(3, 200px); grid-auto-rows: 200px; gap: 16px; box-sizing: border-box; width: max-content; }
+  .wide { grid-column: span 2; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="nh-root">
+
+  <!-- toggle + state + level(continuous): key a sinistra, titolo e pill a destra, track in basso -->
+  <div class="nh-tile" data-state="off">
+    <header class="nh-tile__head"><button class="nh-key" data-state="off" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.6 10.8c.4.3.6.8.6 1.3V16h6v-.9c0-.5.2-1 .6-1.3A6 6 0 0 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 19h5M10.5 21.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="nh-tile__body"><span class="nh-title">Soggiorno</span><span class="nh-pill" data-state="off">spento</span></div></header>
+    <div class="nh-track" data-state="off" style="--nh-value:72"><div class="nh-track__fill"></div></div>
+  </div>
+  <div class="nh-tile" data-state="on">
+    <header class="nh-tile__head"><button class="nh-key" data-state="on" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.6 10.8c.4.3.6.8.6 1.3V16h6v-.9c0-.5.2-1 .6-1.3A6 6 0 0 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 19h5M10.5 21.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="nh-tile__body"><span class="nh-title">Cucina</span><span class="nh-pill" data-state="on">72 %</span></div></header>
+    <div class="nh-track" data-state="on" style="--nh-value:72"><div class="nh-track__fill"></div></div>
+  </div>
+  <div class="nh-tile" data-state="unavailable">
+    <header class="nh-tile__head"><button class="nh-key" data-state="off"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.6 10.8c.4.3.6.8.6 1.3V16h6v-.9c0-.5.2-1 .6-1.3A6 6 0 0 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 19h5M10.5 21.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="nh-tile__body"><span class="nh-title">Lavatrice</span><span class="nh-pill" data-state="unavailable">Non disponibile</span></div></header>
+    <div></div>
+  </div>
+  <!-- reading (hero) + stepper (l'arco del setpoint è da disegnare) -->
+  <div class="nh-tile" data-state="on">
+    <header class="nh-tile__head"><span class="nh-label">Studio</span></header>
+    <span class="nh-hero">20,5°</span>
+    <div class="nh-stepper"><button class="nh-key">−</button><button class="nh-key">+</button></div>
+  </div>
+  <!-- action + summary(chip) -->
+  <div class="nh-tile wide" data-state="off">
+    <header class="nh-tile__head"><button class="nh-key nh-key--primary" aria-label="Tutto spento"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.6 10.8c.4.3.6.8.6 1.3V16h6v-.9c0-.5.2-1 .6-1.3A6 6 0 0 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 19h5M10.5 21.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="nh-tile__body"><span class="nh-title">Casa</span><span class="nh-label">Scene</span></div></header>
+    <div class="row"><span class="nh-chip" data-state="on">3 luci accese</span><span class="nh-chip">finestre chiuse</span><span class="nh-chip">allarme spento</span></div>
+  </div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("mode") === "dark") document.querySelector(".nh-root").dataset.mode = "dark";
+</script>
+</body>
+</html>

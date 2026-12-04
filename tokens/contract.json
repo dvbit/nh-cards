@@ -1,0 +1,99 @@
+{
+  "$comment": "Token semantici che ogni stile deve fornire (solo la PELLE: colori, ombre, tipografia, misure). 'modes' = la chiave richiede valori light e dark. Aggiungere una chiave obbliga tutti gli stili a definirla (CLAUDE.md §2). Le parti e i controlli stanno in controls/vocabulary.json e styles/<stile>/controls.json.",
+  "version": 1,
+  "groups": {
+    "color": {
+      "modes": true,
+      "required": [
+        "ground",
+        "surface",
+        "surface-sunk",
+        "line",
+        "key-face",
+        "ink",
+        "ink-muted",
+        "accent",
+        "accent-soft",
+        "accent-text",
+        "on-accent",
+        "primary-action",
+        "danger"
+      ]
+    },
+    "elevation": {
+      "modes": true,
+      "required": [
+        "tile",
+        "rest",
+        "rest-sm",
+        "pressed",
+        "well"
+      ]
+    },
+    "font": {
+      "modes": false,
+      "required": [
+        "sans"
+      ]
+    },
+    "type": {
+      "modes": false,
+      "required": [
+        "hero",
+        "title",
+        "body",
+        "label",
+        "state",
+        "numeral"
+      ],
+      "fields": [
+        "size",
+        "line-height",
+        "weight",
+        "letter-spacing"
+      ]
+    },
+    "space": {
+      "modes": false,
+      "required": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    "radius": {
+      "modes": false,
+      "required": [
+        "sm",
+        "tile",
+        "pill",
+        "round"
+      ]
+    },
+    "size": {
+      "modes": false,
+      "required": [
+        "key",
+        "key-compact",
+        "icon",
+        "range-height",
+        "compact-below"
+      ]
+    },
+    "behavior": {
+      "modes": false,
+      "required": [
+        "icon-on",
+        "unavailable-opacity"
+      ],
+      "enums": {
+        "icon-on": [
+          "same",
+          "filled"
+        ]
+      }
+    }
+  }
+}

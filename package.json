@@ -1,0 +1,15 @@
+{
+  "name": "nh-cards",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Libreria di card Lovelace multi-stile (Rams, Neumorphic, \u2026)",
+  "type": "module",
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "check": "node scripts/build-tokens.mjs && node scripts/screenshots.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

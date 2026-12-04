@@ -1,0 +1,56 @@
+{
+  "$comment": "Compila: elenca le parti dello stile e mappa ogni kind/case del vocabolario a una parte.",
+  "style": "_template",
+  "parts": {},
+  "map": {
+    "toggle": {
+      "default": ""
+    },
+    "state": {
+      "default": ""
+    },
+    "reading": {
+      "default": ""
+    },
+    "level": {
+      "continuous": "",
+      "discrete-few": "",
+      "discrete-many": ""
+    },
+    "setpoint": {
+      "default": ""
+    },
+    "mode-select": {
+      "few": "",
+      "many": ""
+    },
+    "action": {
+      "default": "",
+      "primary": ""
+    },
+    "duration": {
+      "default": ""
+    },
+    "color": {
+      "default": ""
+    },
+    "trend": {
+      "default": ""
+    },
+    "summary": {
+      "default": ""
+    },
+    "events": {
+      "default": ""
+    },
+    "transport": {
+      "default": ""
+    },
+    "media-frame": {
+      "default": ""
+    },
+    "keypad": {
+      "default": ""
+    }
+  }
+}

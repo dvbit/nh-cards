@@ -1,0 +1,40 @@
+{
+  "$comment": "Come lo stile Rams disegna ogni controllo semantico. 'map' = default dello stile; una composizione di card può scegliere un'altra parte dello stile se lo motiva nella sua specifica. Le parti senza prefisso 'common:' sono esclusive dello stile (styles/rams/parts/).",
+  "style": "rams",
+  "parts": {
+    "key":          "tasto rotondo che sporge e si incassa arancione",
+    "key-primary":  "tasto giallo, una sola azione primaria per vista",
+    "indicator":    "LED + parola minuscola",
+    "hero":         "lettura grande, peso light, cifre tabulari",
+    "scale":        "scala graduata con ago",
+    "scale-stepper":"scala graduata con ago e stepper − / + (obiettivo a passi)",
+    "knob":         "manopola con legende stampate intorno",
+    "legend-row":   "riga di legende selezionabili, quella attiva arancione",
+    "stepper":      "due tasti piccoli − / + con lettura",
+    "swatch-row":   "fila di campioni colore incassati",
+    "sparkline":    "linea ink-muted, ultimo punto accent",
+    "chip":         "etichetta con LED",
+    "log":          "elenco a righe con orario e LED",
+    "key-row":      "fila di tasti",
+    "frame":        "riquadro incassato per immagini e stream",
+    "keypad":       "tastierino a tasti rotondi",
+    "grille":       "texture forata (decorativa)"
+  },
+  "map": {
+    "toggle":      { "default": "key" },
+    "state":       { "default": "indicator" },
+    "reading":     { "default": "hero" },
+    "level":       { "continuous": "scale", "discrete-few": "scale", "discrete-many": "scale" },
+    "setpoint":    { "default": "scale-stepper" },
+    "mode-select": { "few": "knob", "many": "legend-row" },
+    "action":      { "default": "key", "primary": "key-primary" },
+    "duration":    { "default": "stepper" },
+    "color":       { "default": "swatch-row" },
+    "trend":       { "default": "sparkline" },
+    "summary":     { "default": "chip" },
+    "events":      { "default": "log" },
+    "transport":   { "default": "key-row" },
+    "media-frame": { "default": "frame" },
+    "keypad":      { "default": "keypad" }
+  }
+}

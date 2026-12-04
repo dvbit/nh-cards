@@ -1,0 +1,38 @@
+{
+  "$comment": "Come lo stile Neumorphic disegna ogni controllo semantico. 'map' = default dello stile; una composizione di card può scegliere un'altra parte dello stile se lo motiva nella sua specifica. Le parti sono esclusive dello stile (styles/neumorphic/parts/).",
+  "style": "neumorphic",
+  "parts": {
+    "key":         "tasto estruso che si preme, icona arancione quando ON",
+    "pill":        "pozzetto con testo di stato",
+    "hero":        "lettura grande, peso bold",
+    "track":       "pozzetto con riempimento sfumato",
+    "dots":        "fila di tasti piccoli, uno per passo (passi discreti pochi)",
+    "arc":         "arco trascinabile per obiettivi e modalità",
+    "segment":     "pill segmentata, un segmento per opzione",
+    "stepper":     "due tasti piccoli − / + con lettura",
+    "swatch-row":  "fila di campioni colore estrusi",
+    "sparkline":   "linea ink-muted in un pozzetto",
+    "chip":        "pill rialzata",
+    "log":         "elenco in un pozzetto",
+    "key-row":     "fila di tasti estrusi",
+    "frame":       "riquadro incassato per immagini e stream",
+    "keypad":      "tastierino a tasti estrusi"
+  },
+  "map": {
+    "toggle":      { "default": "key" },
+    "state":       { "default": "pill" },
+    "reading":     { "default": "hero" },
+    "level":       { "continuous": "track", "discrete-few": "dots", "discrete-many": "track" },
+    "setpoint":    { "default": "arc" },
+    "mode-select": { "few": "arc", "many": "segment" },
+    "action":      { "default": "key", "primary": "key" },
+    "duration":    { "default": "stepper" },
+    "color":       { "default": "swatch-row" },
+    "trend":       { "default": "sparkline" },
+    "summary":     { "default": "chip" },
+    "events":      { "default": "log" },
+    "transport":   { "default": "key-row" },
+    "media-frame": { "default": "frame" },
+    "keypad":      { "default": "keypad" }
+  }
+}
