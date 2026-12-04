@@ -1,32 +1,32 @@
 # Neumorphic
 
-Una sola superficie, due ombre con la luce da 315°, un arancione che significa **acceso**. Fuori = spento, dentro = acceso.
+One single surface, two shadows with light from 315°, one orange that means **on**. Out = off, in = on.
 
-- Design System: «GlassHome Neumorphic» · tela mockup: da creare (link in `SOURCE.md`)
-- Disposizione tipica: tasto a sinistra, titolo e pill a destra, track o lettura in basso.
+- Design System: «GlassHome Neumorphic» · mockup canvas: to be created (links in `SOURCE.md`)
+- Typical layout: key on the left, title and pill on the right, track or reading at the bottom.
 
-## Galleria delle parti
+## Parts gallery
 
-| Chiaro | Scuro |
+| Light | Dark |
 |---|---|
-| ![Galleria Neumorphic, tema chiaro](screenshots/gallery-light.png) | ![Galleria Neumorphic, tema scuro](screenshots/gallery-dark.png) |
+| ![Neumorphic gallery, light](screenshots/gallery-light.png) | ![Neumorphic gallery, dark](screenshots/gallery-dark.png) |
 
-## Come disegna i controlli
+## How it draws the controls
 
-| Controllo | Parte |
+| Control | Part |
 |---|---|
-| toggle | key estrusa / premuta |
-| state | pill incassata |
+| toggle | key, extruded / pressed |
+| state | recessed pill |
 | reading | hero (bold) |
-| level | track · dots (un tasto per passo, ≤ 6 passi) |
+| level | track · dots (one key per step, ≤ 6 steps) |
 | setpoint | arc |
-| mode-select | arc (≤ 6 opzioni) · segment (oltre) |
+| mode-select | arc (≤ 6 options) · segment (more) |
 | action | key |
 
-Mappa completa: `controls.json`.
+Full map: `controls.json`.
 
-## Card
+## Cards
 
-| Card | Chiaro | Scuro | Esempio |
+| Card | Light | Dark | Example |
 |---|---|---|---|
-| *(nessuna card ancora chiusa)* | | | |
+| *(no card closed yet)* | | | |

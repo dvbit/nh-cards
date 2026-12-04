@@ -1,26 +1,26 @@
-# <Nome card>
+# <Card name>
 
-- **Riga checklist:** <es. D3>
-- **Tipo:** `custom:nh-<nome>`
-- **Stili della card:** tutti (`"*"`) | esclusiva di: … — **motivo** (se esclusiva): …
+- **Checklist row:** <e.g. F3>
+- **Type:** `custom:nh-<name>`
+- **Styles of the card:** all (`"*"`) | exclusive to: … — **reason** (if exclusive): …
 
-## Scopo
-Una frase: cosa permette di fare e a chi.
+## Purpose
+One sentence: what it lets whom do.
 
-## Domini e entità
-| Dominio | Lettura | Controllo | Note |
+## Domains and entities
+| Domain | Read | Control | Notes |
 |---|---|---|---|
 
-## Configurazione (identica in ogni stile)
+## Configuration (identical in every style)
 ```yaml
-type: custom:nh-<nome>
+type: custom:nh-<name>
 entity:
 ```
-| Campo | Tipo | Default | Obbligatorio | Note |
+| Field | Type | Default | Required | Notes |
 |---|---|---|---|---|
 
-## Stati
-| Stato | Condizione | Note |
+## States
+| State | Condition | Notes |
 |---|---|---|
 | off | | |
 | on | | |
@@ -28,40 +28,40 @@ entity:
 | unavailable | | |
 | error | | |
 
-## View-model (controlli semantici)
-| Nome | Controllo | Casi possibili | Da dove arriva (attributo / servizio) | Conferma |
+## View-model (semantic controls)
+| Name | Control | Possible cases | Source (attribute / service) | Confirm |
 |---|---|---|---|---|
 | power | toggle | — | `state` / `fan.toggle` | none |
 | speed | level | discrete-few, continuous | `percentage`, `percentage_step` / `fan.set_percentage` | none |
 
-## Composizioni per stile
-Una sottosezione per ogni stile della card: disposizione per taglia (S / M / L) e parte usata per ogni controllo.
-Segnare in **grassetto** ogni scelta diversa dalla mappa di default dello stile, con il motivo.
+## Compositions per style
+One subsection for every style of the card: layout per size (S / M / L) and the part used for each control.
+Mark in **bold** every choice that differs from the style's default map, with the reason.
 
 ### rams
-| Controllo | Parte | Taglie in cui compare |
+| Control | Part | Sizes where it appears |
 |---|---|---|
 
 ### neumorphic
-| Controllo | Parte | Taglie in cui compare |
+| Control | Part | Sizes where it appears |
 |---|---|---|
 
-## Azioni
-| Gesto | Default | Conferma |
+## Actions
+| Gesture | Default | Confirm |
 |---|---|---|
 | tap | | |
 | hold | | |
 | double tap | | |
 
-## Casi limite
-Attributi mancanti, valori fuori gamma, entità inesistente, testi lunghi, casi estremi dei controlli (1 passo, 100 passi, 12 modalità…).
+## Edge cases
+Missing attributes, out-of-range values, missing entity, long texts, extreme control cases (1 step, 100 steps, 12 modes…).
 
-## Accessibilità e testi
-Ruoli ARIA per controllo, etichette, testi i18n.
+## Accessibility and texts
+ARIA roles per control, labels, i18n texts.
 
-## Gate
-- [ ] G1 specifica approvata
-- [ ] G2 mockup approvati — rams [ ] · neumorphic [ ]
-- [ ] G3 test logica verdi
-- [ ] G4 test visivi verdi — rams [ ] · neumorphic [ ]
-- [ ] G5 prova in HA superata — rams [ ] · neumorphic [ ]
+## Gates
+- [ ] G1 spec approved
+- [ ] G2 mockups approved — rams [ ] · neumorphic [ ]
+- [ ] G3 logic tests green
+- [ ] G4 visual tests green — rams [ ] · neumorphic [ ]
+- [ ] G5 HA test passed — rams [ ] · neumorphic [ ]

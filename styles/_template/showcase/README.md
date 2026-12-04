@@ -1,3 +1,3 @@
-Una pagina `<card>.html` per card chiusa: mostra la composizione dello stile in taglia M, negli stati spenta, accesa, non disponibile, con un view-model finto.
-Carica `../tokens.css`, `../parts.css` e il bundle; legge `?mode=dark`; il contenitore da fotografare ha classe `nh-root`.
-`npm run screenshots` la trasforma in `screenshots/cards/<card>-light.png` e `-dark.png`.
+One `<card>.html` page per closed card: it shows the style's composition in size M, in the off, on and unavailable states, with a fake view-model.
+It loads `../tokens.css`, `../parts.css` and the bundle; reads `?mode=dark`; the container to capture has class `nh-root`.
+`npm run screenshots` turns it into `screenshots/cards/<card>-light.png` and `-dark.png`.

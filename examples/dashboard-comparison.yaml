@@ -1,0 +1,16 @@
+# Comparison dashboard: every card appears once per style, with the same config.
+# Paste into HA as a dashboard (YAML mode) on the test dashboard.
+# Claude adds one section per card at step C.7.
+title: NH Cards — style comparison
+views:
+  - title: Comparison
+    type: sections
+    max_columns: 2
+    sections: []
+    # Example section for one card:
+    # - type: grid
+    #   cards:
+    #     - type: heading
+    #       heading: Fan
+    #     - { type: custom:nh-fan, entity: fan.bedroom, material: rams }
+    #     - { type: custom:nh-fan, entity: fan.bedroom, material: neumorphic }

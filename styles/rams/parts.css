@@ -1,15 +1,15 @@
-/* Rams — pelle delle parti dello stile (elenco in styles/rams/controls.json).
-   Solo var(--nh-*): nessun valore visivo letterale fuori da questo file e da tokens.css.
-   Stato: BOZZA dalla specifica del Design System «GlassHome Rams» — da verificare sui mockup. */
+/* Rams — skin of the style's parts (list in styles/rams/controls.json).
+   Only var(--nh-*): no literal visual values outside this file and tokens.css.
+   Status: DRAFT from the «GlassHome Rams» Design System spec — to be verified against the mockups. */
 
-/* ── Tipografia ─────────────────────────────────────────── */
+/* ── Typography ─────────────────────────────────────────── */
 .nh-tile { font-family: var(--nh-font-sans); color: var(--nh-color-ink); font-variant-numeric: tabular-nums; }
 .nh-label   { font: var(--nh-type-label-weight) var(--nh-type-label-size)/var(--nh-type-label-line-height) var(--nh-font-sans); letter-spacing: var(--nh-type-label-letter-spacing); text-transform: uppercase; color: var(--nh-color-ink-muted); }
 .nh-title   { font: var(--nh-type-title-weight) var(--nh-type-title-size)/var(--nh-type-title-line-height) var(--nh-font-sans); }
 .nh-hero    { font: var(--nh-type-hero-weight) var(--nh-type-hero-size)/var(--nh-type-hero-line-height) var(--nh-font-sans); letter-spacing: var(--nh-type-hero-letter-spacing); }
 .nh-numeral { font: var(--nh-type-numeral-weight) var(--nh-type-numeral-size)/var(--nh-type-numeral-line-height) var(--nh-font-sans); color: var(--nh-color-ink-muted); }
 
-/* ── Tile: housing opaco, filo 1px, ombra minima ────────── */
+/* ── Tile: matte housing, 1px rim, minimal shadow ────────── */
 .nh-tile {
   background: var(--nh-color-surface);
   border: 1px solid var(--nh-color-line);
@@ -23,7 +23,7 @@
 .nh-tile__body { display: flex; flex-direction: column; gap: var(--nh-space-2); }
 .nh-tile[data-state="unavailable"] { opacity: var(--nh-behavior-unavailable-opacity); }
 
-/* ── Key: sporge di un millimetro, si incassa arancione ─── */
+/* ── Key: stands one millimetre proud, latches in orange ─── */
 .nh-key {
   inline-size: var(--nh-size-key); block-size: var(--nh-size-key); flex: none;
   border-radius: var(--nh-radius-round);
@@ -37,7 +37,7 @@
 .nh-key[data-state="pending"] { opacity: .7; }
 .nh-key:focus-visible     { outline: 2px solid var(--nh-color-accent); outline-offset: 2px; }
 
-/* ── Indicator: LED + parola minuscola ──────────── */
+/* ── Indicator: LED + lower-case word ──────────── */
 .nh-indicator {
   display: inline-flex; align-items: center; gap: calc(var(--nh-space-1) + 2px);
   font: var(--nh-type-state-weight) var(--nh-type-state-size)/var(--nh-type-state-line-height) var(--nh-font-sans);
@@ -48,7 +48,7 @@
 .nh-indicator[data-state="unavailable"] { color: var(--nh-color-danger); }
 .nh-indicator[data-state="unavailable"] .nh-indicator__dot { background: var(--nh-color-danger); border-color: var(--nh-color-danger); }
 
-/* ── Scale: scala graduata con ago ──────────────── */
+/* ── Scale: graduated scale with needle ──────────────── */
 .nh-scale { position: relative; block-size: var(--nh-size-range-height); }
 .nh-scale__bed {
   position: absolute; inset: 0;
@@ -65,11 +65,11 @@
 }
 .nh-scale[data-state="off"] .nh-scale__needle { background: var(--nh-color-ink-muted); }
 
-/* ── Stepper: due key piccole ───────────────────────────── */
+/* ── Stepper: two small keys ───────────────────────────── */
 .nh-stepper { display: inline-flex; gap: var(--nh-space-2); }
 .nh-stepper .nh-key { inline-size: 36px; block-size: 36px; box-shadow: var(--nh-elevation-rest-sm); }
 
-/* ── Chip: etichetta con LED ────────────────────────────── */
+/* ── Chip: label with LED ────────────────────────────── */
 .nh-chip {
   display: inline-flex; align-items: center; gap: var(--nh-space-1);
   padding: var(--nh-space-1) var(--nh-space-3);
@@ -86,7 +86,7 @@
   background-size: 8px 8px; border-radius: var(--nh-radius-sm); box-shadow: var(--nh-elevation-well);
 }
 
-/* ── Modalità compatta ──────────────────────────────────── */
+/* ── Compact mode ──────────────────────────────────── */
 @container nh-tile (max-height: 130px) {
   .nh-key   { inline-size: var(--nh-size-key-compact); block-size: var(--nh-size-key-compact); }
   .nh-scale { display: none; }

@@ -1,0 +1,80 @@
+# Fixed procedure
+
+The sequence of work Claude follows and **proposes step by step**.
+Claude does not skip steps, does not open two elements at once and does not pass a *gate* without your explicit "ok".
+The state lives in `STATUS.md`; progress in `CHECKLIST.md`.
+
+## 1. At the start of every session
+1. Claude reads `CLAUDE.md`, `STATUS.md`, `CHECKLIST.md`.
+2. It tells you **where we are** and **what it proposes**, in the format of § 6.
+3. It waits for your answer before changing files.
+
+If `STATUS.md` is at the beginning, start from **Path A**.
+
+## 2. Path A — Project setup (once)
+
+| Step | Claude proposes and does | You | Gate |
+|---|---|---|---|
+| A.1 | Summarises the scheme and asks which styles to activate | choose the styles | — |
+| A.2 | Prepares the repository on branch `setup` (Vite + TS + Lit, single bundle, tests, `mock-hass`) and the core (`BaseCard`, `define`, actions, schema, style registry) | — | build and tests pass |
+| A.3 | Guides you to create the test dashboard in HA with the resource from the dev server | you create it | **G-A:** a test card appears and switches style with `material:` |
+| A.4 | Opens the `setup` pull request | merge the PR | merge |
+| A.5 | Starts Path B for each chosen style, one at a time | — | — |
+
+## 3. Path B — Style setup (once per style)
+
+| Step | Claude proposes and does | You | Gate |
+|---|---|---|---|
+| B.1 | Reads the style's Design System (or proposes one) and summarises its language: principles, typical layout, parts | approve or correct | **G-B1:** language approved |
+| B.2 | Fills in `tokens.json` and `SOURCE.md` | — | — |
+| B.3 | Proposes the style's **parts** and the `controls.json` map (every control, every case) | approve the map | **G-B2:** map approved |
+| B.4 | Runs `build-tokens`; writes `parts.css`, parts with behaviour in `parts/`, `gallery.html`; generates the gallery screenshots | — | script passes |
+| B.5 | Shows you the gallery screenshots, light and dark | compare with the Design System | **G-B3:** parts approved |
+| B.6 | Aligns the Design System (CSS, components, "Mapping to Lovelace"), creates the mockup canvas, writes the style's showcase README and opens the `style/<style>` pull request | merge the PR | merge |
+| B.7 | For every card already closed, opens Path C from step C.2 for this style | — | — |
+
+## 4. Path C — Card development (repeated for every card in the checklist)
+
+Order: the one in `CHECKLIST.md`, phase by phase. An exception only for a direct dependency, and after asking.
+
+| Step | Claude proposes and does | You | Gate |
+|---|---|---|---|
+| C.1 **Spec** | `docs/specs/<card>.md` from the template: **the card's styles** (all, or exclusive with a reason), domains, config, states, **view-model** (controls and cases), actions, edge cases; updates `catalog.json` | read | **G1:** spec and styles approved |
+| C.2 **Mockup** | For **every style of the card**, on the style's canvas: composition in all states × S/M/L × light/dark × control cases. Uses the style's map; flags every proposed exception | look | **G2:** mockups approved (per style) |
+| C.3 **Parts** | Only if an approved mockup needed new parts: adds them to the style (`controls.json`, `parts.css`, `parts/`, gallery, Design System) | — | script green |
+| C.4 **Logic** | `src/cards/<card>/logic.ts` + schema + i18n + view-model tests on all states and cases | — | **G3:** tests green |
+| C.5 **Compositions** | `styles/<style>/cards/<card>.ts` for every style of the card, faithful to the mockups; visual tests; `showcase/<card>.html` for every style of the card | — | **G4:** visual tests green, no literal values |
+| C.6 **HA test** | Gives you the YAML config and what to check: states, sizes, light/dark, **every style of the card** by changing `material:` (and the "not available" message in an excluded style), phone/tablet, non-admin user | test | **G5:** test passed |
+| C.7 **Closing** | `npm run check`; the card's screenshots for every style; rows in the showcases and in the comparison; `examples/<card>.yaml` and the comparison dashboard; `CHECKLIST.md`, `STATUS.md`, changelog; opens the pull request with the showcase | review and merge the PR | **merge** |
+| C.8 | After the merge, proposes the next card | confirm | — |
+
+A "no" at a gate sends the work back to the step the correction points to: a layout problem goes back to C.2, wrong behaviour to C.4, a part that does not hold up to C.3. Claude notes it in `STATUS.md`.
+
+## 5. Chats, branches and commits
+- Path A: one chat, branch `setup`. Path B: one chat per style, branch `style/<style>`. Path C: **one chat per card**, branch `card/<card>`.
+- Open a new chat when the element changes or when the chat gets long (typically after C.2 or C.4): first close the step, update `STATUS.md` and commit.
+- Every closed step = one commit. Every closed element = one pull request that you merge. Details in `docs/05-github.md`.
+
+## 6. Format of every proposal
+
+```
+📍 Where we are  Fan · step C.2 Mockup · active styles: rams, neumorphic
+✅ Done          G1 approved on 04/12 (docs/specs/fan.md)
+➡️ I propose     Rams canvas: 5 states × S/M/L × light/dark, cases 5 speeds and continuous (level → scale)
+                 Neumorphic canvas: same (level.discrete-few → dots, continuous → track)
+🙋 Need from you  Look at the two canvases and say "ok" or what to change
+🚦 Gate          G2 — mockups approved
+```
+
+## 7. What Claude does not do
+- Does not write logic before G2, nor compositions before G3.
+- Does not make a card exclusive unless the choice is in the approved spec.
+- Does not put style conditions in logic.
+- Does not add a control to the vocabulary without mapping it in every style.
+- Does not tick `[x]` before G5, does not merge and does not push to `main`.
+- Does not work on two elements in parallel.
+
+## 8. Exceptions
+- **Fix** of a closed card: a new element "fix: …", C.1 reduced to one line; C.2 is skipped only if the defect is not visual.
+- **Card only for some styles**: allowed as an **exclusive card** (CLAUDE.md §12), declared in `catalog.json` and approved at G1. Logic stays shared; steps C.2 and C.5 cover only the card's styles.
+- **Extending an exclusive card to another style**: a new element on branch `card/<card>`, Path C from step C.2 for the new style; `catalog.json` updated.

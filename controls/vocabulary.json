@@ -1,88 +1,188 @@
 {
-  "$comment": "Vocabolario dei controlli semantici: cosa la logica di una card espone nel view-model. Le card dicono COSA (un livello, un selettore di modalità), gli stili decidono COME disegnarlo (styles/<stile>/controls.json). Ogni stile deve mappare ogni kind e ogni case (regola di completezza, CLAUDE.md §3).",
+  "$comment": "Vocabulary of semantic controls: what a card's logic exposes in the view-model. Cards say WHAT (a level, a mode selector), styles decide HOW to draw it (styles/<style>/controls.json). Every style must map every kind and every case (completeness rule, CLAUDE.md §3).",
   "version": 1,
   "common": {
-    "available": "boolean — false se l'entità è unavailable/unknown",
-    "pending": "boolean — comando inviato, stato non ancora confermato",
-    "confirm": "none | tap | hold | pin — imposto dalla logica per i domini sensibili, la parte deve rispettarlo"
+    "available": "boolean — false if the entity is unavailable/unknown",
+    "pending": "boolean — command sent, state not confirmed yet",
+    "confirm": "none | tap | hold | pin — set by the logic for sensitive domains; the part must honour it"
   },
   "kinds": {
     "toggle": {
-      "meaning": "acceso / spento",
-      "fields": { "on": "boolean", "toggle": "() => void" },
-      "cases": ["default"]
+      "meaning": "on / off",
+      "fields": {
+        "on": "boolean",
+        "toggle": "() => void"
+      },
+      "cases": [
+        "default"
+      ]
     },
     "state": {
-      "meaning": "testo breve dello stato, con il suo tono",
-      "fields": { "text": "string", "tone": "on | off | alarm | unavailable" },
-      "cases": ["default"]
+      "meaning": "short state text with its tone",
+      "fields": {
+        "text": "string",
+        "tone": "on | off | alarm | unavailable"
+      },
+      "cases": [
+        "default"
+      ]
     },
     "reading": {
-      "meaning": "valore numerico in sola lettura",
-      "fields": { "value": "number", "unit": "string", "precision": "number", "label": "string?" },
-      "cases": ["default"]
+      "meaning": "read-only numeric value",
+      "fields": {
+        "value": "number",
+        "unit": "string",
+        "precision": "number",
+        "label": "string?"
+      },
+      "cases": [
+        "default"
+      ]
     },
     "level": {
-      "meaning": "valore regolabile in una gamma: luminosità, posizione, velocità, volume",
-      "fields": { "value": "number", "min": "number", "max": "number", "step": "number", "steps": "number[]? — valori ammessi se discreto", "labels": "string[]? — etichette dei passi", "unit": "string", "set": "(v: number) => void" },
-      "cases": ["continuous", "discrete-few", "discrete-many"],
-      "case_rule": "discrete-few: steps.length <= 6 · discrete-many: steps.length > 6 · continuous: steps assente"
+      "meaning": "value adjustable within a range: brightness, position, speed, volume",
+      "fields": {
+        "value": "number",
+        "min": "number",
+        "max": "number",
+        "step": "number",
+        "steps": "number[]? — allowed values if discrete",
+        "labels": "string[]? — step labels",
+        "unit": "string",
+        "set": "(v: number) => void"
+      },
+      "cases": [
+        "continuous",
+        "discrete-few",
+        "discrete-many"
+      ],
+      "case_rule": "discrete-few: steps.length <= 6 · discrete-many: steps.length > 6 · continuous: steps absent"
     },
     "setpoint": {
-      "meaning": "valore obiettivo distinto dal valore attuale: termostato, forno",
-      "fields": { "target": "number", "current": "number?", "min": "number", "max": "number", "step": "number", "unit": "string", "set": "(v: number) => void" },
-      "cases": ["default"]
+      "meaning": "target value distinct from the current value: thermostat, oven",
+      "fields": {
+        "target": "number",
+        "current": "number?",
+        "min": "number",
+        "max": "number",
+        "step": "number",
+        "unit": "string",
+        "set": "(v: number) => void"
+      },
+      "cases": [
+        "default"
+      ]
     },
     "mode-select": {
-      "meaning": "scelta di una modalità fra opzioni con nome",
-      "fields": { "options": "{ id, label, icon? }[]", "active": "string", "select": "(id: string) => void" },
-      "cases": ["few", "many"],
+      "meaning": "choice of a mode among named options",
+      "fields": {
+        "options": "{ id, label, icon? }[]",
+        "active": "string",
+        "select": "(id: string) => void"
+      },
+      "cases": [
+        "few",
+        "many"
+      ],
       "case_rule": "few: options.length <= 6 · many: options.length > 6"
     },
     "action": {
-      "meaning": "un comando senza stato proprio: scena, script, pulsante",
-      "fields": { "label": "string", "icon": "string", "primary": "boolean", "run": "() => void" },
-      "cases": ["default", "primary"]
+      "meaning": "a command without its own state: scene, script, button",
+      "fields": {
+        "label": "string",
+        "icon": "string",
+        "primary": "boolean",
+        "run": "() => void"
+      },
+      "cases": [
+        "default",
+        "primary"
+      ]
     },
     "duration": {
-      "meaning": "tempo regolabile o residuo: timer, ritardo",
-      "fields": { "seconds": "number", "running": "boolean", "set": "(s: number) => void" },
-      "cases": ["default"]
+      "meaning": "adjustable or remaining time: timer, delay",
+      "fields": {
+        "seconds": "number",
+        "running": "boolean",
+        "set": "(s: number) => void"
+      },
+      "cases": [
+        "default"
+      ]
     },
     "color": {
-      "meaning": "colore o temperatura colore",
-      "fields": { "mode": "hs | temp", "value": "[h, s] | kelvin", "presets": "array?", "set": "(v) => void" },
-      "cases": ["default"]
+      "meaning": "colour or colour temperature",
+      "fields": {
+        "mode": "hs | temp",
+        "value": "[h, s] | kelvin",
+        "presets": "array?",
+        "set": "(v) => void"
+      },
+      "cases": [
+        "default"
+      ]
     },
     "trend": {
-      "meaning": "andamento storico di un valore",
-      "fields": { "points": "{ t, v }[]", "unit": "string" },
-      "cases": ["default"]
+      "meaning": "historical trend of a value",
+      "fields": {
+        "points": "{ t, v }[]",
+        "unit": "string"
+      },
+      "cases": [
+        "default"
+      ]
     },
     "summary": {
-      "meaning": "insieme di indicatori brevi cliccabili: luci accese, finestre aperte",
-      "fields": { "items": "{ text, tone, icon?, action? }[]" },
-      "cases": ["default"]
+      "meaning": "set of short clickable indicators: lights on, windows open",
+      "fields": {
+        "items": "{ text, tone, icon?, action? }[]"
+      },
+      "cases": [
+        "default"
+      ]
     },
     "events": {
-      "meaning": "elenco cronologico di eventi",
-      "fields": { "items": "{ time, text, tone, icon? }[]" },
-      "cases": ["default"]
+      "meaning": "chronological list of events",
+      "fields": {
+        "items": "{ time, text, tone, icon? }[]"
+      },
+      "cases": [
+        "default"
+      ]
     },
     "transport": {
-      "meaning": "comandi di riproduzione",
-      "fields": { "playing": "boolean", "play": "fn", "pause": "fn", "next": "fn?", "prev": "fn?" },
-      "cases": ["default"]
+      "meaning": "playback commands",
+      "fields": {
+        "playing": "boolean",
+        "play": "fn",
+        "pause": "fn",
+        "next": "fn?",
+        "prev": "fn?"
+      },
+      "cases": [
+        "default"
+      ]
     },
     "media-frame": {
-      "meaning": "immagine o stream: copertina, telecamera",
-      "fields": { "src": "string", "kind": "image | stream", "aspect": "number" },
-      "cases": ["default"]
+      "meaning": "image or stream: cover art, camera",
+      "fields": {
+        "src": "string",
+        "kind": "image | stream",
+        "aspect": "number"
+      },
+      "cases": [
+        "default"
+      ]
     },
     "keypad": {
-      "meaning": "inserimento di un codice (allarme, ConfirmGate con PIN)",
-      "fields": { "length": "number?", "submit": "(code: string) => void" },
-      "cases": ["default"]
+      "meaning": "code entry (alarm, ConfirmGate with PIN)",
+      "fields": {
+        "length": "number?",
+        "submit": "(code: string) => void"
+      },
+      "cases": [
+        "default"
+      ]
     }
   }
 }

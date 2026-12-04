@@ -2,7 +2,7 @@
   "name": "nh-cards",
   "version": "0.0.1",
   "private": true,
-  "description": "Libreria di card Lovelace multi-stile (Rams, Neumorphic, \u2026)",
+  "description": "Multi-style Lovelace card library (Rams, Neumorphic, \u2026)",
   "type": "module",
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",

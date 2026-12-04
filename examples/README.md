@@ -1,6 +1,6 @@
-# Esempi
+# Examples
 
-- `<card>.yaml` — config di esempio di ogni card chiusa. È **identica in ogni stile**: per cambiare stile basta `material:`.
-- `dashboard-confronto.yaml` — la dashboard di test: ogni card affiancata in tutti gli stili, stessa config.
+- `<card>.yaml` — example config for every closed card. It is **identical in every style**: to change style, only change `material:`.
+- `dashboard-comparison.yaml` — the test dashboard: every card side by side in all styles, same config.
 
-Si aggiornano al passo C.7 di ogni card (docs/05-github.md).
+Updated at step C.7 of every card (docs/05-github.md).

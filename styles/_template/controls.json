@@ -1,5 +1,5 @@
 {
-  "$comment": "Compila: elenca le parti dello stile e mappa ogni kind/case del vocabolario a una parte.",
+  "$comment": "Fill in: list the style's parts and map every kind/case of the vocabulary to a part.",
   "style": "_template",
   "parts": {},
   "map": {

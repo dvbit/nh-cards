@@ -1,13 +1,13 @@
-# <Stile> — origine
+# <Style> — origin
 
 - **Design System:** «…» — link
-- **Tela mockup:** «…» — link
-- Principio: …
+- **Mockup canvas:** «…» — link
+- Principle: …
 
-## Nomi Design System → token semantici
-| Design System | Contratto | Note |
+## Design System names → semantic tokens
+| Design System | Contract | Notes |
 |---|---|---|
 
-## Parti
-| Componente DS | Parte |
+## Parts
+| DS component | Part |
 |---|---|

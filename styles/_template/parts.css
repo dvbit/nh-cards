@@ -1,4 +1,4 @@
-/* <Stile> — pelle delle parti dello stile.
-   Una sezione per ogni parte elencata in styles/<stile>/controls.json, più .nh-tile e la tipografia
-   (.nh-label, .nh-title, .nh-hero, .nh-numeral). Classi: .nh-<parte>, stati con data-state.
-   Il valore 0..100 di una parte arriva come --nh-value. Solo var(--nh-*). Esempi: styles/rams/parts.css. */
+/* <Style> — skin of the style's parts.
+   One section for every part listed in styles/<style>/controls.json, plus .nh-tile and typography
+   (.nh-label, .nh-title, .nh-hero, .nh-numeral). Classes: .nh-<part>, states via data-state.
+   A part's 0..100 value arrives as --nh-value. Only var(--nh-*). Examples: styles/rams/parts.css. */

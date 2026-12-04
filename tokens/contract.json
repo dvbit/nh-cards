@@ -1,5 +1,5 @@
 {
-  "$comment": "Token semantici che ogni stile deve fornire (solo la PELLE: colori, ombre, tipografia, misure). 'modes' = la chiave richiede valori light e dark. Aggiungere una chiave obbliga tutti gli stili a definirla (CLAUDE.md §2). Le parti e i controlli stanno in controls/vocabulary.json e styles/<stile>/controls.json.",
+  "$comment": "Semantic tokens every style must provide (SKIN only: colours, shadows, typography, sizes). 'modes' = the key needs light and dark values. Adding a key forces every style to define it (CLAUDE.md §2). Parts and controls live in controls/vocabulary.json and styles/<style>/controls.json.",
   "version": 1,
   "groups": {
     "color": {
