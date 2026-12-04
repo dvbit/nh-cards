@@ -33,7 +33,8 @@ For a new style: add its column in D, its table in E and its three columns in F 
 | B6 | Style registry: skin + parts + compositions, chosen by `material`, `data-mode` | [ ] | [ ] | F1 |
 | B7 | Errors "card not available for <style>" / "composition missing for <style>" | [ ] | [ ] | F1 |
 | B8 | `getGridOptions` S/M/L + `getStubConfig` | [ ] | [ ] | F1 |
-| B9 | i18n (it, en) | [ ] | [ ] | F1 |
+| B9 | i18n: en, it, es, de, fr; language from the HA user, fallback en; completeness check | [ ] | [ ] | F1 |
+| B9b | Native-speaker review of it, es, de, fr before the first release | [ ] | — | F2 |
 | B10 | Subscriptions: history, statistics | [ ] | [ ] | F2 |
 | B11 | Subscriptions: logbook | [ ] | [ ] | F3 |
 

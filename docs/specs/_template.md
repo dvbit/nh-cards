@@ -57,7 +57,9 @@ Mark in **bold** every choice that differs from the style's default map, with th
 Missing attributes, out-of-range values, missing entity, long texts, extreme control cases (1 step, 100 steps, 12 modes…).
 
 ## Accessibility and texts
-ARIA roles per control, labels, i18n texts.
+ARIA roles per control, labels. New i18n keys, with the English text (the other four languages are added at C.4):
+| Key | English |
+|---|---|
 
 ## Gates
 - [ ] G1 spec approved

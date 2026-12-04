@@ -36,6 +36,7 @@ nh-cards/
 │   ├── _template/          ← starting point for a new style
 │   ├── rams/               ← README (showcase) · tokens · parts.css · controls.json · gallery.html · screenshots/ · SOURCE.md
 │   └── neumorphic/         ← same
+├── i18n/                   ← UI texts: en, it, es, de, fr
 ├── examples/               ← YAML config for each card + comparison dashboard across styles
 └── scripts/
     ├── build-tokens.mjs    ← validates each style's skin, control completeness and the catalogue; generates tokens.css

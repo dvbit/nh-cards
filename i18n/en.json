@@ -1,0 +1,9 @@
+{
+  "state.on": "on",
+  "state.off": "off",
+  "state.pending": "updating…",
+  "state.unavailable": "unavailable",
+  "error.card_not_available": "card not available for {style}",
+  "error.composition_missing": "composition missing for {style}",
+  "confirm.hold": "hold to confirm"
+}

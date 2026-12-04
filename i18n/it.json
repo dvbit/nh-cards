@@ -1,0 +1,9 @@
+{
+  "state.on": "acceso",
+  "state.off": "spento",
+  "state.pending": "in aggiornamento…",
+  "state.unavailable": "non disponibile",
+  "error.card_not_available": "card non disponibile per {style}",
+  "error.composition_missing": "composizione mancante per {style}",
+  "confirm.hold": "tieni premuto per confermare"
+}

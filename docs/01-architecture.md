@@ -83,7 +83,7 @@ test/            mock-hass.ts · logic tests · visual tests per style and per h
 | `actions.ts` | Gestures → `hass-action`; applies the controls' `confirm` |
 | `style.ts` | Style registry (skin + parts + compositions), chosen by `material`, `data-mode` from `hass.themes.darkMode` |
 | `schema.ts` | Config schemas used by `setConfig` and the editor |
-| `i18n.ts` | Texts, Italian first |
+| `i18n.ts` | `t(key, params)` from `i18n/<lang>.json`; language from the HA user, fallback English; five languages: en, it, es, de, fr |
 | `hass-subscriptions.ts` | History, statistics, logbook over WebSocket |
 
 ### Common config

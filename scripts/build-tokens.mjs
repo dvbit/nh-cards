@@ -3,6 +3,7 @@
 //   - tokens.json against tokens/contract.json (the skin)          → writes styles/<style>/tokens.css
 //   - controls.json against controls/vocabulary.json (completeness: every kind/case mapped to a declared part)
 //   - catalog.json (styles of each card exist; a card with logic has a composition in each of its styles)
+//   - i18n/<lang>.json (en, it, es, de, fr complete)
 // Usage: node scripts/build-tokens.mjs [style ...]   (no args = all styles; folders starting with "_" are skipped)
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -144,5 +145,30 @@ if (existsSync(catalogFile)) {
 } else {
   failed = true;
   console.error("✗ catalog.json missing");
+}
+// i18n: every key of en.json exists, non-empty, in every language file.
+const LANGS = ["en", "it", "es", "de", "fr"];
+const i18nDir = join(root, "i18n");
+if (existsSync(i18nDir)) {
+  const files = Object.fromEntries(LANGS.map((l) => [l, join(i18nDir, `${l}.json`)]));
+  const errors = [];
+  for (const [l, f] of Object.entries(files)) if (!existsSync(f)) errors.push(`${l}.json missing`);
+  if (!errors.length) {
+    const data = Object.fromEntries(LANGS.map((l) => [l, JSON.parse(readFileSync(files[l], "utf8"))]));
+    for (const key of Object.keys(data.en)) {
+      for (const l of LANGS) if (typeof data[l][key] !== "string" || !data[l][key].trim()) errors.push(`${l}.json: "${key}" missing or empty`);
+    }
+    for (const l of LANGS) for (const key of Object.keys(data[l])) if (!(key in data.en)) errors.push(`${l}.json: "${key}" is not in en.json`);
+  }
+  if (errors.length) {
+    failed = true;
+    console.error(`✗ i18n: ${errors.length} error(s)`);
+    for (const e of errors) console.error(`   - ${e}`);
+  } else {
+    console.log(`✓ i18n: ${LANGS.join(", ")} complete`);
+  }
+} else {
+  failed = true;
+  console.error("✗ i18n/ missing");
 }
 process.exit(failed ? 1 : 0);

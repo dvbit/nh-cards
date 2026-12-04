@@ -74,7 +74,7 @@ A change to a source of truth propagates to its copies **in the same change**.
 
 ## 9. Quality
 1. **Accessibility** in every composition: contrast as per Design System, touch targets ≥ 44px, visible focus, ARIA consistent with the control (`aria-pressed`, `role="slider"`, `role="radiogroup"`…), `prefers-reduced-motion`.
-2. **Language**: UI Italian first, text in i18n files (never strings in templates); code, identifiers and commits in English.
+2. **Languages**: the UI ships in **English, Italian, Spanish, German and French** (`i18n/<lang>.json`); the language follows the HA user, with English as fallback. Every UI text lives in the i18n files (never in templates) and must exist in **all five** languages; the script checks it. Code, identifiers, commits and documentation are in English.
 3. **Performance**: no polling; WebSocket subscriptions with unsubscribe.
 4. **Tests**: logic has view-model tests (all states and control cases); every composition has a visual test per style.
 
@@ -85,6 +85,7 @@ A change to a source of truth propagates to its copies **in the same change**.
 - [ ] required parts present in every style (`controls.json`, `parts.css`, Design System);
 - [ ] `logic.ts` with green tests;
 - [ ] one composition for **every style of the card**, with a visual test;
+- [ ] all new texts present in the five languages (en, it, es, de, fr);
 - [ ] `build-tokens` passes;
 - [ ] HA test passed in **both hosts** (panel and Lovelace), in every style of the card, light and dark;
 - [ ] **showcase**: `showcase/<card>.html` for each style, screenshots generated with `npm run screenshots`, the card's row in every style README and in the comparison in the main README;
