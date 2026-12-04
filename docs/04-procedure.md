@@ -5,11 +5,28 @@ Claude does not skip steps, does not open two elements at once and does not pass
 The state lives in `STATUS.md`; progress in `CHECKLIST.md`.
 
 ## 1. At the start of every session
-1. Claude reads `CLAUDE.md`, `STATUS.md`, `CHECKLIST.md`.
-2. It tells you **where we are** and **what it proposes**, in the format of § 6.
-3. It waits for your answer before changing files.
+1. `CLAUDE.md` is already in the chat: it loads automatically when the repository is attached. Claude does not read it again.
+2. Claude reads **`STATUS.md` only**, then the files and sections it lists under "Read for this step" — nothing else unless the step turns out to need it.
+3. It tells you **where we are** and **what it proposes**, in the format of § 6.
+4. It waits for your answer before changing files.
 
 If `STATUS.md` is at the beginning, start from **Path A**.
+
+### What to read for each step
+When Claude closes a step, it writes the next step's reading list into `STATUS.md` from this table:
+
+| Step | Read |
+|---|---|
+| A.x | this file § 2; `docs/05-github.md`; `CHECKLIST.md` § A–B |
+| B.x | this file § 3; `docs/02-styles.md`; `styles/<style>/` (`SOURCE.md`, `controls.json`); `CHECKLIST.md` § D–E, the style's rows only |
+| C.1 | this file § 4; `docs/specs/_template.md`; `docs/01-architecture.md` § "Semantic controls" and "Card catalogue"; the element's row in `CHECKLIST.md` § F or H |
+| C.2 | the element's spec; `docs/03-workflow.md`; `docs/02-styles.md` § 2–3; `controls.json` of each style of the element |
+| C.3 | the element's spec; `docs/02-styles.md` § 2; the style's `controls.json` and `parts.css` |
+| C.4 | the element's spec; `docs/01-architecture.md` § "Core" and "Semantic controls" |
+| C.5 | the element's spec; `docs/02-styles.md` § 3; the approved mockups |
+| C.6 | the element's spec; `CLAUDE.md` § 14 (already loaded) |
+| C.7 | `docs/05-github.md`; the element's rows in `CHECKLIST.md` |
+| method change | the files the change touches |
 
 ## 2. Path A — Project setup (once)
 

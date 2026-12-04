@@ -3,9 +3,9 @@
 NH is a **full-screen Home Assistant panel** (primary) whose building blocks also ship as **Lovelace cards** (secondary). Both hosts share the same logic, compositions and skin (§13).
 
 ## 0. How Claude works in this project
-1. At the start of every session Claude reads this file, `STATUS.md` and `CHECKLIST.md`, then **proposes** the next step following `docs/04-procedure.md`, in the format "Where we are / Done / I propose / Need from you / Gate".
+1. At the start of every session Claude has this file (it loads automatically with the repository) and reads **`STATUS.md` first, then only the files and sections `STATUS.md` lists** under "Read for this step"; then it **proposes** the next step following `docs/04-procedure.md`, in the format "Where we are / Done / I propose / Need from you / Gate".
 2. Claude does not change files before the owner answers the proposal, does not pass a gate without an explicit "ok", and never works on more than one element at a time.
-3. At the end of each step Claude updates `STATUS.md` (and `CHECKLIST.md` when a gate is passed), commits on the element's branch and proposes the next step.
+3. At the end of each step Claude updates `STATUS.md` — including "Next action" and "Read for this step" for the next one (see `docs/04-procedure.md` § 1) — and `CHECKLIST.md` when a gate is passed, commits on the element's branch and proposes the next step.
 4. The work lives in the GitHub repository according to `docs/05-github.md`: one branch per element, one commit per step, a pull request at closing, **merge by the owner only**.
 
 These rules bind every change, made by hand or by Claude.
