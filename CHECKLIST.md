@@ -12,6 +12,10 @@ For a new style: add its column in D, its table in E and its three columns in F 
 | A2 | Repository: Vite + TS + Lit, single bundle, lint, test runner, `mock-hass` (A.2)
 | A2b | Integration `nh`: registers the panel, serves the bundle, registers the Lovelace resource (A.2) | [ ] | F1 | | [ ] | F1 |
 | A3 | Panel visible in HA + Lovelace test dashboard, dev bundle from the dev server (A.3, gate G-A) | [ ] | F1 |
+| A3b | GlassHome installed temporarily as an add-on (benchmark) | [ ] | F1 |
+| A3c | Bundle-size budget fixed | [ ] | F1 |
+| A3d | Benchmark baseline at G-A (`docs/benchmarks.md`) | [ ] | F1 |
+| A3e | Benchmark after the first two cards | [ ] | F1 |
 | A4 | Private GitHub repository, rules of `docs/05-github.md` applied | [ ] | F1 |
 | A4b | Screenshot script working (`npm run screenshots`) | [ ] | F1 |
 | A4c | Claude Project with instructions pointing to the repository | [ ] | F1 |
@@ -71,6 +75,7 @@ For every control: TypeScript type, builder helper, case computation, tests.
 | B.4 HA theme `theme.yaml` generated | [ ] | [ ] |
 | B.5 Gallery approved (G-B3) | [ ] | [ ] |
 | B.5 HA theme tried in HA, light and dark (G-B3) | [ ] | [ ] |
+| B.5 Visual-difference threshold fixed; blur/shadows measured on the tablet (G-B3) | [ ] | [ ] |
 | B.6 Design System aligned + "Mapping to Lovelace" | [ ] | [ ] |
 | B.6 The style's mockup canvas | [ ] | [ ] |
 | B.6 Showcase README + gallery screenshots | [ ] | [ ] |
@@ -176,7 +181,7 @@ Same columns as section F.
 
 ## Phases (work order)
 
-- **F1 — Foundations:** A1–A4c, B1–B9 (with B1b–B1e), C (toggle, state, reading, level, action), D for the active styles, E (parts used by the F1 cards), F1–F2, H1–H5, G1–G2.
+- **F1 — Foundations:** A1–A4c (with A2b, A3b–A3e), B1–B9 (with B1b–B1e), C (toggle, state, reading, level, action), D for the active styles, E (parts used by the F1 cards), F1–F2, H1–H5, G1–G2.
 - **F2 — Everyday dashboard:** A5, B10, C (setpoint, mode-select, duration, trend, summary, color), F3–F8, H6–H8, G3–G4.
 - **F3 — What GlassHome does not offer:** B11, C (events, keypad), F9–F12, G5–G7.
 - **F4 — Polish:** C (transport, media-frame), F13–F16, H9, G8, new styles.

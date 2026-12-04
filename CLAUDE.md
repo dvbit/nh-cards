@@ -115,3 +115,18 @@ A change to a source of truth propagates to its copies **in the same change**.
 5. Users and permissions are HA's: the panel shows what the HA user may see, and rule 7.4 still applies — hiding a view is not protection.
 6. Performance and fidelity are measured in both hosts (§14).
 
+## 14. Performance and fidelity
+1. Budgets, checked at the gates and measured on the **slowest real target: the wall tablet**, in both hosts:
+
+| Budget | Target | Checked at |
+|---|---|---|
+| Tap → visible feedback | < 100 ms, shown locally before HA confirms | G4 (tests) + G5 (device) |
+| Drag (slider, arc, knob) | 60 fps; the value follows the finger locally; service calls throttled | G5 (device) |
+| Unrelated state change | no re-render of the card (proven by a test) | G3 |
+| Bundle size | budget fixed at A.2, checked on every pull request | every PR |
+| Visual difference from the approved mockup | below the threshold fixed at G-B3 for the style | G4 |
+
+2. Animations use only `transform` and `opacity`; heavy blur and large shadows are measured on the tablet before they are approved at G-B3.
+3. **GlassHome benchmark:** GlassHome is installed temporarily as a Home Assistant add-on and compared side by side with NH on the wall tablet, with the same entities: once at G-A (baseline), and again after the first two cards are closed. Results go in `docs/benchmarks.md`.
+4. If NH is noticeably slower or less smooth than GlassHome, Claude stops and proposes the fix before starting another card.
+

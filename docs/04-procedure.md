@@ -17,7 +17,7 @@ If `STATUS.md` is at the beginning, start from **Path A**.
 |---|---|---|---|
 | A.1 | Summarises the scheme and asks which styles to activate | choose the styles | — |
 | A.2 | Prepares the repository on branch `setup` (Vite + TS + Lit, single bundle, tests, `mock-hass`), the core (card element, `define`, actions, schema, style registry, conditions), both hosts (`hosts/panel` with an empty layout, `hosts/lovelace` with `BaseCard`) and the `nh` integration | — | build and tests pass |
-| A.3 | Guides you to install the `nh` integration in HA (dev bundle from the dev server) and to create the Lovelace test dashboard | you install it | **G-A:** the NH panel appears in the sidebar showing a test card; the same card works in the Lovelace test dashboard; both switch style with `material:` |
+| A.3 | Guides you to install the `nh` integration in HA (dev bundle from the dev server) and to create the Lovelace test dashboard; guides you to install GlassHome temporarily as an add-on; fixes the bundle-size budget | you install them | **G-A:** the NH panel appears in the sidebar showing a test card; the same card works in the Lovelace test dashboard; both switch style with `material:`; **baseline benchmark** against GlassHome on the wall tablet recorded in `docs/benchmarks.md` |
 | A.4 | Opens the `setup` pull request | merge the PR | merge |
 | A.5 | Starts Path B for each chosen style, one at a time | — | — |
 
@@ -46,9 +46,9 @@ Order: the one in `CHECKLIST.md`, phase by phase. An exception only for a direct
 | C.3 **Parts** | Only if an approved mockup needed new parts: adds them to the style (`controls.json`, `parts.css`, `parts/`, gallery, Design System) | — | script green |
 | C.4 **Logic** | `src/cards/<card>/logic.ts` + schema + texts in the five languages + view-model tests on all states and cases | — | **G3:** tests green |
 | C.5 **Compositions** | `styles/<style>/cards/<card>.ts` for every style of the card, faithful to the mockups; visual tests; `showcase/<card>.html` for every style of the card | — | **G4:** visual tests green, no literal values |
-| C.6 **HA test** | Gives you the YAML config (layout slot for the panel, card config for Lovelace) and what to check: states, sizes, light/dark, **every style of the card** by changing `material:` (and the "not available" message in an excluded style), **both hosts**, phone/tablet, non-admin user | test | **G5:** test passed |
+| C.6 **HA test** | Checks the performance budgets (CLAUDE.md §14) on the wall tablet with you. Gives you the YAML config (layout slot for the panel, card config for Lovelace) and what to check: states, sizes, light/dark, **every style of the card** by changing `material:` (and the "not available" message in an excluded style), **both hosts**, phone/tablet, non-admin user | test | **G5:** test passed |
 | C.7 **Closing** | `npm run check`; the card's screenshots for every style; rows in the showcases and in the comparison; `examples/<card>.yaml` and the comparison dashboard; `CHECKLIST.md`, `STATUS.md`, changelog; opens the pull request with the showcase | review and merge the PR | **merge** |
-| C.8 | After the merge, proposes the next card | confirm | — |
+| C.8 | After the merge, proposes the next card. After the **second** card closed, proposes the second GlassHome benchmark first | confirm | — |
 
 A "no" at a gate sends the work back to the step the correction points to: a layout problem goes back to C.2, wrong behaviour to C.4, a part that does not hold up to C.3. Claude notes it in `STATUS.md`.
 
@@ -75,6 +75,7 @@ A "no" at a gate sends the work back to the step the correction points to: a lay
 - Does not add a control to the vocabulary without mapping it in every style.
 - Does not tick `[x]` before G5, does not merge and does not push to `main`.
 - Does not work on two elements in parallel.
+- Does not start a new card while a performance budget is failing or NH trails GlassHome in the benchmark (CLAUDE.md §14.4).
 
 ## 8. Exceptions
 - **Fix** of a closed card: a new element "fix: …", C.1 reduced to one line; C.2 is skipped only if the defect is not visual.

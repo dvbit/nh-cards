@@ -28,6 +28,7 @@ nh-cards/
 │   ├── 03-workflow.md      ← from mockup to composition, sync with the Design Systems
 │   ├── 04-procedure.md     ← the fixed sequence of steps and gates Claude proposes
 │   ├── 05-github.md        ← branches, commits, pull requests, showcases and examples
+│   ├── benchmarks.md       ← performance runs: NH panel, NH Lovelace, GlassHome
 │   └── specs/_template.md  ← card spec template
 ├── catalog.json            ← cards and the styles they exist in ("*" or exclusive cards)
 ├── tokens/contract.json    ← mandatory skin tokens

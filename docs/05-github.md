@@ -5,7 +5,7 @@ Chats read and write here; files uploaded as knowledge to a Claude Project are o
 
 ## Repository
 - Private on the owner's account; it becomes public only for HACS distribution, by explicit decision.
-- `main` always works: `build-tokens` green, tests green, screenshots up to date.
+- `main` always works: `build-tokens` green, tests green, screenshots up to date, bundle within budget (CLAUDE.md §14).
 
 ## Who does what
 | Action | Who |
