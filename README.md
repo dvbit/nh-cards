@@ -9,7 +9,7 @@ Uno stile non è solo un colore: decide **disposizione, controlli e pelle**. Per
 | **Composizione** | disposizione e scelta delle parti (manopola, arco, slider, tasti…) | `styles/<stile>/cards/` — una per card per stile |
 | **Pelle** | colori, ombre, tipografia, misure | `styles/<stile>/tokens.json` + `parts.css` |
 
-La config YAML di una card è identica in ogni stile: cambiando `material:` cambiano disposizione, controlli e aspetto.
+La config YAML di una card è identica in ogni stile in cui la card esiste: cambiando `material:` cambiano disposizione, controlli e aspetto. Una card può anche essere **esclusiva** di alcuni stili (`catalog.json`), sempre nel loro linguaggio visivo.
 I mockup si fanno in Claude Design, sulla tela di ogni stile, con le stesse classi e lo stesso CSS delle composizioni finali.
 
 > Il prefisso `nh` (tag `nh-*`, card `custom:nh-*`, variabili `--nh-*`) è un segnaposto: se lo cambi, cambialo ovunque in un colpo solo.
@@ -28,6 +28,7 @@ nh-cards/
 │   ├── 04-procedura.md     ← la sequenza fissa di passi e gate che Claude propone
 │   ├── 05-github.md        ← branch, commit, pull request, vetrine ed esempi
 │   └── specs/_template.md  ← modello di specifica di una card
+├── catalog.json            ← le card e gli stili in cui esistono ("*" o card esclusive)
 ├── tokens/contract.json    ← token obbligatori della pelle
 ├── controls/vocabulary.json← controlli semantici (toggle, level, setpoint, mode-select…) con i loro casi
 ├── styles/

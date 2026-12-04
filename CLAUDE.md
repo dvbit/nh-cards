@@ -20,7 +20,7 @@ I dettagli stanno in `docs/`; qui c'è ciò che non si discute.
 1. La logica non conosce gli stili: vietato `if (stile === …)` in `src/`. Ogni differenza tra stili vive nella cartella dello stile.
 2. La composizione usa **solo** il view-model della card e le parti del proprio stile. Non chiama servizi HA, non legge `hass` direttamente.
 3. Colori, ombre, raggi, font e dimensioni letterali sono vietati in `src/` e nelle composizioni: solo `var(--nh-…)` e layout strutturale.
-4. Lo stile si sceglie con `material: <stile>`; la config YAML di una card è **identica in ogni stile**.
+4. Lo stile si sceglie con `material: <stile>`; la config YAML di una card è **identica in ogni stile in cui la card esiste** (§12).
 
 ## 2. Contratto dei token (la pelle)
 1. Ogni stile fornisce **tutte** le chiavi di `tokens/contract.json`, in chiaro e scuro dove richiesto. `scripts/build-tokens.mjs` deve passare.
@@ -54,7 +54,7 @@ Un cambio a una fonte di verità si propaga alle copie **nella stessa modifica**
 
 ## 6. Contratto delle card
 1. La card (`custom:nh-<nome>`) estende `BaseCard`: config comune (`entity`/`entities`, `name`, `icon`, `size`, `material`, `tap_action`, `hold_action`, `double_tap_action`, `confirm`), validazione con schema, `watched()`, stati comuni (**unavailable, pending, error** con isolamento degli errori), `getGridOptions()` S/M/L, `getStubConfig()`, editor generato dallo schema.
-2. `logic.ts` produce il view-model; `BaseCard` sceglie la composizione dello stile attivo e gliela passa. Se uno stile non ha la composizione di una card, la card mostra lo stato **error** con il messaggio "composizione mancante per <stile>": nessun ripiego silenzioso su un altro stile.
+2. `logic.ts` produce il view-model; `BaseCard` sceglie la composizione dello stile attivo e gliela passa. Se la card non è prevista per lo stile attivo (`catalog.json`), mostra lo stato **error** con il messaggio "card non disponibile per <stile>"; se è prevista ma la composizione manca, "composizione mancante per <stile>". Mai un ripiego silenzioso su un altro stile.
 3. Registrazione con `define()` (controllo `customElements.get`), tag `nh-<nome>`, parti `nh-<stile>-<parte>` se sono custom element.
 
 ## 7. Azioni e sicurezza
@@ -75,12 +75,13 @@ Un cambio a una fonte di verità si propaga alle copie **nella stessa modifica**
 
 ## 10. Definition of Done di una card
 - [ ] specifica in `docs/specs/<card>.md`, con view-model e controlli usati;
-- [ ] mockup approvato per **ogni stile attivo** (stati × taglie × modi × casi);
+- [ ] stili della card dichiarati in `catalog.json` e nella specifica;
+- [ ] mockup approvato per **ogni stile della card** (stati × taglie × modi × casi);
 - [ ] parti necessarie presenti in ogni stile (`controls.json`, `parts.css`, Design System);
 - [ ] `logic.ts` con test verdi;
-- [ ] una composizione per **ogni stile attivo**, con test visivo;
+- [ ] una composizione per **ogni stile della card**, con test visivo;
 - [ ] `build-tokens` passa;
-- [ ] prova in HA superata in ogni stile, in chiaro e scuro;
+- [ ] prova in HA superata in ogni stile della card, in chiaro e scuro;
 - [ ] **vetrina**: `showcase/<card>.html` per ogni stile, screenshot generati con `npm run screenshots`, riga della card nel README di ogni stile e nel confronto del README principale;
 - [ ] **esempio**: `examples/<card>.yaml` e sezione in `examples/dashboard-confronto.yaml`;
 - [ ] `CHECKLIST.md` e `STATO.md` aggiornati; pull request aperta e **fusa dal proprietario**.
@@ -90,3 +91,11 @@ Un cambio a una fonte di verità si propaga alle copie **nella stessa modifica**
 2. Gli screenshot nel repository si generano solo con `scripts/screenshots.mjs`, mai a mano; solo combinazioni principali (taglia M; spenta, accesa, non disponibile; chiaro e scuro).
 3. Versioni semver; changelog; distribuzione via HACS.
 4. Nuovo stile: `docs/02-stili.md` § "Nuovo stile"; README di vetrina dello stile; colonne in checklist e nel confronto; poi una composizione per ogni card già chiusa.
+
+## 12. Card esclusive
+1. `catalog.json` dice in quali stili esiste ogni card: `"*"` = tutti, una lista = card **esclusiva** di quegli stili. Lo script verifica che ogni stile elencato esista.
+2. Anche una card esclusiva ha la logica comune in `src/cards/<card>/`: estenderla a un altro stile significa solo aggiungere mockup e composizione (Percorso C da C.2), e aggiornare `catalog.json`.
+3. Una card esclusiva parla **solo** il linguaggio del suo stile: token, parti e mappa dei controlli dello stile. Una parte nuova che le serve entra nello stile per intero (regola 3.6) ed è riusabile da ogni card di quello stile.
+4. La scelta di rendere una card esclusiva si fa al passo C.1 e si scrive nella specifica con il motivo; va approvata a G1.
+5. Checklist e vetrine mostrano `—` per gli stili esclusi; il confronto del README principale indica "solo <stile>".
+

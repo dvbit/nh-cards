@@ -2,7 +2,7 @@
 
 - **Riga checklist:** <es. D3>
 - **Tipo:** `custom:nh-<nome>`
-- **Stili attivi al momento della specifica:** …
+- **Stili della card:** tutti (`"*"`) | esclusiva di: … — **motivo** (se esclusiva): …
 
 ## Scopo
 Una frase: cosa permette di fare e a chi.
@@ -35,7 +35,7 @@ entity:
 | speed | level | discrete-few, continuous | `percentage`, `percentage_step` / `fan.set_percentage` | none |
 
 ## Composizioni per stile
-Una sottosezione per stile: disposizione per taglia (S / M / L) e parte usata per ogni controllo.
+Una sottosezione per ogni stile della card: disposizione per taglia (S / M / L) e parte usata per ogni controllo.
 Segnare in **grassetto** ogni scelta diversa dalla mappa di default dello stile, con il motivo.
 
 ### rams

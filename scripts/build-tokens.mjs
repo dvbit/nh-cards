@@ -2,6 +2,7 @@
 // Validates every style in styles/:
 //   - tokens.json against tokens/contract.json (the skin)          → writes styles/<style>/tokens.css
 //   - controls.json against controls/vocabulary.json (completeness: every kind/case mapped to a declared part)
+//   - catalog.json (styles of each card exist; a card with logic has a composition in each of its styles)
 // Usage: node scripts/build-tokens.mjs [style ...]   (no args = all styles; folders starting with "_" are skipped)
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -115,5 +116,33 @@ for (const style of styles) {
   writeFileSync(join(stylesDir, style, "tokens.css"), css(tokens));
   const hasParts = existsSync(join(stylesDir, style, "parts.css"));
   console.log(`✓ ${style}: tokens.css written, controls complete${hasParts ? "" : "  (warning: parts.css missing)"}`);
+}
+// catalog.json: every listed style exists; every card whose logic exists has a composition in each of its styles.
+const allStyles = readdirSync(stylesDir).filter((d) => !d.startsWith("_") && statSync(join(stylesDir, d)).isDirectory());
+const catalogFile = join(root, "catalog.json");
+if (existsSync(catalogFile)) {
+  const catalog = JSON.parse(readFileSync(catalogFile, "utf8"));
+  const errors = [];
+  for (const [id, card] of Object.entries(catalog.cards ?? {})) {
+    const cardStyles = card.styles === "*" ? allStyles : card.styles;
+    if (!Array.isArray(cardStyles) || !cardStyles.length) { errors.push(`${id}: "styles" must be "*" or a non-empty list`); continue; }
+    for (const st of cardStyles) if (!allStyles.includes(st)) errors.push(`${id}: style "${st}" does not exist in styles/`);
+    if (existsSync(join(root, "src", "cards", id))) {
+      for (const st of cardStyles) {
+        if (!existsSync(join(stylesDir, st, "cards", `${id}.ts`))) errors.push(`${id}: logic exists but styles/${st}/cards/${id}.ts is missing`);
+      }
+    }
+  }
+  if (errors.length) {
+    failed = true;
+    console.error(`✗ catalog.json: ${errors.length} error(s)`);
+    for (const e of errors) console.error(`   - ${e}`);
+  } else {
+    const exclusive = Object.entries(catalog.cards).filter(([, c]) => c.styles !== "*").length;
+    console.log(`✓ catalog.json: ${Object.keys(catalog.cards).length} card(s), ${exclusive} exclusive`);
+  }
+} else {
+  failed = true;
+  console.error("✗ catalog.json missing");
 }
 process.exit(failed ? 1 : 0);

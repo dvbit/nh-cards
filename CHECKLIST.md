@@ -116,7 +116,7 @@ Materiale di partenza già presente (da verificare nei passi B, non conta come f
 
 ## F. Card (Percorso C)
 
-Colonne per stile: **M** mockup approvato (G2) · **C** composizione con test visivi (G4) · **P** prova in HA (G5). **V** vetrina (screenshot, README, esempio) · **PR** pull request fusa.
+Card esclusive (`catalog.json`): `—` nelle colonne degli stili esclusi. Colonne per stile: **M** mockup approvato (G2) · **C** composizione con test visivi (G4) · **P** prova in HA (G5). **V** vetrina (screenshot, README, esempio) · **PR** pull request fusa.
 
 | # | Card | Spec (G1) | Logica (G3) | rams M | rams C | rams P | neu M | neu C | neu P | V | PR | Fase |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|

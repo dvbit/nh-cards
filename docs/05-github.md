@@ -50,7 +50,7 @@ Il merge lo fa il proprietario dopo aver guardato la vetrina. Se chiede modifich
 | Galleria delle parti di uno stile | `styles/<stile>/screenshots/gallery-<modo>.png` | `npm run screenshots` da `gallery.html` |
 | Card in uno stile | `styles/<stile>/screenshots/cards/<card>-<modo>.png` | `npm run screenshots` da `styles/<stile>/showcase/<card>.html` |
 | Vetrina dello stile | `styles/<stile>/README.md` | Claude aggiunge la riga della card al passo C.7 |
-| Confronto fra stili | `README.md` (radice), sezione "Confronto" | Claude aggiunge la riga della card al passo C.7 |
+| Confronto fra stili | `README.md` (radice), sezione "Confronto" | Claude aggiunge la riga della card al passo C.7 ("solo <stile>" per le esclusive) |
 | Config di esempio | `examples/<card>.yaml` | una per card, identica per tutti gli stili |
 | Dashboard di confronto | `examples/dashboard-confronto.yaml` | ogni card affiancata in tutti gli stili |
 

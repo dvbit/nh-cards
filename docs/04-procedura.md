@@ -39,12 +39,12 @@ Ordine: quello di `CHECKLIST.md`, fase per fase. Un'eccezione all'ordine solo pe
 
 | Passo | Claude propone e fa | Tu | Gate |
 |---|---|---|---|
-| C.1 **Specifica** | `docs/specs/<card>.md` dal modello: domini, config, stati, **view-model** (controlli e casi), azioni, casi limite | leggi | **G1:** specifica approvata |
-| C.2 **Mockup** | Per **ogni stile attivo**, sulla tela dello stile: composizione in tutti gli stati × S/M/L × chiaro/scuro × casi dei controlli. Usa la mappa dello stile; segnala ogni eccezione proposta | guardi | **G2:** mockup approvati (per stile) |
+| C.1 **Specifica** | `docs/specs/<card>.md` dal modello: **stili della card** (tutti o esclusiva, con motivo), domini, config, stati, **view-model** (controlli e casi), azioni, casi limite; aggiorna `catalog.json` | leggi | **G1:** specifica e stili approvati |
+| C.2 **Mockup** | Per **ogni stile della card**, sulla tela dello stile: composizione in tutti gli stati × S/M/L × chiaro/scuro × casi dei controlli. Usa la mappa dello stile; segnala ogni eccezione proposta | guardi | **G2:** mockup approvati (per stile) |
 | C.3 **Parti** | Solo se un mockup approvato ha richiesto parti nuove: le aggiunge allo stile (`controls.json`, `parts.css`, `parts/`, galleria, Design System) | — | script verde |
 | C.4 **Logica** | `src/cards/<card>/logic.ts` + schema + i18n + test del view-model su tutti gli stati e i casi | — | **G3:** test verdi |
-| C.5 **Composizioni** | `styles/<stile>/cards/<card>.ts` per ogni stile, fedeli ai mockup; test visivi; `showcase/<card>.html` per ogni stile | — | **G4:** test visivi verdi, nessun valore letterale |
-| C.6 **Prova in HA** | Ti dà la config YAML e cosa verificare: stati, taglie, chiaro/scuro, **ogni stile** cambiando `material:`, telefono/tablet, utente non admin | provi | **G5:** prova superata |
+| C.5 **Composizioni** | `styles/<stile>/cards/<card>.ts` per ogni stile della card, fedeli ai mockup; test visivi; `showcase/<card>.html` per ogni stile della card | — | **G4:** test visivi verdi, nessun valore letterale |
+| C.6 **Prova in HA** | Ti dà la config YAML e cosa verificare: stati, taglie, chiaro/scuro, **ogni stile della card** cambiando `material:` (e il messaggio "non disponibile" in uno stile escluso), telefono/tablet, utente non admin | provi | **G5:** prova superata |
 | C.7 **Chiusura** | `npm run check`; screenshot della card per ogni stile; righe nelle vetrine e nel confronto; `examples/<card>.yaml` e dashboard di confronto; `CHECKLIST.md`, `STATO.md`, changelog; apre la pull request con la vetrina | guardi la PR e la fondi | **merge** |
 | C.8 | Dopo il merge propone la card successiva | confermi | — |
 
@@ -68,6 +68,7 @@ Un "no" a un gate riporta al passo che la correzione indica: un problema di disp
 
 ## 7. Cosa Claude non fa
 - Non scrive logica prima di G2, né composizioni prima di G3.
+- Non rende esclusiva una card senza che la scelta sia nella specifica approvata.
 - Non mette condizioni sullo stile nella logica.
 - Non aggiunge un controllo al vocabolario senza mapparlo in ogni stile.
 - Non segna `[x]` prima di G5, non fa merge e non fa push su `main`.
@@ -75,4 +76,5 @@ Un "no" a un gate riporta al passo che la correzione indica: un problema di disp
 
 ## 8. Eccezioni
 - **Correzione** di una card chiusa: elemento nuovo "fix: …", C.1 ridotto a una riga; C.2 si salta solo se il difetto non è visivo.
-- **Nuova card solo per alcuni stili**: non ammessa; la config deve restare portabile. Se una card ha senso solo in uno stile, è una composizione speciale di una card comune.
+- **Card solo per alcuni stili**: ammessa come **card esclusiva** (CLAUDE.md §12), dichiarata in `catalog.json` e approvata a G1. La logica resta comune; i passi C.2 e C.5 riguardano solo gli stili della card.
+- **Estendere una card esclusiva a un altro stile**: elemento nuovo sul branch `card/<card>`, Percorso C dal passo C.2 per il nuovo stile; `catalog.json` aggiornato.

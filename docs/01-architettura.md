@@ -115,6 +115,8 @@ speed: level({
 
 ## Catalogo delle card
 
+Gli stili in cui esiste ogni card stanno in `catalog.json` (`"*"` = tutti; una lista = card esclusiva, CLAUDE.md §12).
+
 | Card | Domini | Controlli principali |
 |---|---|---|
 | Entity Tile | switch, input_boolean, light on/off, lock* | toggle, state |
