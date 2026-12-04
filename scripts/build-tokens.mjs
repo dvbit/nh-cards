@@ -149,12 +149,13 @@ for (const style of styles) {
 // catalog.json: every listed style exists; every card whose logic exists has a composition in each of its styles.
 const allStyles = readdirSync(stylesDir).filter((d) => !d.startsWith("_") && statSync(join(stylesDir, d)).isDirectory());
 const catalogFile = join(root, "catalog.json");
+if (!allStyles.length) console.log("• no active styles yet (styles/ holds only _template): style checks skipped");
 if (existsSync(catalogFile)) {
   const catalog = JSON.parse(readFileSync(catalogFile, "utf8"));
   const errors = [];
   for (const [id, card] of Object.entries(catalog.cards ?? {})) {
     const cardStyles = card.styles === "*" ? allStyles : card.styles;
-    if (!Array.isArray(cardStyles) || !cardStyles.length) { errors.push(`${id}: "styles" must be "*" or a non-empty list`); continue; }
+    if (card.styles !== "*" && (!Array.isArray(cardStyles) || !cardStyles.length)) { errors.push(`${id}: "styles" must be "*" or a non-empty list`); continue; }
     for (const st of cardStyles) if (!allStyles.includes(st)) errors.push(`${id}: style "${st}" does not exist in styles/`);
     if (existsSync(join(root, "src", "cards", id))) {
       for (const st of cardStyles) {

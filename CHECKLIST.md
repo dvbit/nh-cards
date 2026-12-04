@@ -8,9 +8,9 @@ For a new style: add its column in D, its table in E and its three columns in F 
 
 | # | Item | Status | Phase |
 |---|---|---|---|
-| A1 | Styles to activate chosen (A.1) | [ ] | F1 |
-| A2 | Repository: Vite + TS + Lit, single bundle, lint, test runner, `mock-hass` (A.2)
-| A2b | Integration `nh`: registers the panel, serves the bundle, registers the Lovelace resource (A.2) | [ ] | F1 | | [ ] | F1 |
+| A1 | Styles to activate: Design Systems created in Claude Design, names fixed (A.1) | [ ] | F1 |
+| A2 | Repository: Vite + TS + Lit, single bundle, lint, test runner, `mock-hass` (A.2) | [ ] | F1 |
+| A2b | Integration `nh`: registers the panel, serves the bundle, registers the Lovelace resource (A.2) | [ ] | F1 |
 | A3 | Panel visible in HA + Lovelace test dashboard, dev bundle from the dev server (A.3, gate G-A) | [ ] | F1 |
 | A3b | GlassHome installed temporarily as an add-on (benchmark) | [ ] | F1 |
 | A3c | Bundle-size budget fixed | [ ] | F1 |
@@ -66,89 +66,48 @@ For every control: TypeScript type, builder helper, case computation, tests.
 
 ## D. Styles (Path B)
 
-| Step | rams | neumorphic |
-|---|---|---|
-| B.1 Language summarised and approved (G-B1) | [ ] | [ ] |
-| B.2 `tokens.json` + `SOURCE.md` | [ ] | [ ] |
-| B.3 Parts and `controls.json` map approved (G-B2) | [ ] | [ ] |
-| B.4 `build-tokens` green, `parts.css`, `parts/`, `gallery.html` | [ ] | [ ] |
-| B.4 HA theme `theme.yaml` generated | [ ] | [ ] |
-| B.5 Gallery approved (G-B3) | [ ] | [ ] |
-| B.5 HA theme tried in HA, light and dark (G-B3) | [ ] | [ ] |
-| B.5 Visual-difference threshold fixed; blur/shadows measured on the tablet (G-B3) | [ ] | [ ] |
-| B.6 Design System aligned + "Mapping to Lovelace" | [ ] | [ ] |
-| B.6 The style's mockup canvas | [ ] | [ ] |
-| B.6 Showcase README + gallery screenshots | [ ] | [ ] |
-| B.6 Pull request merged | [ ] | [ ] |
+| Step | *(one column per active style, added at A.1)* |
+|---|---|
+| B.1 Language summarised and approved (G-B1) | |
+| B.2 `tokens.json` + `SOURCE.md` | |
+| B.3 Parts and `controls.json` map approved (G-B2) | |
+| B.4 `build-tokens` green, `parts.css`, `parts/`, `gallery.html` | |
+| B.4 HA theme `theme.yaml` generated | |
+| B.5 Gallery approved (G-B3) | |
+| B.5 HA theme tried in HA, light and dark (G-B3) | |
+| B.5 Visual-difference threshold fixed; blur/shadows measured on the tablet (G-B3) | |
+| B.6 Design System aligned + "Mapping to Lovelace" | |
+| B.6 The style's mockup canvas | |
+| B.6 Showcase README + gallery screenshots | |
+| B.6 Pull request merged | |
 
-Starting material already present (to be verified in the B steps, does not count as done): `tokens.json`, `SOURCE.md`, draft `controls.json`, partial `parts.css` and `gallery.html`.
 
 ## E. Parts per style
 
-### rams
-
-| Part | Description | CSS | Behaviour (`parts/`) | Gallery | Design System |
-|---|---|---|---|---|---|
-| `key` | round key that stands proud and latches in orange | [ ] | — | [ ] | [ ] |
-| `key-primary` | yellow key, one primary action per view | [ ] | — | [ ] | [ ] |
-| `indicator` | LED + lower-case word | [ ] | — | [ ] | [ ] |
-| `hero` | large reading, light weight, tabular figures | [ ] | — | [ ] | [ ] |
-| `scale` | graduated scale with needle | [ ] | [ ] | [ ] | [ ] |
-| `scale-stepper` | graduated scale with needle and − / + stepper (stepped target) | [ ] | [ ] | [ ] | [ ] |
-| `knob` | knob with legends printed around it | [ ] | [ ] | [ ] | [ ] |
-| `legend-row` | row of selectable legends, the active one orange | [ ] | [ ] | [ ] | [ ] |
-| `stepper` | two small − / + keys with a reading | [ ] | [ ] | [ ] | [ ] |
-| `swatch-row` | row of recessed colour swatches | [ ] | [ ] | [ ] | [ ] |
-| `sparkline` | ink-muted line, last point in accent | [ ] | [ ] | [ ] | [ ] |
-| `chip` | label with LED | [ ] | — | [ ] | [ ] |
-| `log` | list of rows with time and LED | [ ] | [ ] | [ ] | [ ] |
-| `key-row` | row of keys | [ ] | — | [ ] | [ ] |
-| `frame` | recessed frame for images and streams | [ ] | [ ] | [ ] | [ ] |
-| `keypad` | keypad with round keys | [ ] | [ ] | [ ] | [ ] |
-| `grille` | perforated texture (decorative) | [ ] | — | [ ] | [ ] |
-
-### neumorphic
-
-| Part | Description | CSS | Behaviour (`parts/`) | Gallery | Design System |
-|---|---|---|---|---|---|
-| `key` | extruded key that presses in, orange icon when ON | [ ] | — | [ ] | [ ] |
-| `pill` | well with state text | [ ] | — | [ ] | [ ] |
-| `hero` | large reading, bold weight | [ ] | — | [ ] | [ ] |
-| `track` | well with gradient fill | [ ] | [ ] | [ ] | [ ] |
-| `dots` | row of small keys, one per step (few discrete steps) | [ ] | [ ] | [ ] | [ ] |
-| `arc` | draggable arc for targets and modes | [ ] | [ ] | [ ] | [ ] |
-| `segment` | segmented pill, one segment per option | [ ] | [ ] | [ ] | [ ] |
-| `stepper` | two small − / + keys with a reading | [ ] | [ ] | [ ] | [ ] |
-| `swatch-row` | row of extruded colour swatches | [ ] | [ ] | [ ] | [ ] |
-| `sparkline` | ink-muted line in a well | [ ] | [ ] | [ ] | [ ] |
-| `chip` | raised pill | [ ] | — | [ ] | [ ] |
-| `log` | list in a well | [ ] | [ ] | [ ] | [ ] |
-| `key-row` | row of extruded keys | [ ] | — | [ ] | [ ] |
-| `frame` | recessed frame for images and streams | [ ] | [ ] | [ ] | [ ] |
-| `keypad` | keypad with extruded keys | [ ] | [ ] | [ ] | [ ] |
+One table per active style, added at step B.3 when its parts map is approved (G-B2). Columns: Part · Description · CSS · Behaviour (`parts/`) · Gallery · Design System.
 
 ## F. Cards (Path C)
 
 Exclusive cards (`catalog.json`): `—` in the columns of excluded styles. Columns per style: **M** mockup approved (G2) · **C** composition with visual tests (G4) · **P** HA test (G5). **V** showcase (screenshots, README, example) · **PR** pull request merged.
 
-| # | Card | Spec (G1) | Logic (G3) | rams M | rams C | rams P | neu M | neu C | neu P | V | PR | Phase |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| F1 | Entity Tile | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F1 |
-| F2 | Light | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F1 |
-| F3 | Action Button | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |
-| F4 | Metric | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |
-| F5 | Cover | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |
-| F6 | Fan | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |
-| F7 | Climate | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |
-| F8 | Room Summary | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |
-| F9 | Alarm Panel (Combivox) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F3 |
-| F10 | Timeline | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F3 |
-| F11 | Alert Banner | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F3 |
-| F12 | Presence | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F3 |
-| F13 | Media | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F4 |
-| F14 | Camera | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F4 |
-| F15 | Energy Flow | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F4 |
-| F16 | Appliance (oven) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F4 |
+| # | Card | Spec (G1) | Logic (G3) | *(per style: M · C · P)* | V | PR | Phase |
+|---|---|---|---|---|---|---|---|
+| F1 | Entity Tile | [ ] | [ ] | | [ ] | [ ] | F1 |
+| F2 | Light | [ ] | [ ] | | [ ] | [ ] | F1 |
+| F3 | Action Button | [ ] | [ ] | | [ ] | [ ] | F2 |
+| F4 | Metric | [ ] | [ ] | | [ ] | [ ] | F2 |
+| F5 | Cover | [ ] | [ ] | | [ ] | [ ] | F2 |
+| F6 | Fan | [ ] | [ ] | | [ ] | [ ] | F2 |
+| F7 | Climate | [ ] | [ ] | | [ ] | [ ] | F2 |
+| F8 | Room Summary | [ ] | [ ] | | [ ] | [ ] | F2 |
+| F9 | Alarm Panel (Combivox) | [ ] | [ ] | | [ ] | [ ] | F3 |
+| F10 | Timeline | [ ] | [ ] | | [ ] | [ ] | F3 |
+| F11 | Alert Banner | [ ] | [ ] | | [ ] | [ ] | F3 |
+| F12 | Presence | [ ] | [ ] | | [ ] | [ ] | F3 |
+| F13 | Media | [ ] | [ ] | | [ ] | [ ] | F4 |
+| F14 | Camera | [ ] | [ ] | | [ ] | [ ] | F4 |
+| F15 | Energy Flow | [ ] | [ ] | | [ ] | [ ] | F4 |
+| F16 | Appliance (oven) | [ ] | [ ] | | [ ] | [ ] | F4 |
 
 ## G. Layout in the Lovelace host (native HA recipes)
 
@@ -167,17 +126,17 @@ Exclusive cards (`catalog.json`): `—` in the columns of excluded styles. Colum
 
 Same columns as section F.
 
-| # | Panel element | Spec (G1) | Logic (G3) | rams M | rams C | rams P | neu M | neu C | neu P | V | PR | Phase |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| H1 | Navigation (views, rooms by floor) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F1 |
-| H2 | Header and status bar (who is home, alarm, weather, alerts) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F1 |
-| H3 | Home view | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F1 |
-| H4 | Room view (from HA areas) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F1 |
-| H5 | Detail sheet (shared by cards) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F1 |
-| H6 | Security view | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |
-| H7 | Energy view | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |
-| H8 | Wall-tablet mode (kiosk, standby, wake) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |
-| H9 | Layout UI editor | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F4 |
+| # | Panel element | Spec (G1) | Logic (G3) | *(per style: M · C · P)* | V | PR | Phase |
+|---|---|---|---|---|---|---|---|
+| H1 | Navigation (views, rooms by floor) | [ ] | [ ] | | [ ] | [ ] | F1 |
+| H2 | Header and status bar (who is home, alarm, weather, alerts) | [ ] | [ ] | | [ ] | [ ] | F1 |
+| H3 | Home view | [ ] | [ ] | | [ ] | [ ] | F1 |
+| H4 | Room view (from HA areas) | [ ] | [ ] | | [ ] | [ ] | F1 |
+| H5 | Detail sheet (shared by cards) | [ ] | [ ] | | [ ] | [ ] | F1 |
+| H6 | Security view | [ ] | [ ] | | [ ] | [ ] | F2 |
+| H7 | Energy view | [ ] | [ ] | | [ ] | [ ] | F2 |
+| H8 | Wall-tablet mode (kiosk, standby, wake) | [ ] | [ ] | | [ ] | [ ] | F2 |
+| H9 | Layout UI editor | [ ] | [ ] | | [ ] | [ ] | F4 |
 
 ## Phases (work order)
 

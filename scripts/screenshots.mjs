@@ -19,6 +19,10 @@ const styles = requested.length
   ? requested
   : readdirSync(stylesDir).filter((d) => !d.startsWith("_") && statSync(join(stylesDir, d)).isDirectory());
 const MODES = ["light", "dark"];
+if (!styles.length) {
+  console.log("• no active styles yet (styles/ holds only _template): nothing to screenshot");
+  process.exit(0);
+}
 
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 const page = await browser.newPage({ viewport: { width: 720, height: 480 }, deviceScaleFactor: 2 });

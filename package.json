@@ -2,7 +2,7 @@
   "name": "nh-cards",
   "version": "0.0.1",
   "private": true,
-  "description": "Multi-style Lovelace card library (Rams, Neumorphic, \u2026)",
+  "description": "Multi-style Home Assistant panel and Lovelace cards",
   "type": "module",
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",

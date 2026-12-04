@@ -32,9 +32,9 @@ When Claude closes a step, it writes the next step's reading list into `STATUS.m
 
 | Step | Claude proposes and does | You | Gate |
 |---|---|---|---|
-| A.1 | Summarises the scheme and asks which styles to activate | choose the styles | — |
+| A.1 | Summarises the scheme and what a style's Design System must cover; agrees with you how many styles to start with and their names (`material:` values); records them in `STATUS.md` | create each style's Design System from scratch in Claude Design and give Claude the links | — |
 | A.2 | Prepares the repository on branch `setup` (Vite + TS + Lit, single bundle, tests, `mock-hass`), the core (card element, `define`, actions, schema, style registry, conditions), both hosts (`hosts/panel` with an empty layout, `hosts/lovelace` with `BaseCard`) and the `nh` integration | — | build and tests pass |
-| A.3 | Guides you to install the `nh` integration in HA (dev bundle from the dev server) and to create the Lovelace test dashboard; guides you to install GlassHome temporarily as an add-on; fixes the bundle-size budget | you install them | **G-A:** the NH panel appears in the sidebar showing a test card; the same card works in the Lovelace test dashboard; both switch style with `material:`; **baseline benchmark** against GlassHome on the wall tablet recorded in `docs/benchmarks.md` |
+| A.3 | Guides you to install the `nh` integration in HA (dev bundle from the dev server) and to create the Lovelace test dashboard; guides you to install GlassHome temporarily as an add-on; fixes the bundle-size budget | you install them | **G-A:** the NH panel appears in the sidebar showing a test card; the same card works in the Lovelace test dashboard; with two or more active styles, both switch style with `material:`; **baseline benchmark** against GlassHome on the wall tablet recorded in `docs/benchmarks.md` |
 | A.4 | Opens the `setup` pull request | merge the PR | merge |
 | A.5 | Starts Path B for each chosen style, one at a time | — | — |
 
@@ -77,10 +77,10 @@ A "no" at a gate sends the work back to the step the correction points to: a lay
 ## 6. Format of every proposal
 
 ```
-📍 Where we are  Fan · step C.2 Mockup · active styles: rams, neumorphic
+📍 Where we are  Fan · step C.2 Mockup · active styles: <style-a>, <style-b>
 ✅ Done          G1 approved on 04/12 (docs/specs/fan.md)
-➡️ I propose     Rams canvas: 5 states × S/M/L × light/dark, cases 5 speeds and continuous (level → scale)
-                 Neumorphic canvas: same (level.discrete-few → dots, continuous → track)
+➡️ I propose     <style-a> canvas: 5 states × S/M/L × light/dark, cases 5 speeds and continuous (level → scale)
+                 <style-b> canvas: same (level.discrete-few → dots, continuous → track)
 🙋 Need from you  Look at the two canvases and say "ok" or what to change
 🚦 Gate          G2 — mockups approved
 ```

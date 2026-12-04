@@ -12,5 +12,5 @@ views:
     #   cards:
     #     - type: heading
     #       heading: Fan
-    #     - { type: custom:nh-fan, entity: fan.bedroom, material: rams }
-    #     - { type: custom:nh-fan, entity: fan.bedroom, material: neumorphic }
+    #     - { type: custom:nh-fan, entity: fan.bedroom, material: <style-a> }
+    #     - { type: custom:nh-fan, entity: fan.bedroom, material: <style-b> }

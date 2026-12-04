@@ -38,11 +38,7 @@ entity:
 One subsection for every style of the card: layout per size (S / M / L) and the part used for each control.
 Mark in **bold** every choice that differs from the style's default map, with the reason.
 
-### rams
-| Control | Part | Sizes where it appears |
-|---|---|---|
-
-### neumorphic
+### <style>
 | Control | Part | Sizes where it appears |
 |---|---|---|
 
@@ -63,7 +59,7 @@ ARIA roles per control, labels. New i18n keys, with the English text (the other 
 
 ## Gates
 - [ ] G1 spec approved
-- [ ] G2 mockups approved — rams [ ] · neumorphic [ ]
+- [ ] G2 mockups approved — <style> [ ] (one per style of the card)
 - [ ] G3 logic tests green
-- [ ] G4 visual tests green — rams [ ] · neumorphic [ ]
-- [ ] G5 HA test passed — rams [ ] · neumorphic [ ]
+- [ ] G4 visual tests green — <style> [ ]
+- [ ] G5 HA test passed — <style> [ ]
