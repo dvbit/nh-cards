@@ -10,7 +10,7 @@ The sequence of steps and gates is in `docs/04-procedure.md`. This page covers h
 ```
 
 - **Each style's canvas** is linked to its Design System and includes the style's `tokens.css` + `parts.css`.
-- In the mockup the data is fake but **has the shape of the view-model** (same control names). It is the same pattern as the Rams oven mockup: a computed object with values and functions, and markup that uses them.
+- In the mockup the data is fake but **has the shape of the view-model** (same control names). A computed object with values and functions, and markup that uses them.
 - Porting from artboard to composition is therefore 1:1: the markup stays, the fake data becomes `vm.*`, parts with behaviour become custom elements in `styles/<style>/parts/`.
 - If porting forces a layout change, go back to the mockup: the canvas always stays aligned with the code.
 

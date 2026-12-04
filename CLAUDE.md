@@ -35,7 +35,7 @@ Details live in `docs/`; this file holds what is not up for debate.
 ## 3. Semantic controls and parts
 1. Every card's view-model is made of controls from `controls/vocabulary.json` (`toggle`, `level`, `setpoint`, `mode-select`…). Logic says **what** is controlled, never **how** it is drawn.
 2. Every control exposes all the fields of the vocabulary (range, steps, labels, options), so every style has what it needs for any representation.
-3. Every style declares its **parts** and the **control → part** map in `styles/<style>/controls.json` (e.g. `mode-select` → knob in Rams, arc in Neumorphic; `level` with few steps → scale in Rams, row of keys in Neumorphic).
+3. Every style declares its **parts** and the **control → part** map in `styles/<style>/controls.json` (e.g., in two hypothetical styles: `mode-select` → a knob in one, an arc in the other; `level` with few steps → a scale in one, a row of keys in the other).
 4. **Completeness:** every style maps every control and every case (`continuous`, `discrete-few`…). The script checks it.
 5. The map is the style's **default**. A composition may use another part of the same style for a control if the choice is written in the card's spec.
 6. A new control enters the vocabulary only together with its mapping in **every** style. A new part of a style is added to `controls.json`, `parts.css` and the Design System in the same change.

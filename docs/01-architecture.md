@@ -1,5 +1,7 @@
 # Architecture
 
+> Examples in this document use two **hypothetical** styles, *Rams* and *Neumorphic*, to show how far two styles can diverge. They are not active styles: the active styles are the folders in `styles/`, each created from its own Design System (A.1 → Path B).
+
 ## Two hosts, one core
 
 ```

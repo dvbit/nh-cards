@@ -1,5 +1,7 @@
 # Styles
 
+> Examples in this document use two **hypothetical** styles, *Rams* and *Neumorphic*, to show how far two styles can diverge. They are not active styles: the active styles are the folders in `styles/`, each created from its own Design System (A.1 → Path B).
+
 A style is not just a colour: it decides **layout, controls and skin**.
 
 ```
@@ -97,7 +99,7 @@ export const fan: Composition<FanVM> = (vm, size) => html`
 
 ## 4. New style
 
-1. **Design System** in Claude Design: tokens (semantic names or a table in `SOURCE.md`), principles, components for every part.
+1. **Design System** in Claude Design, created by the owner (the first styles too, at A.1): tokens (semantic names or a table in `SOURCE.md`), principles, components for every part.
 2. `cp -r styles/_template styles/<style>`; fill in `tokens.json` and `SOURCE.md`.
 3. Decide the **parts** and fill in `controls.json` for all controls and cases.
 4. `node scripts/build-tokens.mjs <style>` until it passes (it also generates `theme.yaml`).

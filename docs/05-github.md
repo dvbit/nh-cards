@@ -30,7 +30,7 @@ One branch per element of the procedure:
 Only one working branch open at a time, consistent with "one element at a time" (CLAUDE.md §0).
 
 ## Commits
-- One per closed step, in English, with the step in the message: `card/fan: C.2 mockups approved (rams, neumorphic)`.
+- One per closed step, in English, with the step in the message: `card/fan: C.2 mockups approved (<style-a>, <style-b>)`.
 - `STATUS.md` updated in the same commit.
 - Before every commit: `npm run tokens`; before every pull request: `npm run check` (tokens + screenshots) and the tests.
 

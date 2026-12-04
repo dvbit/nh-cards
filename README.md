@@ -1,6 +1,6 @@
 # NH Cards
 
-A **full-screen Home Assistant panel** whose building blocks also ship as **Lovelace cards**, with **multiple styles** (Rams, Neumorphic, …). One install (the `nh` integration, via HACS) gives both: the NH panel in the sidebar and the `custom:nh-*` cards for ordinary dashboards.
+A **full-screen Home Assistant panel** whose building blocks also ship as **Lovelace cards**, with **multiple styles**, each defined from scratch from its own Design System in Claude Design. One install (the `nh` integration, via HACS) gives both: the NH panel in the sidebar and the `custom:nh-*` cards for ordinary dashboards.
 A style is not just a colour: it decides **layout, controls and skin**. That is why every card has three layers:
 
 | Layer | What | Where |
@@ -36,8 +36,7 @@ nh-cards/
 ├── controls/vocabulary.json← semantic controls (toggle, level, setpoint, mode-select…) and their cases
 ├── styles/
 │   ├── _template/          ← starting point for a new style
-│   ├── rams/               ← README (showcase) · tokens · theme.yaml (HA theme) · parts.css · controls.json · gallery.html · screenshots/ · SOURCE.md
-│   └── neumorphic/         ← same
+│   └── <style>/            ← one per active style: README (showcase) · tokens · theme.yaml (HA theme) · parts.css · controls.json · gallery.html · screenshots/ · SOURCE.md
 ├── i18n/                   ← UI texts: en, it, es, de, fr
 ├── examples/               ← YAML config for each card + comparison dashboard across styles
 └── scripts/
@@ -62,23 +61,20 @@ Screenshots need Chrome/Chromium: `CHROME_PATH=/path/to/chrome npm run screensho
 
 | Style | Design System (Claude Design) | Showcase |
 |---|---|---|
-| `rams` | GlassHome Rams | [styles/rams](styles/rams/README.md) |
-| `neumorphic` | GlassHome Neumorphic | [styles/neumorphic](styles/neumorphic/README.md) |
+| *(none yet)* | | |
 
-Their files are **starting material**: tokens copied from the Design Systems, a draft control map, partial `parts.css` and gallery. They show that the scheme holds two different languages; they are verified in Path B and do not count as completed work.
+Styles are defined from scratch: the owner creates each style's Design System in Claude Design (A.1), then the style goes through Path B. A row is added here when its Path B pull request is merged.
 
 ## Comparison
 
 Same information, different language and layout.
 
-| Rams | Neumorphic |
-|---|---|
-| ![Rams](styles/rams/screenshots/gallery-light.png) | ![Neumorphic](styles/neumorphic/screenshots/gallery-light.png) |
+*(one gallery screenshot per style, added at step B.6)*
 
 ### Cards
 
-| Card | Rams | Neumorphic | Example |
-|---|---|---|---|
+| Card | *(one column per style)* | Example |
+|---|---|---|
 | *(no card closed yet)* | | | |
 
 ## Getting started
