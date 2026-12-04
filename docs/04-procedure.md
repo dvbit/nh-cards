@@ -16,8 +16,8 @@ If `STATUS.md` is at the beginning, start from **Path A**.
 | Step | Claude proposes and does | You | Gate |
 |---|---|---|---|
 | A.1 | Summarises the scheme and asks which styles to activate | choose the styles | — |
-| A.2 | Prepares the repository on branch `setup` (Vite + TS + Lit, single bundle, tests, `mock-hass`) and the core (`BaseCard`, `define`, actions, schema, style registry) | — | build and tests pass |
-| A.3 | Guides you to create the test dashboard in HA with the resource from the dev server | you create it | **G-A:** a test card appears and switches style with `material:` |
+| A.2 | Prepares the repository on branch `setup` (Vite + TS + Lit, single bundle, tests, `mock-hass`), the core (card element, `define`, actions, schema, style registry, conditions), both hosts (`hosts/panel` with an empty layout, `hosts/lovelace` with `BaseCard`) and the `nh` integration | — | build and tests pass |
+| A.3 | Guides you to install the `nh` integration in HA (dev bundle from the dev server) and to create the Lovelace test dashboard | you install it | **G-A:** the NH panel appears in the sidebar showing a test card; the same card works in the Lovelace test dashboard; both switch style with `material:` |
 | A.4 | Opens the `setup` pull request | merge the PR | merge |
 | A.5 | Starts Path B for each chosen style, one at a time | — | — |
 
@@ -33,7 +33,9 @@ If `STATUS.md` is at the beginning, start from **Path A**.
 | B.6 | Aligns the Design System (CSS, components, "Mapping to Lovelace"), creates the mockup canvas, writes the style's showcase README and opens the `style/<style>` pull request | merge the PR | merge |
 | B.7 | For every card already closed, opens Path C from step C.2 for this style | — | — |
 
-## 4. Path C — Card development (repeated for every card in the checklist)
+## 4. Path C — Element development (repeated for every card and every panel element in the checklist)
+
+An **element** is a card (section F of the checklist) or a panel element (section H: navigation, header, a view, sheets, tablet mode). Both follow the same steps; for a panel element, "card" below reads "panel element", files live in `src/panel/` and `styles/<style>/panel/`, and the spec template is the same.
 
 Order: the one in `CHECKLIST.md`, phase by phase. An exception only for a direct dependency, and after asking.
 
@@ -44,7 +46,7 @@ Order: the one in `CHECKLIST.md`, phase by phase. An exception only for a direct
 | C.3 **Parts** | Only if an approved mockup needed new parts: adds them to the style (`controls.json`, `parts.css`, `parts/`, gallery, Design System) | — | script green |
 | C.4 **Logic** | `src/cards/<card>/logic.ts` + schema + i18n + view-model tests on all states and cases | — | **G3:** tests green |
 | C.5 **Compositions** | `styles/<style>/cards/<card>.ts` for every style of the card, faithful to the mockups; visual tests; `showcase/<card>.html` for every style of the card | — | **G4:** visual tests green, no literal values |
-| C.6 **HA test** | Gives you the YAML config and what to check: states, sizes, light/dark, **every style of the card** by changing `material:` (and the "not available" message in an excluded style), phone/tablet, non-admin user | test | **G5:** test passed |
+| C.6 **HA test** | Gives you the YAML config (layout slot for the panel, card config for Lovelace) and what to check: states, sizes, light/dark, **every style of the card** by changing `material:` (and the "not available" message in an excluded style), **both hosts**, phone/tablet, non-admin user | test | **G5:** test passed |
 | C.7 **Closing** | `npm run check`; the card's screenshots for every style; rows in the showcases and in the comparison; `examples/<card>.yaml` and the comparison dashboard; `CHECKLIST.md`, `STATUS.md`, changelog; opens the pull request with the showcase | review and merge the PR | **merge** |
 | C.8 | After the merge, proposes the next card | confirm | — |
 

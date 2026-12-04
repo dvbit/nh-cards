@@ -10,6 +10,7 @@ styles/<style>/
 ├── controls.json   the style's parts + map semantic control → part
 ├── parts/          parts that need behaviour (knob, arc…) as custom elements
 ├── cards/          one composition per card: layout + choice of parts
+├── panel/          compositions of the panel elements: navigation, header, views, sheets
 ├── gallery.html    gallery of the parts in the style's typical composition
 └── SOURCE.md       links to the Design System and canvas, table DS names → semantic names
 ```

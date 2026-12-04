@@ -2,15 +2,16 @@
 
 Checklist template for developing a card set: everything starts open and is ticked only during development, when gates are passed (docs/04-procedure.md).
 Legend: `[ ]` to do · `[~]` in progress · `[x]` done (gate passed) · `—` not applicable.
-For a new style: add its column in D, its table in E and its three columns in F.
+For a new style: add its column in D, its table in E and its three columns in F and H.
 
 ## A. Project setup (Path A)
 
 | # | Item | Status | Phase |
 |---|---|---|---|
 | A1 | Styles to activate chosen (A.1) | [ ] | F1 |
-| A2 | Repository: Vite + TS + Lit, single bundle, lint, test runner, `mock-hass` (A.2) | [ ] | F1 |
-| A3 | Test dashboard in HA with resource from the dev server (A.3, gate G-A) | [ ] | F1 |
+| A2 | Repository: Vite + TS + Lit, single bundle, lint, test runner, `mock-hass` (A.2)
+| A2b | Integration `nh`: registers the panel, serves the bundle, registers the Lovelace resource (A.2) | [ ] | F1 | | [ ] | F1 |
+| A3 | Panel visible in HA + Lovelace test dashboard, dev bundle from the dev server (A.3, gate G-A) | [ ] | F1 |
 | A4 | Private GitHub repository, rules of `docs/05-github.md` applied | [ ] | F1 |
 | A4b | Screenshot script working (`npm run screenshots`) | [ ] | F1 |
 | A4c | Claude Project with instructions pointing to the repository | [ ] | F1 |
@@ -20,8 +21,12 @@ For a new style: add its column in D, its table in E and its three columns in F.
 
 | # | Module | Code | Tests | Phase |
 |---|---|---|---|---|
-| B1 | `BaseCard`: config, `watched`, common states, error isolation | [ ] | [ ] | F1 |
-| B2 | `define()` + `window.customCards` | [ ] | [ ] | F1 |
+| B1 | Card element `nh-<card>`: config, `watched`, common states, error isolation | [ ] | [ ] | F1 |
+| B1b | Lovelace adapter `BaseCard` + `window.customCards` | [ ] | [ ] | F1 |
+| B1c | Panel host `nh-panel`: receives `hass`, loads the layout, mounts views and cards | [ ] | [ ] | F1 |
+| B1d | Conditions evaluator (HA schema) | [ ] | [ ] | F1 |
+| B1e | Layout file `nh-layout.yaml`: schema + validation | [ ] | [ ] | F1 |
+| B2 | `define()` | [ ] | [ ] | F1 |
 | B3 | Actions → `hass-action`, applying `confirm` | [ ] | [ ] | F1 |
 | B4 | Config schemas + validation | [ ] | [ ] | F1 |
 | B5 | `nh-editor` generated from the schema | [ ] | [ ] | F1 |
@@ -137,7 +142,23 @@ Exclusive cards (`catalog.json`): `—` in the columns of excluded styles. Colum
 | F15 | Energy Flow | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F4 |
 | F16 | Appliance (oven) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F4 |
 
-## G. Layout (native HA recipes)
+## H. Panel elements (Path C)
+
+Same columns as section F.
+
+| # | Panel element | Spec (G1) | Logic (G3) | rams M | rams C | rams P | neu M | neu C | neu P | V | PR | Phase |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| H1 | Navigation (views, rooms by floor) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F1 |
+| H2 | Header and status bar (who is home, alarm, weather, alerts) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F1 |
+| H3 | Home view | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F1 |
+| H4 | Room view (from HA areas) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F1 |
+| H5 | Detail sheet (shared by cards) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F1 |
+| H6 | Security view | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |
+| H7 | Energy view | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |
+| H8 | Wall-tablet mode (kiosk, standby, wake) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |
+| H9 | Layout UI editor | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F4 |
+
+## G. Layout in the Lovelace host (native HA recipes)
 
 | # | Recipe | YAML example | HA test | Phase |
 |---|---|---|---|---|
@@ -152,7 +173,7 @@ Exclusive cards (`catalog.json`): `—` in the columns of excluded styles. Colum
 
 ## Phases (work order)
 
-- **F1 — Foundations:** A1–A4c, B1–B9, C (toggle, state, reading, level, action), D for the active styles, E (parts used by the F1 cards), F1–F2, G1–G2.
-- **F2 — Everyday dashboard:** A5, B10, C (setpoint, mode-select, duration, trend, summary, color), F3–F8, G3–G4.
+- **F1 — Foundations:** A1–A4c, B1–B9 (with B1b–B1e), C (toggle, state, reading, level, action), D for the active styles, E (parts used by the F1 cards), F1–F2, H1–H5, G1–G2.
+- **F2 — Everyday dashboard:** A5, B10, C (setpoint, mode-select, duration, trend, summary, color), F3–F8, H6–H8, G3–G4.
 - **F3 — What GlassHome does not offer:** B11, C (events, keypad), F9–F12, G5–G7.
-- **F4 — Polish:** C (transport, media-frame), F13–F16, G8, new styles.
+- **F4 — Polish:** C (transport, media-frame), F13–F16, H9, G8, new styles.

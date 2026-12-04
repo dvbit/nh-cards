@@ -1,5 +1,7 @@
 # NH Cards — project rules
 
+NH is a **full-screen Home Assistant panel** (primary) whose building blocks also ship as **Lovelace cards** (secondary). Both hosts share the same logic, compositions and skin (§13).
+
 ## 0. How Claude works in this project
 1. At the start of every session Claude reads this file, `STATUS.md` and `CHECKLIST.md`, then **proposes** the next step following `docs/04-procedure.md`, in the format "Where we are / Done / I propose / Need from you / Gate".
 2. Claude does not change files before the owner answers the proposal, does not pass a gate without an explicit "ok", and never works on more than one element at a time.
@@ -21,6 +23,7 @@ Details live in `docs/`; this file holds what is not up for debate.
 2. A composition uses **only** the card's view-model and the parts of its own style. It does not call HA services and does not read `hass` directly.
 3. Literal colours, shadows, radii, fonts and sizes are forbidden in `src/` and in compositions: only `var(--nh-…)` and structural layout.
 4. The style is chosen with `material: <style>`; a card's YAML config is **identical in every style the card exists in** (§12).
+5. Logic, controls, compositions and skin are **host-independent**: `src/cards/`, `src/controls/` and `src/panel/` import nothing from Lovelace or from HA's frontend; they work from a minimal HA state interface. Only `hosts/` knows where it is mounted.
 
 ## 2. Token contract (the skin)
 1. Every style provides **all** keys of `tokens/contract.json`, in light and dark where required. `scripts/build-tokens.mjs` must pass.
@@ -49,11 +52,12 @@ Details live in `docs/`; this file holds what is not up for debate.
 | Parts and map of a style | `styles/<style>/controls.json` + `parts.css` | Design System components |
 | A card's composition in a style | Approved mockup on the style's canvas | `styles/<style>/cards/<card>.ts` |
 | Logic, config, actions | `src/` | — |
+| Panel layout (views, slots, conditions) | the layout file (`nh-layout.yaml`) | — |
 
 A change to a source of truth propagates to its copies **in the same change**.
 
 ## 6. Card contract
-1. The card (`custom:nh-<name>`) extends `BaseCard`: common config (`entity`/`entities`, `name`, `icon`, `size`, `material`, `tap_action`, `hold_action`, `double_tap_action`, `confirm`), schema validation, `watched()`, common states (**unavailable, pending, error** with error isolation), `getGridOptions()` S/M/L, `getStubConfig()`, editor generated from the schema.
+1. Every card is one custom element `nh-<name>` that works on its own given `hass` and its config; the panel places it in its layout, and the Lovelace adapter (`custom:nh-<name>`, `BaseCard`) adds the Lovelace API. Common config (`entity`/`entities`, `name`, `icon`, `size`, `material`, `tap_action`, `hold_action`, `double_tap_action`, `confirm`), schema validation, `watched()`, common states (**unavailable, pending, error** with error isolation), `getGridOptions()` S/M/L, `getStubConfig()`, editor generated from the schema.
 2. `logic.ts` produces the view-model; `BaseCard` picks the composition of the active style and passes it the view-model. If the card is not available for the active style (`catalog.json`), it shows the **error** state with "card not available for <style>"; if it is available but the composition is missing, "composition missing for <style>". Never a silent fallback to another style.
 3. Registration through `define()` (checks `customElements.get`), tag `nh-<name>`, parts `nh-<style>-<part>` when they are custom elements.
 
@@ -63,9 +67,10 @@ A change to a source of truth propagates to its copies **in the same change**.
 3. No PIN in plain text in config. The code is asked at runtime and goes straight to the service.
 4. Sensitive actions for non-admins go through scripts that check `context.user_id`; hiding a card is not protection.
 
-## 8. Layout: Home Assistant does it
-1. Sections, grid, views and conditional visibility are **native to HA**; container cards that replicate them are forbidden.
-2. Context (time of day, presence, alarm) is expressed with visibility conditions on entities.
+## 8. Layout
+1. **Lovelace host:** sections, grid, views and conditional visibility are **native to HA**; container cards that replicate them are forbidden.
+2. **Panel host:** NH's layout engine does it, driven by the layout file: views, slots, sizes and visibility conditions written in **HA's condition schema** (`state`, `numeric_state`, `user`, `screen`, `time`, `and`/`or`/`not`), so the same rules read the same in both hosts.
+3. In both hosts, context (time of day, presence, alarm) is expressed with conditions on entities, never with logic inside cards.
 
 ## 9. Quality
 1. **Accessibility** in every composition: contrast as per Design System, touch targets ≥ 44px, visible focus, ARIA consistent with the control (`aria-pressed`, `role="slider"`, `role="radiogroup"`…), `prefers-reduced-motion`.
@@ -81,7 +86,7 @@ A change to a source of truth propagates to its copies **in the same change**.
 - [ ] `logic.ts` with green tests;
 - [ ] one composition for **every style of the card**, with a visual test;
 - [ ] `build-tokens` passes;
-- [ ] HA test passed in every style of the card, light and dark;
+- [ ] HA test passed in **both hosts** (panel and Lovelace), in every style of the card, light and dark;
 - [ ] **showcase**: `showcase/<card>.html` for each style, screenshots generated with `npm run screenshots`, the card's row in every style README and in the comparison in the main README;
 - [ ] **example**: `examples/<card>.yaml` and a section in `examples/dashboard-comparison.yaml`;
 - [ ] `CHECKLIST.md` and `STATUS.md` updated; pull request opened and **merged by the owner**.
@@ -98,3 +103,12 @@ A change to a source of truth propagates to its copies **in the same change**.
 3. An exclusive card speaks **only** its style's language: the style's tokens, parts and control map. A new part it needs enters the style in full (rule 3.6) and is reusable by every card of that style.
 4. Making a card exclusive is decided at step C.1, written in the spec with the reason, and approved at G1.
 5. Checklist and showcases show `—` for excluded styles; the comparison in the main README says "<style> only".
+
+## 13. Hosts: panel first, cards too
+1. **Panel host (primary):** a full-screen NH app registered as a Home Assistant panel by the custom integration `nh` (`custom_components/nh/`), which also serves the bundle and registers the Lovelace resource. `panel_custom` is acceptable only during development.
+2. **Lovelace host (secondary):** every card is also available as `custom:nh-<name>` for ordinary HA dashboards.
+3. **Panel elements** (navigation, header and status bar, views, room grid, sheets, wall-tablet mode) follow the three layers like cards: logic in `src/panel/`, one composition per style in `styles/<style>/panel/`, skin from the style's tokens. They are developed with Path C like cards.
+4. The panel's layout is **configuration, not code**: `nh-layout.yaml` describes views (home, rooms from HA areas and floors, security, energy…), slots with cards and sizes, and conditions (§8.2). A UI editor comes later; YAML first.
+5. Users and permissions are HA's: the panel shows what the HA user may see, and rule 7.4 still applies — hiding a view is not protection.
+6. Performance and fidelity are measured in both hosts (§14).
+

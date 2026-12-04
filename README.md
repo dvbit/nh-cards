@@ -1,6 +1,6 @@
 # NH Cards
 
-A library of Lovelace cards for Home Assistant with **multiple styles** (Rams, Neumorphic, …).
+A **full-screen Home Assistant panel** whose building blocks also ship as **Lovelace cards**, with **multiple styles** (Rams, Neumorphic, …). One install (the `nh` integration, via HACS) gives both: the NH panel in the sidebar and the `custom:nh-*` cards for ordinary dashboards.
 A style is not just a colour: it decides **layout, controls and skin**. That is why every card has three layers:
 
 | Layer | What | Where |
@@ -10,6 +10,7 @@ A style is not just a colour: it decides **layout, controls and skin**. That is 
 | **Skin** | colours, shadows, typography, sizes | `styles/<style>/tokens.json` + `parts.css` |
 
 A card's YAML config is identical in every style the card exists in: changing `material:` changes layout, controls and look. A card can also be **exclusive** to some styles (`catalog.json`), always in their visual language.
+The panel's layout (views, rooms, conditions) is configuration in `nh-layout.yaml`; see `docs/01-architecture.md`.
 Mockups are made in Claude Design, on each style's canvas, with the same classes and CSS as the final compositions.
 
 > The `nh` prefix (tags `nh-*`, cards `custom:nh-*`, variables `--nh-*`) is a placeholder: if you change it, change it everywhere at once.
@@ -41,7 +42,7 @@ nh-cards/
     └── screenshots.mjs     ← generates the showcase screenshots (galleries and card showcases)
 ```
 
-`src/` and the `styles/<style>/cards|parts|showcase/` folders are created during Paths A, B and C.
+`src/`, `hosts/`, `custom_components/nh/` and the `styles/<style>/cards|panel|parts|showcase/` folders are created during Paths A, B and C.
 
 ## Commands
 

@@ -1,5 +1,29 @@
 # Architecture
 
+## Two hosts, one core
+
+```
+┌──────────────────────── Home Assistant ────────────────────────┐
+│  custom_components/nh   registers the panel, serves the bundle, │
+│                         registers the Lovelace resource         │
+│                                                                 │
+│  ┌──────── Panel host (primary) ───────┐  ┌── Lovelace host ──┐ │
+│  │ hosts/panel/  nh-panel element      │  │ hosts/lovelace/   │ │
+│  │ layout engine ← nh-layout.yaml      │  │ BaseCard adapter, │ │
+│  │ navigation · header · views · sheets│  │ editor, grid sizes│ │
+│  └──────────────┬──────────────────────┘  └─────────┬─────────┘ │
+└─────────────────┼───────────────────────────────────┼───────────┘
+                  │       same card elements nh-<card> │
+          ┌───────▼───────────────────────────────────▼───────┐
+          │ src/  core · controls · cards/*/logic · panel/*    │  host-independent
+          │ styles/<style>/  cards/ · panel/ · parts · skin    │
+          └────────────────────────────────────────────────────┘
+```
+
+- **Panel host:** a full-screen app in the HA sidebar. It owns navigation, layout and context, like a standalone dashboard, but uses HA's auth, the live `hass` object, the companion app and remote access.
+- **Lovelace host:** the same card elements wrapped by `BaseCard` for ordinary dashboards; there HA owns the layout.
+- **Integration `nh`:** a small custom integration (HACS) that registers the panel, serves the bundle, and adds the card resource, so one install gives both hosts.
+
 ## Three layers
 
 ```
@@ -30,26 +54,32 @@ SKIN        │ rams/tokens.css   │     │ neumorphic/tokens.css  │  one pe
 ## Code structure
 
 ```
-src/
-├── core/        base-card.ts · define.ts · actions.ts · schema.ts · style.ts · i18n.ts · hass-subscriptions.ts
+src/                         host-independent (no Lovelace / HA frontend imports)
+├── core/        card-element.ts · define.ts · actions.ts · schema.ts · style.ts · i18n.ts · hass-subscriptions.ts · conditions.ts
 ├── controls/    TypeScript types of the semantic controls (from controls/vocabulary.json) + builder helpers
 ├── cards/
 │   └── <card>/  logic.ts (view-model) · schema.ts (config) · logic.test.ts
-├── editor/      nh-editor.ts (generated from the schema)
-└── index.ts
+└── panel/       layout engine · navigation · views (home, room, security, energy…) · sheets · tablet mode — logic only
+hosts/
+├── panel/       nh-panel element: receives hass/panel/narrow from HA, loads nh-layout.yaml, mounts views and cards
+└── lovelace/    BaseCard adapter (getGridOptions, getStubConfig, editor nh-editor), window.customCards
+custom_components/nh/        Python: panel registration, static files, Lovelace resource, (later) layout storage
 styles/<style>/
 ├── tokens.json · tokens.css · parts.css · controls.json · SOURCE.md · gallery.html
 ├── parts/       the style's parts as custom elements, when needed (knob, arc…)
-└── cards/       <card>.ts — one composition per card
-test/            mock-hass.ts · visual tests per style
+├── cards/       <card>.ts — one composition per card
+└── panel/       compositions of the panel elements (navigation, header, views, sheets)
+test/            mock-hass.ts · logic tests · visual tests per style and per host
 ```
 
 ## Core
 
 | Module | Responsibility |
 |---|---|
-| `base-card.ts` | Config, validation, `watched()`/`shouldUpdate`, common states, error isolation, `getGridOptions`, `getStubConfig`, editor; calls `logic` → view-model → composition of the active style |
-| `define.ts` | Safe registration of custom elements and of `window.customCards` |
+| `card-element.ts` | The card element `nh-<card>`: config, validation, `watched()`/`shouldUpdate`, common states, error isolation; calls `logic` → view-model → composition of the active style |
+| `hosts/lovelace/base-card.ts` | Lovelace adapter: `getGridOptions`, `getStubConfig`, editor, `window.customCards` |
+| `define.ts` | Safe registration of custom elements |
+| `conditions.ts` | Evaluates HA-schema conditions (`state`, `numeric_state`, `user`, `screen`, `time`, `and`/`or`/`not`) for the panel layout |
 | `actions.ts` | Gestures → `hass-action`; applies the controls' `confirm` |
 | `style.ts` | Style registry (skin + parts + compositions), chosen by `material`, `data-mode` from `hass.themes.darkMode` |
 | `schema.ts` | Config schemas used by `setConfig` and the editor |
@@ -138,7 +168,33 @@ The styles each card exists in are listed in `catalog.json` (`"*"` = all; a list
 
 \* locks always with `confirm`.
 
-## Layout (native HA)
+## Layout
+
+### Panel host
+
+`nh-layout.yaml` (YAML first, UI editor later):
+
+```yaml
+material: rams                 # default style of the panel
+views:
+  - id: home
+    title: { en: Home, it: Casa }
+    slots:
+      - card: nh-alert-banner
+        visible: { condition: state, entity: binary_sensor.any_window_open, state: "on" }
+      - card: nh-room-summary
+        area: kitchen
+        size: m
+      - card: nh-action-button
+        entity: scene.evening
+        visible: { condition: state, entity: input_select.day_period, state: Sera }
+  - id: rooms
+    source: areas               # one view per HA area, grouped by floor
+  - id: security
+    visible: { condition: user, users: [admin-id] }
+```
+
+### Lovelace host (native HA)
 
 | Recipe | HA tool |
 |---|---|
