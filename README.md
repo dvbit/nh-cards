@@ -9,8 +9,8 @@ A style is not just a colour: it decides **layout, controls and skin**. That is 
 | **Composition** | layout and choice of parts (knob, arc, slider, keys…) | `styles/<style>/cards/` — one per card per style |
 | **Skin** | colours, shadows, typography, sizes | `styles/<style>/tokens.json` + `parts.css` |
 
-A card's YAML config is identical in every style the card exists in: changing `material:` changes layout, controls and look. A card can also be **exclusive** to some styles (`catalog.json`), always in their visual language.
-The panel's layout (views, rooms, conditions) is configuration in `nh-layout.yaml`; see `docs/01-architecture.md`.
+A card's YAML config is identical in every style the card exists in (including the common `frame: default | none`, which drops the tile's border, background and shadow): changing `material:` changes layout, controls and look. A card can also be **exclusive** to some styles (`catalog.json`), always in their visual language.
+The panel's layout (views, rooms, backgrounds, conditions) is configuration in `nh-layout.yaml`; see `docs/01-architecture.md`. Images (a room's picture, a camera snapshot, cover art) are content from Home Assistant, never part of a style: `background:` in the config, drawn by each style in its own way (`docs/02-styles.md` § 5).
 Mockups are made in Claude Design, on each style's canvas, with the same classes and CSS as the final compositions.
 
 > The `nh` prefix (tags `nh-*`, cards `custom:nh-*`, variables `--nh-*`) is a placeholder: if you change it, change it everywhere at once.
@@ -24,7 +24,7 @@ nh-cards/
 ├── CHECKLIST.md            ← work template: everything to build, by level and by style
 ├── docs/
 │   ├── 01-architecture.md  ← three layers, core, semantic controls, card catalogue, HA layout
-│   ├── 02-styles.md        ← skin, parts and control map, composition, new style
+│   ├── 02-styles.md        ← skin, parts and control map, composition, new style, backdrops (images), frame
 │   ├── 03-workflow.md      ← from mockup to composition, sync with the Design Systems
 │   ├── 04-procedure.md     ← the fixed sequence of steps and gates Claude proposes
 │   ├── 05-github.md        ← branches, commits, pull requests, showcases and examples

@@ -18,6 +18,8 @@ entity:
 ```
 | Field | Type | Default | Required | Notes |
 |---|---|---|---|---|
+| `frame` | `default` \| `none` | `default` | no | common field, supported by every style (CLAUDE.md §6.4) |
+| `background` | see docs/01-architecture.md | — | no | common field; remove the row if the card does not support it |
 
 ## States
 | State | Condition | Notes |
@@ -33,6 +35,7 @@ entity:
 |---|---|---|---|---|
 | power | toggle | — | `state` / `fan.toggle` | none |
 | speed | level | discrete-few, continuous | `percentage`, `percentage_step` / `fan.set_percentage` | none |
+| backdrop | backdrop | — | `background` config | none |
 
 ## Compositions per style
 One subsection for every style of the card: layout per size (S / M / L) and the part used for each control.
@@ -41,6 +44,14 @@ Mark in **bold** every choice that differs from the style's default map, with th
 ### <style>
 | Control | Part | Sizes where it appears |
 |---|---|---|
+
+## Frame and backdrop
+- **`frame: none`:** what keeps state, tap feedback and focus visible without border, background and shadow, per style; any element that is legible only on the tile's surface.
+- **Supports `background`:** yes | no — reason.
+- **Default source:** none | area | … (e.g. a room card defaults to the area's picture).
+- **What is drawn over the image, per style:** which texts, icons and controls sit on the image, and so rely on the scrim (none if the style's treatment keeps content on `surface`).
+- **Treatment exceptions:** any use of a treatment other than the style's `backdrop-treatment`, with the reason.
+- Readability on the bright and dark fixtures is checked at G2 and G4 (docs/02-styles.md § 5).
 
 ## Actions
 | Gesture | Default | Confirm |
@@ -59,7 +70,7 @@ ARIA roles per control, labels. New i18n keys, with the English text (the other 
 
 ## Gates
 - [ ] G1 spec approved
-- [ ] G2 mockups approved — <style> [ ] (one per style of the card)
+- [ ] G2 mockups approved — <style> [ ] (one per style of the card; also with `frame: none`; with no image, bright and dark fixture if the card supports `background`)
 - [ ] G3 logic tests green
-- [ ] G4 visual tests green — <style> [ ]
+- [ ] G4 visual tests green — <style> [ ] (`frame: none` readable; both fixtures if the card supports `background`)
 - [ ] G5 HA test passed — <style> [ ]

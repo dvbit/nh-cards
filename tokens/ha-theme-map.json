@@ -29,6 +29,7 @@
   "common": {
     "ha-card-border-radius": "radius.tile",
     "primary-font-family": "font.sans",
-    "ha-font-family-body": "font.sans"
+    "ha-font-family-body": "font.sans",
+    "ha-card-border-width": "size.tile-border"
   }
 }

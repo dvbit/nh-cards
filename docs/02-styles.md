@@ -24,18 +24,20 @@ styles/<style>/
 
 | Group | Tokens |
 |---|---|
-| `color` (light + dark) | `ground`, `surface`, `surface-sunk`, `line`, `key-face`, `ink`, `ink-muted`, `accent`, `accent-soft`, `accent-text`, `on-accent`, `primary-action`, `danger` |
+| `color` (light + dark) | `ground`, `surface`, `surface-sunk`, `line`, `key-face`, `ink`, `ink-muted`, `accent`, `accent-soft`, `accent-text`, `on-accent`, `primary-action`, `danger`, `scrim` |
 | `elevation` (light + dark) | `tile`, `rest`, `rest-sm`, `pressed`, `well` |
 | `font`, `type` | `sans`; `hero`, `title`, `body`, `label`, `state`, `numeral` (size, line-height, weight, letter-spacing) |
 | `space`, `radius` | `1…5`; `sm`, `tile`, `pill`, `round` |
-| `size` | `key`, `key-compact`, `icon`, `range-height`, `compact-below` |
-| `behavior` | `icon-on` (`same` / `filled`), `unavailable-opacity` |
+| `size` | `key`, `key-compact`, `icon`, `range-height`, `compact-below`, `tile-border` (a CSS length; `0` is allowed) |
+| `behavior` | `icon-on` (`same` / `filled`), `unavailable-opacity`, `backdrop-treatment` (`framed` / `full-bleed` / `thumbnail`) |
+
+`scrim` and `backdrop-treatment` say how an image is shown (§ 5); the image itself is never a token.
 
 Mapping to the Design Systems: `styles/<style>/SOURCE.md`.
 
 ### Home Assistant theme
 
-`build-tokens` also writes `styles/<style>/theme.yaml` (theme name `NH <Style>`, light and dark `modes`), using `tokens/ha-theme-map.json`: e.g. `surface` → `card-background-color`, `ground` → `primary-background-color`, `accent` → `primary-color` and `state-icon-active-color`, `radius.tile` → `ha-card-border-radius`, `elevation.tile` → `ha-card-box-shadow`, `danger` → `error-color`, `font.sans` → `primary-font-family`.
+`build-tokens` also writes `styles/<style>/theme.yaml` (theme name `NH <Style>`, light and dark `modes`), using `tokens/ha-theme-map.json`: e.g. `surface` → `card-background-color`, `ground` → `primary-background-color`, `accent` → `primary-color` and `state-icon-active-color`, `radius.tile` → `ha-card-border-radius`, `size.tile-border` → `ha-card-border-width`, `elevation.tile` → `ha-card-box-shadow`, `danger` → `error-color`, `font.sans` → `primary-font-family`.
 
 - It makes HA's own UI and native cards **match** the style (colours, radii, shadows, font); it cannot give them NH's layout or parts.
 - It sets `nh-material: <style>`, so NH cards and the panel without an explicit `material` follow the theme (CLAUDE.md §2.5).
@@ -65,6 +67,7 @@ Every style has **its own vocabulary of parts**: Rams has `knob`, `scale`, `indi
 | `transport` | | key-row | key-row |
 | `media-frame` | | frame | frame |
 | `keypad` | | keypad | keypad |
+| `backdrop` | | plate (framed, hairline) | veil (full-bleed, soft scrim) |
 
 Rules (CLAUDE.md §3):
 - the map is **complete**: every control and every case has a part (the script checks it);
@@ -101,8 +104,75 @@ export const fan: Composition<FanVM> = (vm, size) => html`
 
 1. **Design System** in Claude Design, created by the owner (the first styles too, at A.1): tokens (semantic names or a table in `SOURCE.md`), principles, components for every part.
 2. `cp -r styles/_template styles/<style>`; fill in `tokens.json` and `SOURCE.md`.
-3. Decide the **parts** and fill in `controls.json` for all controls and cases.
+3. Decide the **parts** and fill in `controls.json` for all controls and cases, including the `backdrop` part, and choose the style's `backdrop-treatment` and `scrim` (§ 5).
 4. `node scripts/build-tokens.mjs <style>` until it passes (it also generates `theme.yaml`).
-5. Write `parts.css` (and `parts/` for parts with behaviour) and `gallery.html`.
+5. Write `parts.css` (with the `[data-frame="none"]` rule, § 6) (and `parts/` for parts with behaviour) and `gallery.html`; the gallery shows the `backdrop` part on the bright and the dark fixture (§ 5), in light and dark.
 6. Copy `tokens.css` and `parts.css` into the Design System; create the style's **mockup canvas**.
 7. Add the style's columns to `CHECKLIST.md`; for every card already closed: mockup → composition → test → HA test (Path C from step C.2).
+
+## 5. Backdrops (images)
+
+An image behind or beside a card or a view is **content, not skin** (CLAUDE.md §15). It comes from the user's Home Assistant through the common `background` config (docs/01-architecture.md) and reaches the style as the `backdrop` control. A style contains no image; it decides only **how** one is shown.
+
+### What a style provides
+
+| What | Where | Meaning |
+|---|---|---|
+| `behavior.backdrop-treatment` | `tokens.json` | the style's default way of showing an image: `framed`, `full-bleed` or `thumbnail` |
+| `color.scrim` | `tokens.json`, light and dark | translucent colour laid between an image and anything drawn over it; a composition may fade it into a gradient but builds it from this token only |
+| a part for `backdrop` | `controls.json`, `parts.css` | draws image, scrim and focus crop in the style's language |
+
+### Treatments
+
+| Treatment | On a card | On a panel view | Content drawn over the image |
+|---|---|---|---|
+| `framed` | image in an inset area of the card, with the style's frame and radius; the content stays on `surface` | image in a band at the top of the view, content below | only small overlays (caption, status chip), on the scrim |
+| `full-bleed` | image fills the card, scrim over it, content on top | image behind the whole view, scrim over it, header and cards on top | everything: the scrim must carry it |
+| `thumbnail` | small image at the leading edge, sized from the style's `size.*` tokens | small image in the view header, beside the title | none |
+
+The token is the style's **default**. A composition may use another treatment of the same style if the card's spec says so with the reason (same rule as the control map, CLAUDE.md §3.5).
+
+### Rules for the part
+- `focus` decides which part of the image survives the crop, in every treatment and size.
+- Status `loading` or `missing`: the part draws nothing (at most a flat `surface-sunk` area where the layout would otherwise jump); the content is complete without it.
+- The image appears with an `opacity` fade; no blur unless measured on the wall tablet and approved at G-B3 (CLAUDE.md §14.5).
+- Without a `label` the image is decorative (`aria-hidden`).
+
+### Readability test
+Every style is tested with two fixtures, the same for all styles, kept in `test/fixtures/backdrop/` (created at A.2 with the test runner):
+
+| Fixture | Description |
+|---|---|
+| `bright` | very bright with fine detail (mean luminance ≥ 0.9): snow, a white wall, an overexposed window |
+| `dark` | very dark with fine detail (mean luminance ≤ 0.1): a night scene |
+
+For every part and composition that draws content over an image, in light and dark mode and in every treatment the style uses: contrast between the content and the rendered pixels behind it is at least **4.5:1** for text and **3:1** for large text, icons and controls (CLAUDE.md §9.1).
+
+| Gate | What is checked |
+|---|---|
+| G-B3 | the gallery shows the `backdrop` part on both fixtures, light and dark; the owner approves treatment and scrim |
+| G2 | a mockup of a card that supports `background` shows it with both fixtures and without an image |
+| G4 | the visual test renders the composition on both fixtures and asserts the contrast |
+
+`frame: none` (§ 6) is tested the same way: the content of a card without its tile is read directly on `ground`, light and dark, and — over a full-bleed view backdrop — on both fixtures through the scrim.
+
+A failure is fixed in the style (the scrim token, the treatment), not card by card. If no scrim serves both extremes in both modes, the style changes its treatment, not the fixtures.
+
+## 6. Frame (the tile's chrome)
+
+The tile's chrome is three things: border (`size.tile-border`, in `color.line`), background (`color.surface`) and shadow (`elevation.tile`). The common field `frame: default | none` (docs/01-architecture.md) lets the user drop all three; **every style supports it** (CLAUDE.md §6.4).
+
+```css
+/* parts.css */
+.nh-tile {
+  border: var(--nh-size-tile-border) solid var(--nh-color-line);
+  background: var(--nh-color-surface);
+  box-shadow: var(--nh-elevation-tile);
+}
+.nh-root[data-frame="none"] .nh-tile { border: 0; background: transparent; box-shadow: none; }
+```
+
+- `size.tile-border: 0` is a valid style choice (a style that separates tiles with shadow or colour alone); `frame: none` is then the same minus background and shadow.
+- Nothing may depend on the chrome alone: all five states (off, on, pending, unavailable, error), tap feedback and focus stay distinguishable without it. The mockup (G2) and the visual test (G4) show every state with `frame: none`, size M, light and dark.
+- Touch targets (≥ 44px) and the card's size do not change: the frame is only not drawn.
+- Readability: see § 5, "Readability test".
