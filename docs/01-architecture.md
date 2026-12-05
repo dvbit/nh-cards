@@ -57,7 +57,7 @@ SKIN        │ rams/tokens.css   │     │ neumorphic/tokens.css  │  one pe
 
 ```
 src/                         host-independent (no Lovelace / HA frontend imports)
-├── core/        card-element.ts · define.ts · actions.ts · schema.ts · style.ts · i18n.ts · hass-subscriptions.ts · conditions.ts
+├── core/        card-element.ts · define.ts · actions.ts · schema.ts · style.ts · i18n.ts · hass-subscriptions.ts · conditions.ts · backdrop.ts
 ├── controls/    TypeScript types of the semantic controls (from controls/vocabulary.json) + builder helpers
 ├── cards/
 │   └── <card>/  logic.ts (view-model) · schema.ts (config) · logic.test.ts
@@ -87,6 +87,7 @@ test/            mock-hass.ts · logic tests · visual tests per style and per h
 | `schema.ts` | Config schemas used by `setConfig` and the editor |
 | `i18n.ts` | `t(key, params)` from `i18n/<lang>.json`; language from the HA user, fallback English; five languages: en, it, es, de, fr |
 | `hass-subscriptions.ts` | History, statistics, logbook over WebSocket |
+| `backdrop.ts` | Resolves a `background` config into the `backdrop` control: source → URL (image, `entity_picture`, area picture from the area registry), size for the slot, lazy loading, status, and the `refresh` timer (entity snapshots only, only while visible; CLAUDE.md §14.5) |
 
 ### Common config
 
@@ -96,9 +97,49 @@ entity: fan.bedroom
 name: Bedroom fan        # optional
 size: m                  # s | m | l
 material: rams           # changes composition and skin, not the config
+frame: default           # default | none — see below
+background:              # optional; images are content, not skin (CLAUDE.md §15)
+  area: bedroom
 tap_action: { action: toggle }
 hold_action: { action: more-info }
 ```
+
+### `frame` (common to every card)
+
+| Value | The card is drawn |
+|---|---|
+| `default` | with the style's tile: border (`size.tile-border`, may be `0`), background (`color.surface`) and shadow (`elevation.tile`) |
+| `none` | with **no border, no background and no shadow**: the content sits directly on what is behind it (the view's `ground`, a view backdrop, another card) |
+
+- Supported by **every style and every card**; the config is identical in every style.
+- The card element sets `data-frame` on its root; the style's tile draws its chrome only for `default`. `build-tokens` checks that `parts.css` has a `[data-frame="none"]` rule.
+- Without the chrome, state, tap feedback and focus still show: they live in the content (icon, text, accent, outline), never only in the border, background or shadow of the tile.
+- On the Lovelace host `BaseCard` also keeps HA's own `ha-card` chrome from showing.
+- Readability without the tile's `surface` is tested like a backdrop (docs/02-styles.md § 5).
+
+### `background` (common to every card and every panel view)
+
+An image shown behind or beside the card or view. It is **content from Home Assistant, never part of a style**: the style only decides how it is drawn (`behavior.backdrop-treatment`, `color.scrim`, the part mapped to the `backdrop` control). The config is identical in every style.
+
+```yaml
+background:
+  entity: camera.garden    # exactly one of: image · entity · area
+  focus: { x: 50, y: 35 }  # optional, percent
+  refresh: 60              # optional, seconds, entity only
+```
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| `image` | string | — | URL or `/local/…` path |
+| `entity` | entity id | — | any entity with an `entity_picture`: a `camera` (still snapshot, never a stream), a `media_player` (cover art), a `person`… No picture → status `missing` |
+| `area` | area id | — | the picture set on the area in HA; no picture → status `missing` |
+| `focus` | `{ x, y }`, 0–100 | `{ x: 50, y: 50 }` | the point the crop keeps visible, whatever the size and the treatment |
+| `refresh` | seconds, `0` or ≥ 10 | `0` | **only with `entity`**: reload the snapshot every N seconds while visible; `0` = load once, then only when the entity's picture changes (cover art follows the state subscription, no timer). Cameras should set it |
+
+- Exactly one of `image`, `entity`, `area`; `refresh` only with `entity` — otherwise the **error** state with the schema message.
+- `background: false` turns off a background that would otherwise be inherited or defaulted (room views).
+- A background is never required: while loading, missing or failed the host shows its plain surface (CLAUDE.md §15.4).
+- The 10 s minimum is the starting value; it is revisited with the tablet measurements (CLAUDE.md §14.5).
 
 ### Common states (every composition represents them)
 | State | When |
@@ -127,7 +168,8 @@ Defined in `controls/vocabulary.json`. Summary:
 | `summary` | short clickable indicators | — |
 | `events` | chronological list | — |
 | `transport` | playback commands | — |
-| `media-frame` | image or stream | — |
+| `media-frame` | image or stream that is the card's subject | — |
+| `backdrop` | content image behind or beside a card or view, with its status, focus and refresh | — |
 | `keypad` | code entry | — |
 
 Example — fan speed:
@@ -181,6 +223,7 @@ material: rams                 # default style of the panel
 views:
   - id: home
     title: { en: Home, it: Casa }
+    background: { image: /local/nh/home.jpg, focus: { x: 50, y: 30 } }
     slots:
       - card: nh-alert-banner
         visible: { condition: state, entity: binary_sensor.any_window_open, state: "on" }
@@ -192,9 +235,16 @@ views:
         visible: { condition: state, entity: input_select.day_period, state: Sera }
   - id: rooms
     source: areas               # one view per HA area, grouped by floor
+                                # each room view defaults to background: { area: <that area> };
+                                # `background: false` here turns it off, an explicit one replaces it
   - id: security
+    background: false           # no image on this view
     visible: { condition: user, users: [admin-id] }
 ```
+
+- A view's `background` has the same fields as a card's (see "Common config"); a slot's card config takes its own `background` independently — a card never inherits its view's image.
+- A room view with an area that has no picture shows its plain `ground`.
+- `background` resolves to the `backdrop` control of the view; the style's `panel/` composition draws it with the style's treatment (docs/02-styles.md § 5).
 
 ### Lovelace host (native HA)
 
@@ -207,3 +257,4 @@ views:
 | Device | `screen` condition |
 | Wall tablet | dedicated dashboard + kiosk |
 | Detail | the card's sheet; fallback `more-info` |
+| Background image | the view's own background setting in HA (native); NH adds only the cards' `background` |

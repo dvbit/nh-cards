@@ -17,7 +17,8 @@
         "accent-text",
         "on-accent",
         "primary-action",
-        "danger"
+        "danger",
+        "scrim"
       ]
     },
     "elevation": {
@@ -79,19 +80,26 @@
         "key-compact",
         "icon",
         "range-height",
-        "compact-below"
+        "compact-below",
+        "tile-border"
       ]
     },
     "behavior": {
       "modes": false,
       "required": [
         "icon-on",
-        "unavailable-opacity"
+        "unavailable-opacity",
+        "backdrop-treatment"
       ],
       "enums": {
         "icon-on": [
           "same",
           "filled"
+        ],
+        "backdrop-treatment": [
+          "framed",
+          "full-bleed",
+          "thumbnail"
         ]
       }
     }

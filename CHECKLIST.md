@@ -9,13 +9,14 @@ For a new style: add its column in D, its table in E and its three columns in F 
 | # | Item | Status | Phase |
 |---|---|---|---|
 | A1 | Styles to activate: Design Systems created in Claude Design, names fixed (A.1) | [ ] | F1 |
-| A2 | Repository: Vite + TS + Lit, single bundle, lint, test runner, `mock-hass` (A.2) | [ ] | F1 |
+| A2 | Repository: Vite + TS + Lit, single bundle, lint, test runner, `mock-hass`, readability fixtures `test/fixtures/backdrop/` (bright, dark) (A.2) | [ ] | F1 |
 | A2b | Integration `nh`: registers the panel, serves the bundle, registers the Lovelace resource (A.2) | [ ] | F1 |
 | A3 | Panel visible in HA + Lovelace test dashboard, dev bundle from the dev server (A.3, gate G-A) | [ ] | F1 |
 | A3b | GlassHome installed temporarily as an add-on (benchmark) | [ ] | F1 |
 | A3c | Bundle-size budget fixed | [ ] | F1 |
 | A3d | Benchmark baseline at G-A (`docs/benchmarks.md`) | [ ] | F1 |
 | A3e | Benchmark after the first two cards | [ ] | F1 |
+| A3f | Image budgets fixed: decoded-size ceiling, refresh minimum (CLAUDE.md §14.5) | [ ] | F1 |
 | A4 | Private GitHub repository, rules of `docs/05-github.md` applied | [ ] | F1 |
 | A4b | Screenshot script working (`npm run screenshots`) | [ ] | F1 |
 | A4c | Claude Project with instructions pointing to the repository | [ ] | F1 |
@@ -25,14 +26,14 @@ For a new style: add its column in D, its table in E and its three columns in F 
 
 | # | Module | Code | Tests | Phase |
 |---|---|---|---|---|
-| B1 | Card element `nh-<card>`: config, `watched`, common states, error isolation | [ ] | [ ] | F1 |
+| B1 | Card element `nh-<card>`: config, `watched`, common states, error isolation, `data-frame` | [ ] | [ ] | F1 |
 | B1b | Lovelace adapter `BaseCard` + `window.customCards` | [ ] | [ ] | F1 |
 | B1c | Panel host `nh-panel`: receives `hass`, loads the layout, mounts views and cards | [ ] | [ ] | F1 |
 | B1d | Conditions evaluator (HA schema) | [ ] | [ ] | F1 |
-| B1e | Layout file `nh-layout.yaml`: schema + validation | [ ] | [ ] | F1 |
+| B1e | Layout file `nh-layout.yaml`: schema + validation (views with `background`; room views default to the area picture) | [ ] | [ ] | F1 |
 | B2 | `define()` | [ ] | [ ] | F1 |
 | B3 | Actions → `hass-action`, applying `confirm` | [ ] | [ ] | F1 |
-| B4 | Config schemas + validation | [ ] | [ ] | F1 |
+| B4 | Config schemas + validation (common fields incl. `frame` and `background`) | [ ] | [ ] | F1 |
 | B5 | `nh-editor` generated from the schema | [ ] | [ ] | F1 |
 | B6 | Style registry: skin + parts + compositions, chosen by `material`, `data-mode` | [ ] | [ ] | F1 |
 | B7 | Errors "card not available for <style>" / "composition missing for <style>" | [ ] | [ ] | F1 |
@@ -41,6 +42,7 @@ For a new style: add its column in D, its table in E and its three columns in F 
 | B9b | Native-speaker review of it, es, de, fr before the first release | [ ] | — | F2 |
 | B10 | Subscriptions: history, statistics | [ ] | [ ] | F2 |
 | B11 | Subscriptions: logbook | [ ] | [ ] | F3 |
+| B12 | Backdrop resolver `core/backdrop.ts`: source → URL, sizing, lazy loading, status, refresh timer (entity only, visible only) | [ ] | [ ] | F1 |
 
 ## C. Semantic controls (logic side)
 
@@ -63,6 +65,7 @@ For every control: TypeScript type, builder helper, case computation, tests.
 | C13 | `transport` | — | [ ] | [ ] | F3 |
 | C14 | `media-frame` | — | [ ] | [ ] | F3 |
 | C15 | `keypad` | — | [ ] | [ ] | F3 |
+| C16 | `backdrop` | — | [ ] | [ ] | F1 |
 
 ## D. Styles (Path B)
 
@@ -72,10 +75,13 @@ For every control: TypeScript type, builder helper, case computation, tests.
 | B.2 `tokens.json` + `SOURCE.md` | |
 | B.3 Parts and `controls.json` map approved (G-B2) | |
 | B.4 `build-tokens` green, `parts.css`, `parts/`, `gallery.html` | |
-| B.4 HA theme `theme.yaml` generated | |
+| B.4 HA theme `theme.yaml` generated (incl. `ha-card-border-width`) | |
+| B.4 `parts.css` handles `frame: none` (`[data-frame="none"]`) | |
 | B.5 Gallery approved (G-B3) | |
 | B.5 HA theme tried in HA, light and dark (G-B3) | |
 | B.5 Visual-difference threshold fixed; blur/shadows measured on the tablet (G-B3) | |
+| B.5 Backdrop treatment and scrim approved on the bright and dark fixtures, light and dark (G-B3) | |
+| B.5 `frame: none` approved: states distinguishable, readable on `ground` and on the fixtures (G-B3) | |
 | B.6 Design System aligned + "Mapping to Lovelace" | |
 | B.6 The style's mockup canvas | |
 | B.6 Showcase README + gallery screenshots | |
@@ -131,7 +137,7 @@ Same columns as section F.
 | H1 | Navigation (views, rooms by floor) | [ ] | [ ] | | [ ] | [ ] | F1 |
 | H2 | Header and status bar (who is home, alarm, weather, alerts) | [ ] | [ ] | | [ ] | [ ] | F1 |
 | H3 | Home view | [ ] | [ ] | | [ ] | [ ] | F1 |
-| H4 | Room view (from HA areas) | [ ] | [ ] | | [ ] | [ ] | F1 |
+| H4 | Room view (from HA areas; default background: the area's picture) | [ ] | [ ] | | [ ] | [ ] | F1 |
 | H5 | Detail sheet (shared by cards) | [ ] | [ ] | | [ ] | [ ] | F1 |
 | H6 | Security view | [ ] | [ ] | | [ ] | [ ] | F2 |
 | H7 | Energy view | [ ] | [ ] | | [ ] | [ ] | F2 |
@@ -140,7 +146,7 @@ Same columns as section F.
 
 ## Phases (work order)
 
-- **F1 — Foundations:** A1–A4c (with A2b, A3b–A3e), B1–B9 (with B1b–B1e), C (toggle, state, reading, level, action), D for the active styles, E (parts used by the F1 cards), F1–F2, H1–H5, G1–G2.
+- **F1 — Foundations:** A1–A4c (with A2b, A3b–A3f), B1–B9 (with B1b–B1e) and B12, C (toggle, state, reading, level, action, backdrop), D for the active styles, E (parts used by the F1 cards), F1–F2, H1–H5, G1–G2.
 - **F2 — Everyday dashboard:** A5, B10, C (setpoint, mode-select, duration, trend, summary, color), F3–F8, H6–H8, G3–G4.
 - **F3 — What GlassHome does not offer:** B11, C (events, keypad), F9–F12, G5–G7.
 - **F4 — Polish:** C (transport, media-frame), F13–F16, H9, G8, new styles.

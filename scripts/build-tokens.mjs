@@ -2,6 +2,7 @@
 // Validates every style in styles/:
 //   - tokens.json against tokens/contract.json (the skin)          → writes styles/<style>/tokens.css and theme.yaml (HA theme)
 //   - controls.json against controls/vocabulary.json (completeness: every kind/case mapped to a declared part)
+//   - parts.css handles frame: none (a [data-frame="none"] rule)
 //   - catalog.json (styles of each card exist; a card with logic has a composition in each of its styles)
 //   - i18n/<lang>.json (en, it, es, de, fr complete)
 // Usage: node scripts/build-tokens.mjs [style ...]   (no args = all styles; folders starting with "_" are skipped)
@@ -135,6 +136,11 @@ for (const style of styles) {
   const errors = validate(style, tokens);
   if (existsSync(controlsFile)) errors.push(...validateControls(style, JSON.parse(readFileSync(controlsFile, "utf8"))));
   else errors.push("controls.json missing");
+  // frame: none (CLAUDE.md §6.4): the style's tile must drop border, background and shadow under [data-frame="none"].
+  const partsFile = join(stylesDir, style, "parts.css");
+  if (existsSync(partsFile) && !/\[data-frame=["']none["']\]/.test(readFileSync(partsFile, "utf8"))) {
+    errors.push('parts.css: no [data-frame="none"] rule — every style must support frame: none (CLAUDE.md §6.4)');
+  }
   if (errors.length) {
     failed = true;
     console.error(`✗ ${style}: ${errors.length} error(s)`);

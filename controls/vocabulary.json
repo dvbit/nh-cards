@@ -183,6 +183,20 @@
       "cases": [
         "default"
       ]
+    },
+    "backdrop": {
+      "meaning": "content image behind or beside a card or a view: room photo, camera snapshot, cover art. It is content, not skin: the style decides only its treatment and its scrim (CLAUDE.md §15). Unlike media-frame, the image is not the card's subject",
+      "fields": {
+        "src": "string? — resolved URL, already sized for the slot; absent while loading or missing",
+        "source": "image | entity | area",
+        "focus": "{ x, y } — focal point in percent (0–100), default 50/50: the part keeps it visible when cropping",
+        "refresh": "number — seconds between snapshot reloads; 0 = never. Only entity sources use it, only while visible",
+        "status": "loading | ready | missing — missing = no picture (entity without entity_picture, area without picture, load error): the part draws nothing and the host stays on its plain surface",
+        "label": "string? — accessible name; absent = decorative (aria-hidden)"
+      },
+      "cases": [
+        "default"
+      ]
     }
   }
 }
