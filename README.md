@@ -53,10 +53,23 @@ nh-cards/
 
 ## Install (Home Assistant 2026.11 or later)
 1. **Settings → Marketplace → ⋮ → Add from link**, paste `https://github.com/dvbit/nh-cards`, category **Integration**.
-2. Download **NH**, restart Home Assistant.
-3. Add `nh:` to `configuration.yaml` (options: `sidebar_title`, `sidebar_icon`, `require_admin`, `layout_file`), restart again.
+2. Download **NH** and restart Home Assistant.
+3. Add `nh:` to `configuration.yaml`, check it (**Developer tools → YAML → Check configuration**) and restart again:
 
-The NH panel appears in the sidebar and the cards are available as `custom:nh-<name>` on any dashboard.
+```yaml
+# /config/configuration.yaml
+nh:
+  sidebar_title: NH                      # label in the sidebar (default: NH)
+  sidebar_icon: mdi:home-variant-outline # any mdi: icon (default shown)
+  require_admin: false                   # true: only admin users see the panel (default: false)
+  layout_file: nh-layout.yaml            # relative to /config (default: nh-layout.yaml)
+```
+
+Every option is optional: a bare `nh:` is enough. `layout_file` may point to a file that does not exist yet (the panel then shows its empty state). `require_admin` only hides the sidebar entry; it is not access protection (see `docs/01-architecture.md`).
+
+For development only, `dev_url: http://<your-pc-ip>:5173/hosts/entry.ts` loads the bundle from `npm run dev` instead of the installed one.
+
+The NH panel appears in the sidebar, and the cards are available as `custom:nh-<name>` on any dashboard, with no Lovelace resource to add by hand.
 
 ## Commands
 
