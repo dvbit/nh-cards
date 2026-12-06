@@ -49,16 +49,21 @@ nh-cards/
     └── trace.mjs           ← validates the requirements registry and the tags; generates docs/traceability.md
 ```
 
-`src/`, `hosts/`, `custom_components/nh/` and the `styles/<style>/cards|panel|parts|showcase/` folders are created during Paths A, B and C.
+`src/`, `hosts/`, `test/` and `custom_components/nh/` exist since step A.2; the `styles/<style>/cards|panel|parts|showcase/` folders are created during Paths B and C.
 
 ## Commands
 
 ```bash
-npm install                 # once (playwright-core for the screenshots)
+npm install                 # once
+npm run dev                 # vite dev server on :5173: point `nh: dev_url:` at it (docs/05-github.md, step A.3)
+npm run build               # typecheck + the single bundle in custom_components/nh/www/nh.js
+npm test                    # vitest (logic, core, hosts)
+npm run lint                # eslint
+npm run fixtures            # regenerates test/fixtures/backdrop/ (bright, dark)
 npm run tokens              # validates all styles and generates styles/*/tokens.css
 npm run screenshots         # regenerates the showcase screenshots
 npm run trace               # validates the requirements registry and tags, regenerates docs/traceability.md
-npm run check               # all three: run before every pull request
+npm run check               # tokens + screenshots + trace: run before every pull request, together with npm test, npm run lint and npm run build
 ```
 
 Screenshots need Chrome/Chromium: `CHROME_PATH=/path/to/chrome npm run screenshots`, or once `npx playwright-core install chromium`.

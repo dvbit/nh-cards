@@ -1,5 +1,5 @@
-# @req MET-044, MET-042, MET-043
-# Runs on every pull request: npm run check (tokens, screenshots, trace) and the Requirements table of the PR description.
+# @req MET-044, MET-042, MET-043, GH-002, GH-007
+# Runs on every pull request: npm run check (tokens, screenshots, trace), lint, tests, the build, and the Requirements table of the PR description.
 name: check
 on:
   pull_request:
@@ -22,6 +22,11 @@ jobs:
         env:
           TRACE_BASE: ${{ github.event.pull_request.base.sha }}
         run: npm run check
+      - name: Lint, tests and build
+        run: |
+          npm run lint
+          npm test
+          npm run build
       - name: Requirements table of the PR description
         env:
           TRACE_BASE: ${{ github.event.pull_request.base.sha }}

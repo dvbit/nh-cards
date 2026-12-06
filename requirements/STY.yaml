@@ -545,3 +545,17 @@ requirements:
       pr: 4
       commit: bee24bb
     history: []
+  - id: STY-040
+    title: Style entry point
+    statement: Every style shall have styles/<style>/index.ts whose default export is a StyleModule (id equal
+      to the folder name, one composition per card of the style, and the css of tokens.css and parts.css), which
+      the bundle registers at load; folders starting with "_" shall not be registered.
+    rationale: The core finds a style's skin, parts and compositions through one file, so the registry needs no list kept by hand.
+    source: docs/02-styles.md §0; hosts/entry.ts
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: null
+    history: []

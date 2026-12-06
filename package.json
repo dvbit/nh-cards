@@ -5,13 +5,31 @@
   "description": "Multi-style Home Assistant panel and Lovelace cards",
   "type": "module",
   "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
     "tokens": "node scripts/build-tokens.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "trace": "node scripts/trace.mjs",
-    "check": "node scripts/build-tokens.mjs && node scripts/screenshots.mjs && node scripts/trace.mjs"
+    "check": "node scripts/build-tokens.mjs && node scripts/screenshots.mjs && node scripts/trace.mjs",
+    "fixtures": "node scripts/gen-backdrop-fixtures.mjs"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/pngjs": "^6.0.5",
+    "eslint": "^10.16.0",
+    "jsdom": "^31.0.1",
     "playwright-core": "^1.65.2",
+    "pngjs": "^7.0.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2",
     "yaml": "^2.9.1"
+  },
+  "dependencies": {
+    "lit": "^3.3.3"
   }
 }

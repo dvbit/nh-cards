@@ -5,5 +5,9 @@
   "state.unavailable": "indisponible",
   "error.card_not_available": "carte non disponible pour {style}",
   "error.composition_missing": "composition manquante pour {style}",
-  "confirm.hold": "maintenez pour confirmer"
+  "confirm.hold": "maintenez pour confirmer",
+  "error.no_style": "aucun style disponible",
+  "error.invalid_config": "configuration invalide : {message}",
+  "error.render": "erreur de la carte : {message}",
+  "panel.empty": "La mise en page n'a pas encore de vues"
 }

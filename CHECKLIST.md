@@ -9,8 +9,8 @@ For a new style: add its column in D, its table in E and its three columns in F 
 | # | Item | Status | Phase |
 |---|---|---|---|
 | A1 | Styles to activate: Design Systems created in Claude Design, names fixed (A.1) | [x] | F1 |
-| A2 | Repository: Vite + TS + Lit, single bundle, lint, test runner, `mock-hass`, readability fixtures `test/fixtures/backdrop/` (bright, dark) (A.2) [MET-011] | [ ] | F1 |
-| A2b | Integration `nh`: registers the panel, serves the bundle, registers the Lovelace resource (A.2) | [ ] | F1 |
+| A2 | Repository: Vite + TS + Lit, single bundle, lint, test runner, `mock-hass`, readability fixtures `test/fixtures/backdrop/` (bright, dark) (A.2) [MET-011] | [x] | F1 |
+| A2b | Integration `nh`: registers the panel, serves the bundle, registers the Lovelace resource (A.2) — written and compiles; not yet run in HA (A.3) | [~] | F1 |
 | A3 | Panel visible in HA + Lovelace test dashboard, dev bundle from the dev server (A.3, gate G-A) [MET-012] | [ ] | F1 |
 | A3b | GlassHome installed temporarily as an add-on (benchmark) | [ ] | F1 |
 | A3c | Bundle-size budget fixed [PERF-007] | [ ] | F1 |

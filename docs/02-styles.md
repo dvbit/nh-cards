@@ -14,6 +14,7 @@ styles/<style>/
 ├── parts/          parts that need behaviour (knob, arc…) as custom elements
 ├── cards/          one composition per card: layout + choice of parts
 ├── panel/          compositions of the panel elements: navigation, header, views, sheets
+├── index.ts        entry point: default export StyleModule (id, compositions, css) [STY-040]
 ├── gallery.html    gallery of the parts in the style's typical composition
 └── SOURCE.md       links to the Design System and canvas, table DS names → semantic names
 ```
@@ -106,7 +107,7 @@ export const fan: Composition<FanVM> = (vm, size) => html`
 2. `cp -r styles/_template styles/<style>`; fill in `tokens.json` and `SOURCE.md`.
 3. Decide the **parts** and fill in `controls.json` for all controls and cases, including the `backdrop` part, and choose the style's `backdrop-treatment` and `scrim` (§ 5). [STY-031]
 4. `node scripts/build-tokens.mjs <style>` until it passes (it also generates `theme.yaml`).
-5. Write `parts.css` (with the `[data-frame="none"]` rule, § 6) (and `parts/` for parts with behaviour) and `gallery.html`; the gallery shows the `backdrop` part on the bright and the dark fixture (§ 5), in light and dark. [STY-014, STY-039]
+5. Write `index.ts` (the entry point: registers the style's compositions and its `tokens.css` + `parts.css`, [STY-040]), `parts.css` (with the `[data-frame="none"]` rule, § 6) (and `parts/` for parts with behaviour) and `gallery.html`; the gallery shows the `backdrop` part on the bright and the dark fixture (§ 5), in light and dark. [STY-014, STY-039]
 6. Copy `tokens.css` and `parts.css` into the Design System; create the style's **mockup canvas**.
 7. Add the style's columns to `CHECKLIST.md`; for every card already closed: mockup → composition → test → HA test (Path C from step C.2).
 

@@ -9,11 +9,11 @@ Requirement → documents that state it → code that implements it → tests th
 | Status | Requirements |
 |---|---|
 | proposed | 0 |
-| approved | 173 |
+| approved | 174 |
 | implemented | 26 |
 | verified | 9 |
 | retired | 0 |
-| **total** | **208** |
+| **total** | **209** |
 
 ## MET
 
@@ -21,16 +21,16 @@ Requirement → documents that state it → code that implements it → tests th
 |---|---|---|---|---|---|---|---|---|---|
 | MET-001 | Session start reads STATUS.md first | must | approved | inspection | `CLAUDE.md`<br>`README.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #2 |
 | MET-002 | No change before the owner's answer; no gate without ok; one element at a time | must | approved | inspection | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/05-github.md` | — | — | — | — |
-| MET-003 | End of step: update STATUS.md and CHECKLIST.md, commit, propose | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md` | — | — | — | #2 |
+| MET-003 | End of step: update STATUS.md and CHECKLIST.md, commit, propose | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md` | — | — | `f29d7f5` `82c79c4` | #2 |
 | MET-004 | The rules bind every change | must | approved | inspection | `CLAUDE.md` | — | — | — | — |
 | MET-005 | Format of every proposal | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
 | MET-006 | Structure of STATUS.md | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #2 |
 | MET-007 | Every element has a spec from the template | must | approved | inspection | `CLAUDE.md`<br>`docs/specs/_template.md` | — | — | — | #1, #4 |
 | MET-008 | Definition of Done of a card | must | approved | inspection | `CLAUDE.md` | — | — | — | #1, #4, #5 |
-| MET-009 | Reading list for the next step is written at every step close | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #2 |
-| MET-010 | Path A, A.1: styles and Design Systems | must | approved | inspection | `README.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #3, #4 |
-| MET-011 | Path A, A.2: repository, core, hosts and fixtures | must | approved | script | `CHECKLIST.md`<br>`docs/04-procedure.md` | — | — | — | #1, #4 |
-| MET-012 | Path A, A.3: HA setup, budgets and gate G-A | must | approved | device-test | `CHECKLIST.md`<br>`docs/04-procedure.md` | — | — | — | #1, #3, #4 |
+| MET-009 | Reading list for the next step is written at every step close | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | `82c79c4` | #2 |
+| MET-010 | Path A, A.1: styles and Design Systems | must | approved | inspection | `README.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `f29d7f5` `82c79c4` | #3, #4 |
+| MET-011 | Path A, A.2: repository, core, hosts and fixtures | must | approved | script | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #1, #4 |
+| MET-012 | Path A, A.3: HA setup, budgets and gate G-A | must | approved | device-test | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #1, #3, #4 |
 | MET-013 | Path A, A.4 and A.5: setup PR and start of Path B | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
 | MET-014 | Path B, B.1: language of the style and gate G-B1 | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
 | MET-015 | Path B, B.2 and B.3: tokens, parts, map and gate G-B2 | must | approved | inspection | `docs/04-procedure.md` | — | — | — | #4 |
@@ -75,12 +75,12 @@ Requirement → documents that state it → code that implements it → tests th
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | GH-001 | Repository is private | must | approved | inspection | `docs/05-github.md` | — | — | — | — |
-| GH-002 | main always works | must | approved | script | `docs/05-github.md` | — | — | — | #1 |
+| GH-002 | main always works | must | approved | script | `docs/05-github.md` | `.github/workflows/check.yml` | — | — | #1 |
 | GH-003 | Roles: Claude proposes and builds, the owner merges | must | approved | inspection | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/05-github.md` | — | — | — | — |
 | GH-004 | No push to main, no force, no history rewrite | must | approved | inspection | `docs/04-procedure.md`<br>`docs/05-github.md` | — | — | — | — |
 | GH-005 | One branch per element | must | approved | inspection | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/05-github.md` | — | — | — | — |
 | GH-006 | One commit per closed step | must | approved | inspection | `CLAUDE.md`<br>`README.md`<br>`docs/04-procedure.md`<br>`docs/05-github.md` | — | — | — | — |
-| GH-007 | Checks before commit and before pull request | must | approved | script | `CLAUDE.md`<br>`docs/05-github.md` | — | — | — | — |
+| GH-007 | Checks before commit and before pull request | must | approved | script | `CLAUDE.md`<br>`docs/05-github.md` | `.github/workflows/check.yml` | — | — | — |
 | GH-008 | Content of a pull request | must | approved | inspection | `docs/05-github.md` | — | — | — | #5 |
 | GH-009 | Fallback when a pull request cannot be opened | should | approved | inspection | `docs/05-github.md` | — | — | — | — |
 | GH-010 | Owner merges after reviewing the showcase | must | approved | inspection | `docs/05-github.md` | — | — | — | — |
@@ -93,7 +93,7 @@ Requirement → documents that state it → code that implements it → tests th
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | DOC-001 | Code, identifiers, commits and documentation in English | must | approved | inspection | `CLAUDE.md` | — | — | — | #1 |
-| DOC-002 | Every change updates CHECKLIST.md and STATUS.md | must | approved | inspection | `CLAUDE.md` | — | — | — | — |
+| DOC-002 | Every change updates CHECKLIST.md and STATUS.md | must | approved | inspection | `CLAUDE.md` | — | — | `f29d7f5` `82c79c4` | — |
 | DOC-003 | Screenshots only from the script | must | implemented | inspection | `CLAUDE.md`<br>`docs/03-workflow.md`<br>`docs/05-github.md` | `scripts/screenshots.mjs` | — | — | — |
 | DOC-004 | Screenshot script contract | must | implemented | script | `docs/05-github.md` | `scripts/screenshots.mjs` | — | — | #3 |
 | DOC-005 | Showcase of every closed card | must | approved | inspection | `CLAUDE.md`<br>`docs/05-github.md` | — | — | — | — |
@@ -110,35 +110,35 @@ Requirement → documents that state it → code that implements it → tests th
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | ARC-001 | Three layers | must | approved | inspection | `CLAUDE.md` | — | — | — | — |
-| ARC-002 | No style conditionals in src/ | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | — | — | — | — |
+| ARC-002 | No style conditionals in src/ | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | — | `test/rules.test.ts` | — | — |
 | ARC-003 | A composition uses only the view-model and its style's parts | must | approved | inspection | `CLAUDE.md`<br>`docs/02-styles.md` | — | — | — | — |
 | ARC-004 | Same YAML config in every style | must | approved | test | `CLAUDE.md`<br>`README.md` | — | — | — | #1 |
-| ARC-005 | Host independence | must | approved | script | `CLAUDE.md` | — | — | — | #1 |
+| ARC-005 | Host independence | must | approved | script | `CLAUDE.md` | `src/core/types.ts` | `test/rules.test.ts` | — | #1 |
 | ARC-006 | Sources of truth | must | approved | inspection | `CLAUDE.md`<br>`docs/03-workflow.md` | — | — | — | #1 |
 | ARC-007 | Changes propagate to copies in the same change | must | approved | inspection | `CLAUDE.md`<br>`docs/03-workflow.md` | — | — | — | — |
-| ARC-008 | A card is one custom element that works on its own | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md` | — | — | — | #1 |
-| ARC-009 | Common card configuration | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md` | — | — | — | #4 |
-| ARC-010 | watched, grid options, stub config | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md` | — | — | — | — |
-| ARC-011 | Common states with error isolation | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md` | — | — | — | — |
-| ARC-012 | Composition choice and explicit errors | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md` | — | — | — | #1 |
-| ARC-013 | Safe registration | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md` | — | — | — | — |
-| ARC-014 | Logic tests | must | approved | test | `CLAUDE.md` | — | — | — | — |
-| ARC-015 | Logic resolves background into the backdrop control | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md` | — | — | — | #4 |
-| ARC-016 | background configuration schema | must | approved | test | `docs/01-architecture.md` | — | — | — | #4 |
-| ARC-017 | Core modules | must | approved | inspection | `docs/01-architecture.md` | — | — | — | #1, #4 |
-| ARC-018 | Repository structure | should | approved | inspection | `docs/01-architecture.md` | — | — | — | #1 |
+| ARC-008 | A card is one custom element that works on its own | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md` | `src/cards/dev-test/logic.ts`<br>`src/cards/index.ts`<br>`src/core/card-element.ts` | `test/core/card-element.test.ts` | — | #1 |
+| ARC-009 | Common card configuration | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md` | `hosts/lovelace/editor.ts`<br>`src/core/schema.ts` | `test/core/card-element.test.ts`<br>`test/core/schema.test.ts`<br>`test/hosts.test.ts` | — | #4 |
+| ARC-010 | watched, grid options, stub config | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md` | `hosts/lovelace/base-card.ts`<br>`src/cards/dev-test/logic.ts`<br>`src/core/card-element.ts` | `src/cards/dev-test/logic.test.ts`<br>`test/core/card-element.test.ts` | — | — |
+| ARC-011 | Common states with error isolation | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md` | `src/cards/dev-test/logic.ts`<br>`src/core/card-element.ts` | `src/cards/dev-test/logic.test.ts`<br>`test/core/card-element.test.ts` | — | — |
+| ARC-012 | Composition choice and explicit errors | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md` | `src/core/card-element.ts`<br>`src/core/style.ts` | `test/core/card-element.test.ts` | — | #1 |
+| ARC-013 | Safe registration | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md` | `hosts/entry.ts`<br>`src/core/define.ts` | `test/core/card-element.test.ts`<br>`test/hosts.test.ts` | — | — |
+| ARC-014 | Logic tests | must | approved | test | `CLAUDE.md` | — | `test/mock-hass.ts` | — | — |
+| ARC-015 | Logic resolves background into the backdrop control | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md` | `src/core/backdrop.ts` | `test/core/backdrop.test.ts`<br>`test/core/card-element.test.ts` | — | #4 |
+| ARC-016 | background configuration schema | must | approved | test | `docs/01-architecture.md` | `src/core/backdrop.ts`<br>`src/core/schema.ts` | `test/core/schema.test.ts` | — | #4 |
+| ARC-017 | Core modules | must | approved | inspection | `STATUS.md`<br>`docs/01-architecture.md` | `src/core/card-element.ts`<br>`src/core/hass-subscriptions.ts` | — | — | #1, #4 |
+| ARC-018 | Repository structure | should | approved | inspection | `STATUS.md`<br>`docs/01-architecture.md` | `hosts/entry.ts`<br>`src/cards/index.ts`<br>`vite.config.ts` | `test/rules.test.ts` | — | #1 |
 | ARC-019 | Card catalogue | should | implemented | inspection | `docs/01-architecture.md` | `catalog.json`<br>`scripts/build-tokens.mjs` | — | — | — |
 
 ## HST
 
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| HST-001 | Panel host is primary | must | approved | device-test | `CLAUDE.md`<br>`docs/01-architecture.md` | — | — | — | #1 |
+| HST-001 | Panel host is primary | must | approved | device-test | `CLAUDE.md`<br>`docs/01-architecture.md` | `custom_components/nh/__init__.py`<br>`hosts/panel/nh-panel.ts` | — | — | #1 |
 | HST-002 | Lovelace host is secondary | must | approved | device-test | `CLAUDE.md`<br>`docs/01-architecture.md` | — | — | — | #1 |
-| HST-003 | One install gives both hosts | must | approved | device-test | `docs/01-architecture.md` | — | — | — | #1 |
-| HST-004 | Host adapters | must | approved | test | `CHECKLIST.md`<br>`docs/01-architecture.md` | — | — | — | #1 |
-| HST-005 | BaseCard hides HA's own card chrome with frame: none | must | approved | device-test | `CLAUDE.md`<br>`docs/01-architecture.md` | — | — | — | #4 |
-| HST-006 | Development and test dashboard | should | approved | inspection | `docs/03-workflow.md`<br>`examples/README.md` | — | — | — | — |
+| HST-003 | One install gives both hosts | must | approved | device-test | `STATUS.md`<br>`docs/01-architecture.md` | `custom_components/nh/__init__.py`<br>`custom_components/nh/const.py`<br>`hosts/entry.ts`<br>`vite.config.ts` | — | — | #1 |
+| HST-004 | Host adapters | must | approved | test | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/01-architecture.md` | `hosts/entry.ts`<br>`hosts/lovelace/base-card.ts`<br>`hosts/lovelace/editor.ts`<br>`hosts/panel/nh-panel.ts` | `test/hosts.test.ts` | — | #1 |
+| HST-005 | BaseCard hides HA's own card chrome with frame: none | must | approved | device-test | `CLAUDE.md`<br>`docs/01-architecture.md` | `hosts/lovelace/base-card.ts` | `test/hosts.test.ts` | — | #4 |
+| HST-006 | Development and test dashboard | should | approved | inspection | `docs/03-workflow.md`<br>`examples/README.md` | `custom_components/nh/__init__.py`<br>`vite.config.ts` | — | — | — |
 | HST-007 | HA test in both hosts | must | approved | device-test | `CLAUDE.md` | — | — | — | #1 |
 
 ## LAY
@@ -146,18 +146,18 @@ Requirement → documents that state it → code that implements it → tests th
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | LAY-001 | Lovelace layout is native to HA | must | approved | inspection | `CLAUDE.md`<br>`docs/01-architecture.md` | — | — | — | #1 |
-| LAY-002 | Panel layout engine driven by the layout file | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md` | — | — | — | #1 |
+| LAY-002 | Panel layout engine driven by the layout file | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md` | `hosts/panel/nh-panel.ts` | `test/hosts.test.ts` | — | #1 |
 | LAY-003 | Context through conditions, never inside cards | must | approved | inspection | `CLAUDE.md` | — | — | — | #1 |
 | LAY-004 | Backgrounds per host | must | approved | inspection | `CLAUDE.md`<br>`docs/01-architecture.md` | — | — | — | #4 |
 | LAY-005 | Lovelace layout recipes | should | approved | device-test | `docs/01-architecture.md` | — | — | — | — |
-| LAY-006 | Conditions evaluator | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md` | — | — | — | #1 |
-| LAY-007 | A card never inherits its view's image | must | approved | test | `docs/01-architecture.md` | — | — | — | #4 |
+| LAY-006 | Conditions evaluator | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md` | `hosts/panel/nh-panel.ts`<br>`src/core/conditions.ts` | `test/core/conditions.test.ts`<br>`test/hosts.test.ts` | — | #1 |
+| LAY-007 | A card never inherits its view's image | must | approved | test | `docs/01-architecture.md` | `hosts/panel/nh-panel.ts` | `test/hosts.test.ts` | — | #4 |
 
 ## PNL
 
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| PNL-001 | Panel elements follow the three layers | must | approved | inspection | `CLAUDE.md` | — | — | — | #1 |
+| PNL-001 | Panel elements follow the three layers | must | approved | inspection | `CLAUDE.md` | `hosts/panel/nh-panel.ts` | — | — | #1 |
 | PNL-002 | The panel layout is configuration, not code | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`README.md`<br>`docs/01-architecture.md` | — | — | — | #1, #4 |
 | PNL-003 | Room views default to the area's picture | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md` | — | — | — | #4 |
 | PNL-004 | Area without picture shows plain ground | must | approved | test | `docs/01-architecture.md` | — | — | — | #4 |
@@ -172,15 +172,15 @@ Requirement → documents that state it → code that implements it → tests th
 | STY-002 | Semantic token names | must | approved | inspection | `CLAUDE.md` | — | — | — | — |
 | STY-003 | New token only with a value in every style | must | approved | inspection | `CLAUDE.md` | — | — | — | — |
 | STY-004 | Home Assistant theme generated from tokens | must | implemented | script | `CLAUDE.md`<br>`docs/02-styles.md` | `scripts/build-tokens.mjs`<br>`tokens/ha-theme-map.json` | — | — | #1 |
-| STY-005 | Active style resolution order | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md` | — | — | — | #1 |
+| STY-005 | Active style resolution order | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md` | `src/core/style.ts` | `test/core/card-element.test.ts`<br>`test/core/style.test.ts` | — | #1 |
 | STY-006 | Scrim and backdrop-treatment are skin tokens | must | implemented | script | `CLAUDE.md`<br>`docs/02-styles.md`<br>`docs/03-workflow.md` | `scripts/build-tokens.mjs`<br>`tokens/contract.json` | — | — | #4 |
 | STY-007 | size.tile-border, 0 allowed, becomes ha-card-border-width | must | implemented | script | `CLAUDE.md`<br>`docs/02-styles.md`<br>`docs/03-workflow.md` | `scripts/build-tokens.mjs`<br>`tokens/contract.json` | — | — | #4 |
 | STY-008 | Each style has its own Design System and mockup canvas | must | approved | inspection | `CLAUDE.md`<br>`docs/03-workflow.md` | — | — | — | — |
 | STY-009 | A mockup is the composition | must | approved | inspection | `CLAUDE.md`<br>`docs/03-workflow.md` | — | — | — | — |
 | STY-010 | Mockups before code, for every style, state, size and mode | must | approved | inspection | `CLAUDE.md`<br>`docs/02-styles.md`<br>`docs/03-workflow.md` | — | — | — | #1, #4 |
 | STY-011 | Missing parts go into the style, not into the mockup | must | approved | inspection | `CLAUDE.md` | — | — | — | — |
-| STY-012 | No literal skin values in src/ and compositions | must | approved | script | `CLAUDE.md` | — | — | — | — |
-| STY-013 | frame: default \| none on every card and style | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md` | — | — | — | #4 |
+| STY-012 | No literal skin values in src/ and compositions | must | approved | script | `CLAUDE.md` | — | `test/rules.test.ts` | — | — |
+| STY-013 | frame: default \| none on every card and style | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md` | — | `test/core/card-element.test.ts` | — | #4 |
 | STY-014 | parts.css handles frame: none | must | implemented | script | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md` | `scripts/build-tokens.mjs` | — | — | #4 |
 | STY-015 | frame: none keeps state, tap feedback and focus | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md`<br>`docs/specs/_template.md` | — | — | — | #4 |
 | STY-016 | Visual test per composition and style | must | approved | test | `CLAUDE.md` | — | — | — | — |
@@ -190,7 +190,7 @@ Requirement → documents that state it → code that implements it → tests th
 | STY-020 | An exclusive card speaks only its style's language | must | approved | inspection | `CLAUDE.md`<br>`docs/specs/_template.md` | — | — | — | #1 |
 | STY-021 | Images are content, not skin | must | approved | inspection | `CLAUDE.md`<br>`README.md`<br>`docs/02-styles.md`<br>`docs/04-procedure.md` | — | — | — | #4 |
 | STY-022 | background is a common field, identical in every style | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/specs/_template.md` | — | — | — | #4 |
-| STY-023 | Content never depends on the image | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md` | — | — | — | #4 |
+| STY-023 | Content never depends on the image | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md` | `src/core/backdrop.ts` | `test/core/backdrop.test.ts` | — | #4 |
 | STY-024 | Style folder structure | must | implemented | script | `docs/02-styles.md` | `scripts/build-tokens.mjs` | — | — | #1 |
 | STY-025 | Token contract content | must | implemented | inspection | `docs/02-styles.md` | `tokens/contract.json` | — | — | #4 |
 | STY-026 | No tokens outside the contract | must | implemented | script | — | `scripts/build-tokens.mjs` | — | — | — |
@@ -204,15 +204,16 @@ Requirement → documents that state it → code that implements it → tests th
 | STY-034 | focus decides the crop | must | approved | test | `docs/02-styles.md` | — | — | — | #4 |
 | STY-035 | Backdrop part draws nothing while loading or missing | must | approved | test | `docs/02-styles.md` | — | — | — | #4 |
 | STY-036 | Mockup to composition pipeline | must | approved | inspection | `docs/03-workflow.md` | — | — | — | — |
-| STY-037 | style.ts sets data-mode from hass.themes.darkMode | must | approved | test | `docs/01-architecture.md` | — | — | — | — |
+| STY-037 | style.ts sets data-mode from hass.themes.darkMode | must | approved | test | `docs/01-architecture.md` | `src/core/card-element.ts`<br>`src/core/style.ts` | `test/core/card-element.test.ts`<br>`test/core/style.test.ts` | — | — |
 | STY-038 | Underscore folders and empty styles | must | verified | script | — | `scripts/build-tokens.mjs`<br>`scripts/screenshots.mjs` | — | — | #3 |
 | STY-039 | Gallery shows the backdrop part on both fixtures | must | approved | inspection | `docs/02-styles.md` | — | — | — | #4 |
+| STY-040 | Style entry point | must | approved | test | `STATUS.md`<br>`docs/02-styles.md` | `styles/_template/index.ts` | `test/hosts.test.ts` | — | — |
 
 ## CTL
 
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| CTL-001 | View-model is made of vocabulary controls | must | approved | test | `CLAUDE.md`<br>`docs/specs/_template.md` | — | — | — | — |
+| CTL-001 | View-model is made of vocabulary controls | must | approved | test | `CLAUDE.md`<br>`docs/specs/_template.md` | `src/cards/dev-test/logic.ts` | `src/cards/dev-test/logic.test.ts` | — | — |
 | CTL-002 | Controls expose all vocabulary fields | must | approved | test | `CLAUDE.md` | — | — | — | — |
 | CTL-003 | Style declares parts and the control-to-part map | must | implemented | script | `CLAUDE.md`<br>`docs/02-styles.md` | `scripts/build-tokens.mjs` | — | — | — |
 | CTL-004 | Completeness of the map | must | implemented | script | `CLAUDE.md`<br>`docs/02-styles.md` | `scripts/build-tokens.mjs` | — | — | — |
@@ -220,22 +221,22 @@ Requirement → documents that state it → code that implements it → tests th
 | CTL-006 | A new control comes with its mapping in every style | must | implemented | script | `CLAUDE.md`<br>`docs/03-workflow.md`<br>`docs/04-procedure.md` | `scripts/build-tokens.mjs` | — | — | — |
 | CTL-007 | A new part goes in controls.json, parts.css and the Design System together | must | approved | inspection | `CLAUDE.md`<br>`docs/03-workflow.md` | — | — | — | — |
 | CTL-008 | Cases a part cannot handle are covered by another case | must | approved | inspection | `docs/02-styles.md` | — | — | — | — |
-| CTL-009 | Vocabulary of controls | must | implemented | inspection | `docs/01-architecture.md` | `controls/vocabulary.json` | — | — | #4 |
-| CTL-010 | Case rules of level and mode-select | must | approved | test | `docs/01-architecture.md` | — | — | — | — |
+| CTL-009 | Vocabulary of controls | must | implemented | inspection | `docs/01-architecture.md` | `controls/vocabulary.json`<br>`src/controls/index.ts` | `test/controls.test.ts` | — | #4 |
+| CTL-010 | Case rules of level and mode-select | must | approved | test | `docs/01-architecture.md` | `src/controls/index.ts` | `test/controls.test.ts` | — | — |
 | CTL-011 | Common control fields available, pending, confirm | must | approved | test | — | `controls/vocabulary.json` | — | — | — |
-| CTL-012 | Backdrop control | must | implemented | inspection | `CLAUDE.md`<br>`docs/01-architecture.md` | `controls/vocabulary.json` | — | — | #4 |
+| CTL-012 | Backdrop control | must | implemented | inspection | `CLAUDE.md`<br>`docs/01-architecture.md` | `controls/vocabulary.json`<br>`src/controls/index.ts` | — | — | #4 |
 | CTL-013 | part(kind, control) picks the part from the map | must | approved | test | `docs/02-styles.md` | — | — | — | — |
-| CTL-014 | Control types and builders in src/controls | should | approved | test | `CHECKLIST.md`<br>`docs/01-architecture.md` | — | — | — | — |
+| CTL-014 | Control types and builders in src/controls | should | approved | test | `CHECKLIST.md`<br>`docs/01-architecture.md` | `src/controls/index.ts` | `test/controls.test.ts` | — | — |
 
 ## SEC
 
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| SEC-001 | Actions go through hass-action | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md` | — | — | — | — |
-| SEC-002 | ConfirmGate for sensitive actions | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md` | — | — | — | — |
-| SEC-003 | No PIN in plain text | must | approved | inspection | `CLAUDE.md` | — | — | — | — |
+| SEC-001 | Actions go through hass-action | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md` | `src/core/actions.ts` | `test/core/actions.test.ts`<br>`test/core/card-element.test.ts` | — | — |
+| SEC-002 | ConfirmGate for sensitive actions | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md` | `src/core/actions.ts` | `test/core/actions.test.ts` | — | — |
+| SEC-003 | No PIN in plain text | must | approved | inspection | `CLAUDE.md` | `src/core/actions.ts` | `test/core/actions.test.ts` | — | — |
 | SEC-004 | Sensitive actions for non-admins go through scripts | must | approved | device-test | `CLAUDE.md` | — | — | — | — |
-| SEC-005 | Panel permissions are Home Assistant's | must | approved | device-test | `CLAUDE.md` | — | — | — | #1 |
+| SEC-005 | Panel permissions are Home Assistant's | must | approved | device-test | `CLAUDE.md` | `hosts/panel/nh-panel.ts` | `test/hosts.test.ts` | — | #1 |
 
 ## A11Y
 
@@ -249,42 +250,42 @@ Requirement → documents that state it → code that implements it → tests th
 | A11Y-006 | Readability over images on the two worst cases | must | approved | test | `CLAUDE.md`<br>`docs/02-styles.md` | — | — | — | #4 |
 | A11Y-007 | Readability with frame: none | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md` | — | — | — | #4 |
 | A11Y-008 | Decorative backdrops are hidden from assistive technology | must | approved | test | `docs/02-styles.md` | — | — | — | #4 |
-| A11Y-009 | Readability fixtures | must | approved | test | `docs/02-styles.md` | — | — | — | #4 |
+| A11Y-009 | Readability fixtures | must | approved | test | `STATUS.md`<br>`docs/02-styles.md` | `scripts/gen-backdrop-fixtures.mjs` | `test/backdrop-fixtures.test.ts` | — | #4 |
 | A11Y-010 | Readability failures are fixed in the style | must | approved | inspection | `docs/02-styles.md` | — | — | — | #4 |
 
 ## I18N
 
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| I18N-001 | UI in five languages | must | verified | script | `CHECKLIST.md`<br>`CLAUDE.md`<br>`i18n/README.md` | `scripts/build-tokens.mjs` | — | — | #1 |
-| I18N-002 | Language follows the HA user, English fallback | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md`<br>`i18n/README.md` | — | — | — | #1 |
-| I18N-003 | UI text only in i18n files | must | approved | script | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/specs/_template.md`<br>`i18n/README.md` | — | — | — | — |
-| I18N-004 | Every key exists in all five languages | must | verified | script | `CHECKLIST.md`<br>`CLAUDE.md`<br>`i18n/README.md` | `scripts/build-tokens.mjs` | — | — | #1 |
+| I18N-001 | UI in five languages | must | verified | script | `CHECKLIST.md`<br>`CLAUDE.md`<br>`i18n/README.md` | `scripts/build-tokens.mjs`<br>`src/core/i18n.ts` | `test/core/i18n.test.ts` | — | #1 |
+| I18N-002 | Language follows the HA user, English fallback | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md`<br>`i18n/README.md` | `src/core/i18n.ts` | `test/core/i18n.test.ts` | — | #1 |
+| I18N-003 | UI text only in i18n files | must | approved | script | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/specs/_template.md`<br>`i18n/README.md` | `src/core/i18n.ts` | `test/core/i18n.test.ts` | — | — |
+| I18N-004 | Every key exists in all five languages | must | verified | script | `CHECKLIST.md`<br>`CLAUDE.md`<br>`i18n/README.md` | `scripts/build-tokens.mjs` | `test/core/i18n.test.ts` | — | #1 |
 | I18N-005 | en.json is the reference | must | verified | script | `i18n/README.md` | `scripts/build-tokens.mjs` | — | — | #1 |
-| I18N-006 | Key and placeholder conventions | should | approved | inspection | `i18n/README.md` | — | — | — | #1 |
+| I18N-006 | Key and placeholder conventions | should | approved | inspection | `i18n/README.md` | `src/core/i18n.ts` | `test/core/i18n.test.ts` | — | #1 |
 | I18N-007 | Native-speaker review before the first release | should | approved | inspection | `CHECKLIST.md`<br>`i18n/README.md` | — | — | — | #1 |
 
 ## PERF
 
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| PERF-001 | No polling; subscriptions with unsubscribe | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md` | — | — | — | #4 |
-| PERF-002 | The only timer is the backdrop refresh | must | approved | test | `CLAUDE.md` | — | — | — | #4 |
+| PERF-001 | No polling; subscriptions with unsubscribe | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md` | `src/core/hass-subscriptions.ts` | `test/core/subscriptions.test.ts` | — | #4 |
+| PERF-002 | The only timer is the backdrop refresh | must | approved | test | `CLAUDE.md` | `src/core/backdrop.ts` | — | — | #4 |
 | PERF-003 | Measured in both hosts on the wall tablet | must | approved | benchmark | `CLAUDE.md` | — | — | — | #1 |
 | PERF-004 | Tap feedback under 100 ms | must | approved | device-test | `CLAUDE.md` | — | — | — | #1 |
 | PERF-005 | Drag at 60 fps with local value | must | approved | device-test | `CLAUDE.md` | — | — | — | #1 |
-| PERF-006 | No re-render on unrelated state change | must | approved | test | `CLAUDE.md` | — | — | — | #1 |
-| PERF-007 | Bundle-size budget | must | approved | script | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/04-procedure.md` | — | — | — | #1 |
+| PERF-006 | No re-render on unrelated state change | must | approved | test | `CLAUDE.md` | `src/core/card-element.ts` | `test/core/card-element.test.ts` | — | #1 |
+| PERF-007 | Bundle-size budget | must | approved | script | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #1 |
 | PERF-008 | Visual difference from the approved mockup | must | approved | test | `CLAUDE.md` | — | — | — | #1 |
 | PERF-009 | Backdrop image budget | must | approved | device-test | `CLAUDE.md` | — | — | — | #4 |
 | PERF-010 | Animations use only transform and opacity | must | approved | device-test | `CLAUDE.md` | — | — | — | #1 |
-| PERF-011 | GlassHome benchmark | must | approved | benchmark | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/benchmarks.md` | — | — | — | #1 |
+| PERF-011 | GlassHome benchmark | must | approved | benchmark | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/benchmarks.md` | — | — | — | #1 |
 | PERF-012 | Stop and fix when NH trails GlassHome | must | approved | inspection | `CLAUDE.md`<br>`docs/04-procedure.md` | — | — | — | #1 |
-| PERF-013 | Images resized to the slot | must | approved | device-test | `CLAUDE.md` | — | — | — | #4 |
-| PERF-014 | Images lazy-loaded and released | must | approved | test | `CLAUDE.md` | — | — | — | #4 |
+| PERF-013 | Images resized to the slot | must | approved | device-test | `CLAUDE.md` | `src/core/backdrop.ts` | `test/core/backdrop.test.ts` | — | #4 |
+| PERF-014 | Images lazy-loaded and released | must | approved | test | `CLAUDE.md` | `src/core/backdrop.ts` | `test/core/backdrop.test.ts` | — | #4 |
 | PERF-015 | No blur on or over images | must | approved | device-test | `CLAUDE.md`<br>`docs/02-styles.md`<br>`docs/04-procedure.md` | — | — | — | #4 |
-| PERF-016 | Camera refresh only at the configured interval | must | approved | test | `CLAUDE.md`<br>`docs/04-procedure.md` | — | — | — | #4 |
-| PERF-017 | Image timing proven with fake timers | must | approved | test | `CLAUDE.md` | — | — | — | #4 |
+| PERF-016 | Camera refresh only at the configured interval | must | approved | test | `CLAUDE.md`<br>`docs/04-procedure.md` | `src/core/backdrop.ts` | `test/core/backdrop.test.ts` | — | #4 |
+| PERF-017 | Image timing proven with fake timers | must | approved | test | `CLAUDE.md` | — | `test/core/backdrop.test.ts` | — | #4 |
 | PERF-018 | Benchmark method | should | approved | benchmark | `docs/benchmarks.md` | — | — | — | #1, #4 |
-| PERF-019 | Image budgets are starting values | should | approved | benchmark | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/04-procedure.md` | — | — | — | #4 |
+| PERF-019 | Image budgets are starting values | should | approved | benchmark | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/01-architecture.md`<br>`docs/04-procedure.md` | — | — | — | #4 |
 
