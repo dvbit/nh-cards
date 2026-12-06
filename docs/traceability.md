@@ -54,21 +54,21 @@ Requirement → documents that state it → code that implements it → tests th
 | MET-033 | Extending an exclusive card to another style | must | approved | inspection | `docs/04-procedure.md` | — | — | — | #1 |
 | MET-034 | Exclusivity is decided at C.1 and approved at G1 | must | approved | inspection | `CLAUDE.md`<br>`docs/04-procedure.md` | — | — | — | #1 |
 | MET-035 | CHECKLIST.md is a template ticked only at gates | must | approved | inspection | `CHECKLIST.md` | — | — | — | #3 |
-| MET-036 | Requirements registry layout | must | verified | script | `CLAUDE.md`<br>`docs/06-traceability.md` | `scripts/trace.mjs` | — | — | #5 |
-| MET-037 | Fields of a requirement | must | verified | script | `CLAUDE.md`<br>`docs/06-traceability.md` | `scripts/trace.mjs` | — | — | #5 |
-| MET-038 | IDs are stable, never renumbered or reused | must | verified | script | `CLAUDE.md`<br>`docs/06-traceability.md` | `scripts/trace.mjs` | — | — | #5 |
-| MET-039 | Inline tags on every rule in CLAUDE.md and docs/ | must | implemented | script | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/06-traceability.md` | `scripts/trace.mjs` | — | — | #5 |
-| MET-040 | Requirement tags in code and tests | must | implemented | script | `CLAUDE.md`<br>`docs/06-traceability.md` | `scripts/trace.mjs` | — | — | #5 |
-| MET-041 | Commit trailer Refs | must | verified | script | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/05-github.md` | `scripts/trace.mjs` | — | — | #5 |
-| MET-042 | Pull request template with a Requirements table | must | implemented | script | `CLAUDE.md`<br>`docs/05-github.md` | `.github/workflows/check.yml`<br>`scripts/trace.mjs` | — | — | #5 |
-| MET-043 | Trace script and generated traceability matrix | must | verified | script | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/06-traceability.md` | `.github/workflows/check.yml`<br>`scripts/trace.mjs` | — | — | #5 |
-| MET-044 | GitHub Action on pull requests | must | implemented | script | `CLAUDE.md`<br>`docs/05-github.md` | `.github/workflows/check.yml` | — | — | #5 |
-| MET-045 | C.1 defines the card's requirements, G1 approves them by ID | must | approved | inspection | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md` | — | — | — | #5 |
-| MET-046 | C.4 and C.5 tests name requirement IDs | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | — | — | — | #5 |
-| MET-047 | C.7 pull request lists every ID touched with evidence | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | `scripts/trace.mjs` | — | — | #5 |
-| MET-048 | Method changes edit requirements the same way | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | — | — | — | #5 |
-| MET-049 | STATUS.md lists only the relevant registry files | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #5 |
-| MET-050 | Requirement lifecycle | must | implemented | script | `docs/06-traceability.md` | `scripts/trace.mjs` | — | — | #5 |
+| MET-036 | Requirements registry layout | must | verified | script | `CLAUDE.md`<br>`docs/06-traceability.md` | `scripts/trace.mjs` | — | `eb10229` | #5 |
+| MET-037 | Fields of a requirement | must | verified | script | `CLAUDE.md`<br>`docs/06-traceability.md` | `scripts/trace.mjs` | — | `eb10229` | #5 |
+| MET-038 | IDs are stable, never renumbered or reused | must | verified | script | `CLAUDE.md`<br>`docs/06-traceability.md` | `scripts/trace.mjs` | — | `eb10229` | #5 |
+| MET-039 | Inline tags on every rule in CLAUDE.md and docs/ | must | implemented | script | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/06-traceability.md` | `scripts/trace.mjs` | — | `eb10229` | #5 |
+| MET-040 | Requirement tags in code and tests | must | implemented | script | `CLAUDE.md`<br>`docs/06-traceability.md` | `scripts/trace.mjs` | — | `eb10229` | #5 |
+| MET-041 | Commit trailer Refs | must | verified | script | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/05-github.md` | `scripts/trace.mjs` | — | `eb10229` | #5 |
+| MET-042 | Pull request template with a Requirements table | must | implemented | script | `CLAUDE.md`<br>`docs/05-github.md` | `.github/workflows/check.yml`<br>`scripts/trace.mjs` | — | `eb10229` | #5 |
+| MET-043 | Trace script and generated traceability matrix | must | verified | script | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/06-traceability.md` | `.github/workflows/check.yml`<br>`scripts/trace.mjs` | — | `eb10229` | #5 |
+| MET-044 | GitHub Action on pull requests | must | implemented | script | `CLAUDE.md`<br>`docs/05-github.md` | `.github/workflows/check.yml` | — | `eb10229` | #5 |
+| MET-045 | C.1 defines the card's requirements, G1 approves them by ID | must | approved | inspection | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md` | — | — | `eb10229` | #5 |
+| MET-046 | C.4 and C.5 tests name requirement IDs | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | — | — | `eb10229` | #5 |
+| MET-047 | C.7 pull request lists every ID touched with evidence | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | `scripts/trace.mjs` | — | `eb10229` | #5 |
+| MET-048 | Method changes edit requirements the same way | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | — | — | `eb10229` | #5 |
+| MET-049 | STATUS.md lists only the relevant registry files | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `eb10229` | #5 |
+| MET-050 | Requirement lifecycle | must | implemented | script | `docs/06-traceability.md` | `scripts/trace.mjs` | — | `eb10229` | #5 |
 
 ## GH
 

@@ -137,7 +137,7 @@ requirements:
         commit: bee24bb
         change: "frame: none and background readability items"
       - pr: 5
-        commit: null
+        commit: eb10229
         change: "requirements item: IDs approved at G1, tests name IDs, PR lists IDs, trace green"
   - id: MET-009
     title: Reading list for the next step is written at every step close
@@ -589,7 +589,7 @@ requirements:
     status: verified
     introduced_in:
       pr: 5
-      commit: null
+      commit: eb10229
     history: []
   - id: MET-037
     title: Fields of a requirement
@@ -604,7 +604,7 @@ requirements:
     status: verified
     introduced_in:
       pr: 5
-      commit: null
+      commit: eb10229
     history: []
   - id: MET-038
     title: IDs are stable, never renumbered or reused
@@ -617,7 +617,7 @@ requirements:
     status: verified
     introduced_in:
       pr: 5
-      commit: null
+      commit: eb10229
     history: []
   - id: MET-039
     title: Inline tags on every rule in CLAUDE.md and docs/
@@ -630,7 +630,7 @@ requirements:
     status: implemented
     introduced_in:
       pr: 5
-      commit: null
+      commit: eb10229
     history: []
   - id: MET-040
     title: Requirement tags in code and tests
@@ -644,7 +644,7 @@ requirements:
     status: implemented
     introduced_in:
       pr: 5
-      commit: null
+      commit: eb10229
     history: []
   - id: MET-041
     title: Commit trailer Refs
@@ -656,7 +656,7 @@ requirements:
     status: verified
     introduced_in:
       pr: 5
-      commit: null
+      commit: eb10229
     history: []
   - id: MET-042
     title: Pull request template with a Requirements table
@@ -669,7 +669,7 @@ requirements:
     status: implemented
     introduced_in:
       pr: 5
-      commit: null
+      commit: eb10229
     history: []
   - id: MET-043
     title: Trace script and generated traceability matrix
@@ -684,7 +684,7 @@ requirements:
     status: verified
     introduced_in:
       pr: 5
-      commit: null
+      commit: eb10229
     history: []
   - id: MET-044
     title: GitHub Action on pull requests
@@ -697,7 +697,7 @@ requirements:
     status: implemented
     introduced_in:
       pr: 5
-      commit: null
+      commit: eb10229
     history: []
   - id: MET-045
     title: C.1 defines the card's requirements, G1 approves them by ID
@@ -710,7 +710,7 @@ requirements:
     status: approved
     introduced_in:
       pr: 5
-      commit: null
+      commit: eb10229
     history: []
   - id: MET-046
     title: C.4 and C.5 tests name requirement IDs
@@ -723,7 +723,7 @@ requirements:
     status: approved
     introduced_in:
       pr: 5
-      commit: null
+      commit: eb10229
     history: []
   - id: MET-047
     title: C.7 pull request lists every ID touched with evidence
@@ -736,7 +736,7 @@ requirements:
     status: approved
     introduced_in:
       pr: 5
-      commit: null
+      commit: eb10229
     history: []
   - id: MET-048
     title: Method changes edit requirements the same way
@@ -749,7 +749,7 @@ requirements:
     status: approved
     introduced_in:
       pr: 5
-      commit: null
+      commit: eb10229
     history: []
   - id: MET-049
     title: STATUS.md lists only the relevant registry files
@@ -762,7 +762,7 @@ requirements:
     status: approved
     introduced_in:
       pr: 5
-      commit: null
+      commit: eb10229
     history: []
   - id: MET-050
     title: Requirement lifecycle
@@ -776,5 +776,5 @@ requirements:
     status: implemented
     introduced_in:
       pr: 5
-      commit: null
+      commit: eb10229
     history: []
