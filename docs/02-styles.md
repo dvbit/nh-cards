@@ -26,13 +26,17 @@ styles/<style>/
 | Group | Tokens |
 |---|---|
 | `color` (light + dark) | `ground`, `surface`, `surface-sunk`, `line`, `key-face`, `ink`, `ink-muted`, `accent`, `accent-soft`, `accent-text`, `on-accent`, `primary-action`, `danger`, `scrim` |
-| `elevation` (light + dark) | `tile`, `rest`, `rest-sm`, `pressed`, `well` |
-| `font`, `type` | `sans`; `hero`, `title`, `body`, `label`, `state`, `numeral` (size, line-height, weight, letter-spacing) |
+| `elevation` (light + dark) | `tile`, `rest`, `rest-sm`, `pressed`, `well`, `on` [STY-042] |
+| `font`, `type` | `sans`, `mono`, optional `google` [STY-041]; `hero`, `title`, `body`, `label`, `state`, `numeral` (size, line-height, weight, letter-spacing) |
 | `space`, `radius` | `1…5`; `sm`, `tile`, `pill`, `round` |
 | `size` | `key`, `key-compact`, `icon`, `range-height`, `compact-below`, `tile-border` (a CSS length; `0` is allowed) |
 | `behavior` | `icon-on` (`same` / `filled`), `unavailable-opacity`, `backdrop-treatment` (`framed` / `full-bleed` / `thumbnail`) |
 
 `scrim` and `backdrop-treatment` say how an image is shown (§ 5); the image itself is never a token. [STY-006]
+
+`font.sans` is the UI face and `font.mono` the face of numerals and small labels, each a full CSS `font-family` stack with a system fallback. `font.google` is optional: the Google Fonts `css2` query (`family=…&family=…`) of the families the style uses; the generated `tokens.css` exposes it as `--nh-font-google`, and the font loader adds one stylesheet `<link>` with `display=swap` to the page, so text shows in the fallback at once and never waits. The owner can choose other families (HA theme variable, then `font:` in `nh-layout.yaml`, then the style default). [STY-041]
+
+`elevation.on` is the shadow of a part that is **on**: deeper than `pressed` (which is what a finger does). Styles that show "on" some other way give it the same value as `well` or `pressed`. [STY-042]
 
 Mapping to the Design Systems: `styles/<style>/SOURCE.md`.
 

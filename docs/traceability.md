@@ -9,11 +9,11 @@ Requirement → documents that state it → code that implements it → tests th
 | Status | Requirements |
 |---|---|
 | proposed | 0 |
-| approved | 177 |
+| approved | 179 |
 | implemented | 26 |
 | verified | 9 |
 | retired | 0 |
-| **total** | **212** |
+| **total** | **214** |
 
 ## MET
 
@@ -21,18 +21,18 @@ Requirement → documents that state it → code that implements it → tests th
 |---|---|---|---|---|---|---|---|---|---|
 | MET-001 | Session start reads STATUS.md first | must | approved | inspection | `CLAUDE.md`<br>`README.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #2 |
 | MET-002 | No change before the owner's answer; no gate without ok; one element at a time | must | approved | inspection | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/05-github.md` | — | — | — | — |
-| MET-003 | End of step: update STATUS.md and CHECKLIST.md, commit, propose | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md` | — | — | `f29d7f5` `82c79c4` `264babc` `d689863` `fe6a8b6` `61164f1` | #2 |
+| MET-003 | End of step: update STATUS.md and CHECKLIST.md, commit, propose | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md` | — | — | `f29d7f5` `82c79c4` `264babc` `d689863` `fe6a8b6` `61164f1` `e6741e3` | #2 |
 | MET-004 | The rules bind every change | must | approved | inspection | `CLAUDE.md` | — | — | — | — |
 | MET-005 | Format of every proposal | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
 | MET-006 | Structure of STATUS.md | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #2 |
 | MET-007 | Every element has a spec from the template | must | approved | inspection | `CLAUDE.md`<br>`docs/specs/_template.md` | — | — | — | #1, #4 |
 | MET-008 | Definition of Done of a card | must | approved | inspection | `CLAUDE.md` | — | — | — | #1, #4, #5 |
 | MET-009 | Reading list for the next step is written at every step close | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | `82c79c4` | #2 |
-| MET-010 | Path A, A.1: styles and Design Systems | must | approved | inspection | `README.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `f29d7f5` `82c79c4` | #3, #4 |
+| MET-010 | Path A, A.1: styles and Design Systems | must | approved | inspection | `README.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `f29d7f5` `82c79c4` `e6741e3` | #3, #4 |
 | MET-011 | Path A, A.2: repository, core, hosts and fixtures | must | approved | script | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `a0db42b` | #1, #4 |
 | MET-012 | Path A, A.3: HA setup, budgets and gate G-A | must | approved | device-test | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `bc0ffe0` `61164f1` | #1, #3, #4 |
 | MET-013 | Path A, A.4 and A.5: setup PR and start of Path B | must | approved | inspection | `docs/04-procedure.md` | — | — | `61164f1` | — |
-| MET-014 | Path B, B.1: language of the style and gate G-B1 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | — | — |
+| MET-014 | Path B, B.1: language of the style and gate G-B1 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | `e6741e3` | — |
 | MET-015 | Path B, B.2 and B.3: tokens, parts, map and gate G-B2 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #4 |
 | MET-016 | Path B, B.4 and B.5: parts, theme and gate G-B3 | must | approved | inspection | `docs/04-procedure.md` | — | — | — | #1, #4 |
 | MET-017 | Path B, B.6 and B.7: Design System alignment, style PR, closed cards | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
@@ -171,9 +171,9 @@ Requirement → documents that state it → code that implements it → tests th
 
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| STY-001 | Token contract completeness | must | implemented | script | `CLAUDE.md` | `scripts/build-tokens.mjs`<br>`tokens/contract.json` | — | — | — |
-| STY-002 | Semantic token names | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md` | — | — | — | — |
-| STY-003 | New token only with a value in every style | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md` | — | — | — | — |
+| STY-001 | Token contract completeness | must | implemented | script | `CLAUDE.md`<br>`STATUS.md` | `scripts/build-tokens.mjs`<br>`tokens/contract.json` | `test/tokens.test.ts` | — | — |
+| STY-002 | Semantic token names | must | approved | inspection | `CLAUDE.md`<br>`styles/neumorphic/SOURCE.md` | — | — | — | — |
+| STY-003 | New token only with a value in every style | must | approved | inspection | `CLAUDE.md` | — | — | — | — |
 | STY-004 | Home Assistant theme generated from tokens | must | implemented | script | `CLAUDE.md`<br>`docs/02-styles.md` | `scripts/build-tokens.mjs`<br>`tokens/ha-theme-map.json` | — | — | #1 |
 | STY-005 | Active style resolution order | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md` | `src/core/style.ts` | `test/core/card-element.test.ts`<br>`test/core/style.test.ts` | — | #1 |
 | STY-006 | Scrim and backdrop-treatment are skin tokens | must | implemented | script | `CLAUDE.md`<br>`docs/02-styles.md`<br>`docs/03-workflow.md` | `scripts/build-tokens.mjs`<br>`tokens/contract.json` | — | — | #4 |
@@ -195,7 +195,7 @@ Requirement → documents that state it → code that implements it → tests th
 | STY-022 | background is a common field, identical in every style | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/specs/_template.md` | — | — | — | #4 |
 | STY-023 | Content never depends on the image | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md` | `src/core/backdrop.ts` | `test/core/backdrop.test.ts` | — | #4 |
 | STY-024 | Style folder structure | must | implemented | script | `docs/02-styles.md` | `scripts/build-tokens.mjs` | — | — | #1 |
-| STY-025 | Token contract content | must | implemented | inspection | `docs/02-styles.md` | `tokens/contract.json` | — | — | #4 |
+| STY-025 | Token contract content | must | implemented | inspection | `STATUS.md`<br>`docs/02-styles.md` | `tokens/contract.json` | — | — | #4 |
 | STY-026 | No tokens outside the contract | must | implemented | script | — | `scripts/build-tokens.mjs` | — | — | — |
 | STY-027 | Tokens become CSS variables in a generated tokens.css | must | implemented | script | `docs/02-styles.md` | `scripts/build-tokens.mjs` | — | — | — |
 | STY-028 | ha-theme-map.json references existing tokens only | must | implemented | script | `docs/02-styles.md` | `scripts/build-tokens.mjs`<br>`tokens/ha-theme-map.json` | — | — | #1 |
@@ -211,6 +211,8 @@ Requirement → documents that state it → code that implements it → tests th
 | STY-038 | Underscore folders and empty styles | must | verified | script | — | `scripts/build-tokens.mjs`<br>`scripts/screenshots.mjs` | — | — | #3 |
 | STY-039 | Gallery shows the backdrop part on both fixtures | must | approved | inspection | `docs/02-styles.md` | — | — | — | #4 |
 | STY-040 | Style entry point | must | approved | test | `STATUS.md`<br>`docs/02-styles.md` | `styles/_template/index.ts` | `test/hosts.test.ts` | `a0db42b` | — |
+| STY-041 | Fonts - sans, mono and an optional Google source | must | approved | script | `STATUS.md`<br>`docs/02-styles.md` | `scripts/build-tokens.mjs`<br>`tokens/contract.json` | `test/tokens.test.ts` | — | — |
+| STY-042 | Elevation token for the on state | must | approved | script | `STATUS.md`<br>`docs/02-styles.md` | `scripts/build-tokens.mjs`<br>`tokens/contract.json` | `test/tokens.test.ts` | — | — |
 
 ## CTL
 
