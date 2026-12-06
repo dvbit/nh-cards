@@ -1,0 +1,95 @@
+area: HST
+title: "Hosts: panel, Lovelace, integration"
+requirements:
+  - id: HST-001
+    title: Panel host is primary
+    statement: The primary host shall be a full-screen NH app registered as a Home Assistant panel by
+      the custom integration nh (custom_components/nh/), which also serves the bundle and registers
+      the Lovelace resource; panel_custom shall be acceptable only during development.
+    rationale: A dashboard that owns navigation, layout and context.
+    source: CLAUDE.md §13.1
+    priority: must
+    verification: device-test
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: b8a671a
+    history: []
+  - id: HST-002
+    title: Lovelace host is secondary
+    statement: Every card shall also be available as custom:nh-<name> for ordinary Home Assistant dashboards.
+    rationale: Cards are useful outside the panel.
+    source: CLAUDE.md §13.2
+    priority: must
+    verification: device-test
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: b8a671a
+    history: []
+  - id: HST-003
+    title: One install gives both hosts
+    statement: The integration nh (HACS) shall register the panel, serve the bundle and add the card
+      resource, so that one install gives both hosts.
+    rationale: Simple for users.
+    source: docs/01-architecture.md
+    priority: must
+    verification: device-test
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: b8a671a
+    history: []
+  - id: HST-004
+    title: Host adapters
+    statement: hosts/panel shall provide the nh-panel element, which receives hass, panel and narrow
+      from HA, loads nh-layout.yaml and mounts views and cards; hosts/lovelace shall provide the
+      BaseCard adapter (getGridOptions, getStubConfig, editor nh-editor, window.customCards).
+    rationale: Hosts differ only in how they mount the same cards.
+    source: docs/01-architecture.md
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: b8a671a
+    history: []
+  - id: HST-005
+    title: "BaseCard hides HA's own card chrome with frame: none"
+    statement: On the Lovelace host BaseCard shall not let HA's own ha-card chrome show when frame is none.
+    rationale: "frame: none must look the same in both hosts."
+    source: CLAUDE.md §6.4; docs/01-architecture.md
+    priority: must
+    verification: device-test
+    status: approved
+    introduced_in:
+      pr: 4
+      commit: bee24bb
+    history: []
+  - id: HST-006
+    title: Development and test dashboard
+    statement: In development vite shall serve the bundle and the resource shall point to the dev server
+      on a separate test dashboard where every card appears once per style with the same config and
+      a different material:.
+    rationale: Styles are compared side by side on real HA.
+    source: docs/03-workflow.md
+    priority: should
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: HST-007
+    title: HA test in both hosts
+    statement: Every card shall pass the Home Assistant test in both hosts (panel and Lovelace), in
+      every style of the card, light and dark.
+    rationale: Both hosts are first-class.
+    source: CLAUDE.md §10
+    priority: must
+    verification: device-test
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: b8a671a
+    history: []

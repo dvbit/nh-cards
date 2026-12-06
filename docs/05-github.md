@@ -1,64 +1,71 @@
 # GitHub
 
-The repository is the project's **source of truth**: rules, status, code, styles, showcases.
+The repository is the project's **source of truth**: rules, status, code, styles, showcases. [GH-011]
 Chats read and write here; files uploaded as knowledge to a Claude Project are only backup copies.
 
 ## Repository
-- Private on the owner's account; it becomes public only for HACS distribution, by explicit decision.
-- `main` always works: `build-tokens` green, tests green, screenshots up to date, bundle within budget (CLAUDE.md §14).
+- Private on the owner's account; it becomes public only for HACS distribution, by explicit decision. [GH-001]
+- `main` always works: `build-tokens` green, tests green, screenshots up to date, bundle within budget (CLAUDE.md §14). [GH-002]
 
 ## Who does what
 | Action | Who |
 |---|---|
-| Branches, commits, pushes, opening pull requests | Claude |
-| Merging pull requests into `main` | **the owner only** — it is the last gate of every element |
-| Releases and tags | Claude proposes, the owner approves |
+| Branches, commits, pushes, opening pull requests | Claude [GH-003] |
+| Merging pull requests into `main` | **the owner only** — it is the last gate of every element [GH-003] |
+| Releases and tags | Claude proposes, the owner approves [GH-003, GH-013] |
 
-Claude never pushes directly to `main`, never forces (`--force`) and never rewrites history.
+Claude never pushes directly to `main`, never forces (`--force`) and never rewrites history. [GH-004]
 
 ## Branches
 One branch per element of the procedure:
 
 | Work | Branch |
 |---|---|
-| Path A | `setup` |
-| Path B | `style/<style>` |
-| Path C | `card/<card>` |
-| Fix | `fix/<short-description>` |
-| Rules and method | `method/<short-description>` |
+| Path A | `setup` [GH-005] |
+| Path B | `style/<style>` [GH-005] |
+| Path C | `card/<card>` [GH-005] |
+| Fix | `fix/<short-description>` [GH-005] |
+| Rules and method | `method/<short-description>` [GH-005] |
 
-Only one working branch open at a time, consistent with "one element at a time" (CLAUDE.md §0).
+Only one working branch open at a time, consistent with "one element at a time" (CLAUDE.md §0). [GH-005, MET-002]
 
 ## Commits
-- One per closed step, in English, with the step in the message: `card/fan: C.2 mockups approved (<style-a>, <style-b>)`.
-- `STATUS.md` updated in the same commit.
-- Before every commit: `npm run tokens`; before every pull request: `npm run check` (tokens + screenshots) and the tests.
+- One per closed step, in English, with the step in the message: `card/fan: C.2 mockups approved (<style-a>, <style-b>)`. [GH-006]
+- `STATUS.md` updated in the same commit. [GH-006]
+- Before every commit: `npm run tokens`; before every pull request: `npm run check` (tokens + screenshots + trace) and the tests. [GH-007]
+- Every commit ends with the trailer `Refs: ID, ID` naming the requirements it touches (CLAUDE.md §16). [MET-041]
 
 ## Pull requests (steps C.7, B.6, A.4)
-Claude opens the PR with:
+Claude opens the PR with: [GH-008]
 1. **What:** the element and the path.
 2. **Gates passed:** with dates (G1…G5 or G-A, G-B1…G-B3).
 3. **Showcase:** new or changed screenshots, visible in the PR, one per style.
 4. **Examples:** the `examples/<card>.yaml` file.
 5. **Checklist:** the `CHECKLIST.md` rows ticked.
+6. **Requirements:** the table of `.github/pull_request_template.md`: every requirement ID touched, the change, the evidence.
 
-The owner merges after looking at the showcase. If changes are requested, Claude goes back to the indicated step and updates the same PR.
+The owner merges after looking at the showcase. If changes are requested, Claude goes back to the indicated step and updates the same PR. [GH-010]
 
-If Claude's GitHub integration cannot open the PR, Claude pushes the branch and sends the owner the compare link (`https://github.com/<owner>/nh-cards/compare/main...<branch>?expand=1`) with the PR text ready to paste.
+If Claude's GitHub integration cannot open the PR, Claude pushes the branch and sends the owner the compare link (`https://github.com/<owner>/nh-cards/compare/main...<branch>?expand=1`) with the PR text ready to paste. [GH-009]
 
 ## Showcases and examples
 | What | Where | How it is updated |
 |---|---|---|
-| A style's parts gallery | `styles/<style>/screenshots/gallery-<mode>.png` | `npm run screenshots` from `gallery.html` |
-| A card in a style | `styles/<style>/screenshots/cards/<card>-<mode>.png` | `npm run screenshots` from `styles/<style>/showcase/<card>.html` |
-| The style's showcase | `styles/<style>/README.md` | Claude adds the card's row at step C.7 |
-| Comparison across styles | `README.md` (root), "Comparison" section | Claude adds the card's row at step C.7 ("<style> only" for exclusive cards) |
-| Example config | `examples/<card>.yaml` | one per card, identical for all styles |
-| Comparison dashboard | `examples/dashboard-comparison.yaml` | every card side by side in all styles |
+| A style's parts gallery | `styles/<style>/screenshots/gallery-<mode>.png` [DOC-004] | `npm run screenshots` from `gallery.html` |
+| A card in a style | `styles/<style>/screenshots/cards/<card>-<mode>.png` [DOC-004, DOC-005] | `npm run screenshots` from `styles/<style>/showcase/<card>.html` |
+| The style's showcase | `styles/<style>/README.md` [DOC-008] | Claude adds the card's row at step C.7 |
+| Comparison across styles | `README.md` (root), "Comparison" section [DOC-007, DOC-009] | Claude adds the card's row at step C.7 ("<style> only" for exclusive cards) |
+| Example config | `examples/<card>.yaml` [DOC-006] | one per card, identical for all styles |
+| Comparison dashboard | `examples/dashboard-comparison.yaml` [DOC-006] | every card side by side in all styles |
 
-Screenshots are always generated by the script, never by hand. Only the main combinations go into the repository (size M; off, on, unavailable; light and dark); the full grid stays in the visual tests.
+Screenshots are always generated by the script, never by hand. Only the main combinations go into the repository (size M; off, on, unavailable; light and dark); the full grid stays in the visual tests. [DOC-003]
 
 ## Access from chats
-- Working chats need **write** access to the repository (clone, scripts, tests, push).
-- A Project's GitHub knowledge link is read-only: fine for reading, not for working.
-- Mockups (step C.2) are made in Claude Design; they reach the repository as `showcase/` pages and compositions.
+- Working chats need **write** access to the repository (clone, scripts, tests, push). [GH-011]
+- A Project's GitHub knowledge link is read-only: fine for reading, not for working. [GH-011]
+- Mockups (step C.2) are made in Claude Design; they reach the repository as `showcase/` pages and compositions. [GH-012]
+
+## Requirements and CI [MET-042]
+- `.github/pull_request_template.md` gives every pull request its sections, including the **Requirements** table (ID | change | evidence). A row may name several IDs, or a range of one area (`STY-001..STY-010`).
+- A GitHub Action (`.github/workflows/check.yml`) runs on every pull request: `npm run check` (tokens, screenshots and the trace) and a check that the PR description lists valid requirement IDs with their evidence. A red check blocks the merge by convention: the owner merges only when it is green. [MET-044]
+- Requirements introduced or changed by merged pull requests are recorded in a comment on each of those pull requests (`docs/06-traceability.md` § Retrofit); history is never rewritten.

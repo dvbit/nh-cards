@@ -1,6 +1,7 @@
 {
   "$comment": "Card catalogue: which styles each card exists in. \"*\" = every style in styles/ (except _template). A list = card EXCLUSIVE to those styles (CLAUDE.md §12). Each card's logic stays shared in src/cards/<card>/; the listed styles must have styles/<style>/cards/<card>.ts.",
   "version": 1,
+  "@req": "ARC-019, STY-017",
   "cards": {
     "entity-tile": {
       "name": "Entity Tile",

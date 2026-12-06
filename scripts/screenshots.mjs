@@ -12,6 +12,7 @@ import { join, dirname, basename } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
 
+// @req DOC-003, DOC-004, STY-038
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const stylesDir = join(root, "styles");
 const requested = process.argv.slice(2);

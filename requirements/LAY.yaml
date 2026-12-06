@@ -1,0 +1,103 @@
+area: LAY
+title: "Layout: Lovelace host, panel host, conditions, backgrounds"
+requirements:
+  - id: LAY-001
+    title: Lovelace layout is native to HA
+    statement: On the Lovelace host sections, grid, views and conditional visibility shall be native to
+      Home Assistant, and container cards that replicate them shall be forbidden.
+    rationale: No second layout engine on Lovelace.
+    source: CLAUDE.md §8.1
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 1
+        commit: b8a671a
+        change: scoped to the Lovelace host
+  - id: LAY-002
+    title: Panel layout engine driven by the layout file
+    statement: "On the panel host NH's layout engine shall do the layout, driven by the layout file:
+      views, slots, sizes and visibility conditions written in HA's condition schema (state,
+      numeric_state, user, screen, time, and/or/not)."
+    rationale: The same rules read the same in both hosts.
+    source: CLAUDE.md §8.2
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: b8a671a
+    history: []
+  - id: LAY-003
+    title: Context through conditions, never inside cards
+    statement: In both hosts context (time of day, presence, alarm) shall be expressed with conditions
+      on entities, never with logic inside cards.
+    rationale: Cards stay generic.
+    source: CLAUDE.md §8.3
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 1
+        commit: b8a671a
+        change: both hosts
+  - id: LAY-004
+    title: Backgrounds per host
+    statement: On the Lovelace host a view's background shall be HA's own and NH shall provide only the
+      cards' background; on the panel host views shall take background in the layout file.
+    rationale: No duplicate of a native HA feature.
+    source: CLAUDE.md §8.4
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: 4
+      commit: bee24bb
+    history: []
+  - id: LAY-005
+    title: Lovelace layout recipes
+    statement: "Lovelace layouts shall use the native HA tools of docs/01-architecture.md: Sections view
+      and getGridOptions() for grid and sizes, conditional visibility for time of day, presence and
+      security, separate dashboards with the user condition for profiles, the screen condition for
+      devices and a dedicated dashboard with kiosk for the wall tablet."
+    rationale: Documented recipes instead of container cards.
+    source: docs/01-architecture.md
+    priority: should
+    verification: device-test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: LAY-006
+    title: Conditions evaluator
+    statement: conditions.ts shall evaluate Home Assistant condition-schema conditions (state,
+      numeric_state, user, screen, time, and/or/not) for the panel layout.
+    rationale: One condition language for both hosts.
+    source: docs/01-architecture.md §Core
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: b8a671a
+    history: []
+  - id: LAY-007
+    title: A card never inherits its view's image
+    statement: "A view's background shall have the same fields as a card's, and a slot's card shall take
+      its own background independently: a card never inherits its view's image."
+    rationale: Predictable image behaviour.
+    source: docs/01-architecture.md §Layout
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: 4
+      commit: bee24bb
+    history: []

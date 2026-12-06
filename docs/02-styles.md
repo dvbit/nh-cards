@@ -1,8 +1,8 @@
 # Styles
 
-> Examples in this document use two **hypothetical** styles, *Rams* and *Neumorphic*, to show how far two styles can diverge. They are not active styles: the active styles are the folders in `styles/`, each created from its own Design System (A.1 → Path B).
+> Examples in this document use two **hypothetical** styles, *Rams* and *Neumorphic*, to show how far two styles can diverge. They are not active styles: the active styles are the folders in `styles/`, each created from its own Design System (A.1 → Path B). [DOC-011]
 
-A style is not just a colour: it decides **layout, controls and skin**.
+A style is not just a colour: it decides **layout, controls and skin**. [STY-024]
 
 ```
 styles/<style>/
@@ -18,9 +18,9 @@ styles/<style>/
 └── SOURCE.md       links to the Design System and canvas, table DS names → semantic names
 ```
 
-## 1. Skin: the token contract
+## 1. Skin: the token contract [STY-025]
 
-`tokens/contract.json`. Every token becomes `--nh-<group>-<name>`.
+`tokens/contract.json`. Every token becomes `--nh-<group>-<name>`. [STY-027]
 
 | Group | Tokens |
 |---|---|
@@ -31,21 +31,21 @@ styles/<style>/
 | `size` | `key`, `key-compact`, `icon`, `range-height`, `compact-below`, `tile-border` (a CSS length; `0` is allowed) |
 | `behavior` | `icon-on` (`same` / `filled`), `unavailable-opacity`, `backdrop-treatment` (`framed` / `full-bleed` / `thumbnail`) |
 
-`scrim` and `backdrop-treatment` say how an image is shown (§ 5); the image itself is never a token.
+`scrim` and `backdrop-treatment` say how an image is shown (§ 5); the image itself is never a token. [STY-006]
 
 Mapping to the Design Systems: `styles/<style>/SOURCE.md`.
 
-### Home Assistant theme
+### Home Assistant theme [STY-004]
 
-`build-tokens` also writes `styles/<style>/theme.yaml` (theme name `NH <Style>`, light and dark `modes`), using `tokens/ha-theme-map.json`: e.g. `surface` → `card-background-color`, `ground` → `primary-background-color`, `accent` → `primary-color` and `state-icon-active-color`, `radius.tile` → `ha-card-border-radius`, `size.tile-border` → `ha-card-border-width`, `elevation.tile` → `ha-card-box-shadow`, `danger` → `error-color`, `font.sans` → `primary-font-family`.
+`build-tokens` also writes `styles/<style>/theme.yaml` (theme name `NH <Style>`, light and dark `modes`), using `tokens/ha-theme-map.json`: e.g. `surface` → `card-background-color`, `ground` → `primary-background-color`, `accent` → `primary-color` and `state-icon-active-color`, `radius.tile` → `ha-card-border-radius`, `size.tile-border` → `ha-card-border-width`, `elevation.tile` → `ha-card-box-shadow`, `danger` → `error-color`, `font.sans` → `primary-font-family`. [STY-028]
 
-- It makes HA's own UI and native cards **match** the style (colours, radii, shadows, font); it cannot give them NH's layout or parts.
-- It sets `nh-material: <style>`, so NH cards and the panel without an explicit `material` follow the theme (CLAUDE.md §2.5).
-- Install: copy into `<config>/themes/` with `frontend: { themes: !include_dir_merge_named themes }`, then pick it in the HA user profile.
+- It makes HA's own UI and native cards **match** the style (colours, radii, shadows, font); it cannot give them NH's layout or parts. [STY-004]
+- It sets `nh-material: <style>`, so NH cards and the panel without an explicit `material` follow the theme (CLAUDE.md §2.5). [STY-005]
+- Install: copy into `<config>/themes/` with `frontend: { themes: !include_dir_merge_named themes }`, then pick it in the HA user profile. [STY-004]
 
-## 2. Parts and control map
+## 2. Parts and control map [CTL-003]
 
-Every style has **its own vocabulary of parts**: Rams has `knob`, `scale`, `indicator`; Neumorphic has `arc`, `track`, `pill`, `dots`. In `controls.json` the style declares its parts and which part draws each semantic control, case by case.
+Every style has **its own vocabulary of parts**: Rams has `knob`, `scale`, `indicator`; Neumorphic has `arc`, `track`, `pill`, `dots`. In `controls.json` the style declares its parts and which part draws each semantic control, case by case. [CTL-003]
 
 | Control | Case | Rams | Neumorphic |
 |---|---|---|---|
@@ -67,16 +67,16 @@ Every style has **its own vocabulary of parts**: Rams has `knob`, `scale`, `indi
 | `transport` | | key-row | key-row |
 | `media-frame` | | frame | frame |
 | `keypad` | | keypad | keypad |
-| `backdrop` | | plate (framed, hairline) | veil (full-bleed, soft scrim) |
+| `backdrop` | [STY-031] | plate (framed, hairline) | veil (full-bleed, soft scrim) |
 
 Rules (CLAUDE.md §3):
-- the map is **complete**: every control and every case has a part (the script checks it);
-- it is a **default**: a composition may choose another part of the style for a control, giving the reason in the spec (e.g. "in Neumorphic brightness stays a `track` even with steps");
-- a case a part cannot handle (e.g. 100 speeds with keys) must be covered by the map with another case, not left to chance.
+- the map is **complete**: every control and every case has a part (the script checks it); [CTL-004]
+- it is a **default**: a composition may choose another part of the style for a control, giving the reason in the spec (e.g. "in Neumorphic brightness stays a `track` even with steps"); [CTL-005]
+- a case a part cannot handle (e.g. 100 speeds with keys) must be covered by the map with another case, not left to chance. [CTL-008]
 
-CSS classes are `.nh-<part>` (`.nh-indicator`, `.nh-track__fill`); state goes in `data-state`; a 0–100 value arrives as `--nh-value`.
+CSS classes are `.nh-<part>` (`.nh-indicator`, `.nh-track__fill`); state goes in `data-state`; a 0–100 value arrives as `--nh-value`. [STY-029]
 
-## 3. Composition
+## 3. Composition [ARC-003]
 
 `styles/<style>/cards/<card>.ts` receives the view-model and returns the markup:
 
@@ -98,69 +98,69 @@ export const fan: Composition<FanVM> = (vm, size) => html`
 // styles/neumorphic/cards/fan.ts — key on the left, title and pill on the right, speed keys at the bottom
 ```
 
-`part(kind, control)` picks the part from the style's map based on control and case; for an exception the part is called directly (`scale(vm.speed)`).
+`part(kind, control)` picks the part from the style's map based on control and case; for an exception the part is called directly (`scale(vm.speed)`). [CTL-013]
 
-## 4. New style
+## 4. New style [STY-030]
 
 1. **Design System** in Claude Design, created by the owner (the first styles too, at A.1): tokens (semantic names or a table in `SOURCE.md`), principles, components for every part.
 2. `cp -r styles/_template styles/<style>`; fill in `tokens.json` and `SOURCE.md`.
-3. Decide the **parts** and fill in `controls.json` for all controls and cases, including the `backdrop` part, and choose the style's `backdrop-treatment` and `scrim` (§ 5).
+3. Decide the **parts** and fill in `controls.json` for all controls and cases, including the `backdrop` part, and choose the style's `backdrop-treatment` and `scrim` (§ 5). [STY-031]
 4. `node scripts/build-tokens.mjs <style>` until it passes (it also generates `theme.yaml`).
-5. Write `parts.css` (with the `[data-frame="none"]` rule, § 6) (and `parts/` for parts with behaviour) and `gallery.html`; the gallery shows the `backdrop` part on the bright and the dark fixture (§ 5), in light and dark.
+5. Write `parts.css` (with the `[data-frame="none"]` rule, § 6) (and `parts/` for parts with behaviour) and `gallery.html`; the gallery shows the `backdrop` part on the bright and the dark fixture (§ 5), in light and dark. [STY-014, STY-039]
 6. Copy `tokens.css` and `parts.css` into the Design System; create the style's **mockup canvas**.
 7. Add the style's columns to `CHECKLIST.md`; for every card already closed: mockup → composition → test → HA test (Path C from step C.2).
 
-## 5. Backdrops (images)
+## 5. Backdrops (images) [STY-021]
 
-An image behind or beside a card or a view is **content, not skin** (CLAUDE.md §15). It comes from the user's Home Assistant through the common `background` config (docs/01-architecture.md) and reaches the style as the `backdrop` control. A style contains no image; it decides only **how** one is shown.
+An image behind or beside a card or a view is **content, not skin** (CLAUDE.md §15). It comes from the user's Home Assistant through the common `background` config (docs/01-architecture.md) and reaches the style as the `backdrop` control. A style contains no image; it decides only **how** one is shown. [STY-021]
 
 ### What a style provides
 
 | What | Where | Meaning |
 |---|---|---|
-| `behavior.backdrop-treatment` | `tokens.json` | the style's default way of showing an image: `framed`, `full-bleed` or `thumbnail` |
-| `color.scrim` | `tokens.json`, light and dark | translucent colour laid between an image and anything drawn over it; a composition may fade it into a gradient but builds it from this token only |
-| a part for `backdrop` | `controls.json`, `parts.css` | draws image, scrim and focus crop in the style's language |
+| `behavior.backdrop-treatment` | `tokens.json` [STY-031] | the style's default way of showing an image: `framed`, `full-bleed` or `thumbnail` |
+| `color.scrim` | `tokens.json`, light and dark [STY-031] | translucent colour laid between an image and anything drawn over it; a composition may fade it into a gradient but builds it from this token only |
+| a part for `backdrop` | `controls.json`, `parts.css` [STY-031] | draws image, scrim and focus crop in the style's language |
 
 ### Treatments
 
 | Treatment | On a card | On a panel view | Content drawn over the image |
 |---|---|---|---|
-| `framed` | image in an inset area of the card, with the style's frame and radius; the content stays on `surface` | image in a band at the top of the view, content below | only small overlays (caption, status chip), on the scrim |
-| `full-bleed` | image fills the card, scrim over it, content on top | image behind the whole view, scrim over it, header and cards on top | everything: the scrim must carry it |
-| `thumbnail` | small image at the leading edge, sized from the style's `size.*` tokens | small image in the view header, beside the title | none |
+| `framed` | image in an inset area of the card, with the style's frame and radius; the content stays on `surface` [STY-032] | image in a band at the top of the view, content below | only small overlays (caption, status chip), on the scrim |
+| `full-bleed` | image fills the card, scrim over it, content on top [STY-032] | image behind the whole view, scrim over it, header and cards on top | everything: the scrim must carry it |
+| `thumbnail` | small image at the leading edge, sized from the style's `size.*` tokens [STY-032] | small image in the view header, beside the title | none |
 
-The token is the style's **default**. A composition may use another treatment of the same style if the card's spec says so with the reason (same rule as the control map, CLAUDE.md §3.5).
+The token is the style's **default**. A composition may use another treatment of the same style if the card's spec says so with the reason (same rule as the control map, CLAUDE.md §3.5). [STY-033]
 
 ### Rules for the part
-- `focus` decides which part of the image survives the crop, in every treatment and size.
-- Status `loading` or `missing`: the part draws nothing (at most a flat `surface-sunk` area where the layout would otherwise jump); the content is complete without it.
-- The image appears with an `opacity` fade; no blur unless measured on the wall tablet and approved at G-B3 (CLAUDE.md §14.5).
-- Without a `label` the image is decorative (`aria-hidden`).
+- `focus` decides which part of the image survives the crop, in every treatment and size. [STY-034]
+- Status `loading` or `missing`: the part draws nothing (at most a flat `surface-sunk` area where the layout would otherwise jump); the content is complete without it. [STY-023, STY-035]
+- The image appears with an `opacity` fade; no blur unless measured on the wall tablet and approved at G-B3 (CLAUDE.md §14.5). [PERF-015]
+- Without a `label` the image is decorative (`aria-hidden`). [A11Y-008]
 
 ### Readability test
-Every style is tested with two fixtures, the same for all styles, kept in `test/fixtures/backdrop/` (created at A.2 with the test runner):
+Every style is tested with two fixtures, the same for all styles, kept in `test/fixtures/backdrop/` (created at A.2 with the test runner): [A11Y-009]
 
 | Fixture | Description |
 |---|---|
-| `bright` | very bright with fine detail (mean luminance ≥ 0.9): snow, a white wall, an overexposed window |
-| `dark` | very dark with fine detail (mean luminance ≤ 0.1): a night scene |
+| `bright` | very bright with fine detail (mean luminance ≥ 0.9): snow, a white wall, an overexposed window [A11Y-009] |
+| `dark` | very dark with fine detail (mean luminance ≤ 0.1): a night scene [A11Y-009] |
 
-For every part and composition that draws content over an image, in light and dark mode and in every treatment the style uses: contrast between the content and the rendered pixels behind it is at least **4.5:1** for text and **3:1** for large text, icons and controls (CLAUDE.md §9.1).
+For every part and composition that draws content over an image, in light and dark mode and in every treatment the style uses: contrast between the content and the rendered pixels behind it is at least **4.5:1** for text and **3:1** for large text, icons and controls (CLAUDE.md §9.1). [A11Y-006]
 
 | Gate | What is checked |
 |---|---|
-| G-B3 | the gallery shows the `backdrop` part on both fixtures, light and dark; the owner approves treatment and scrim |
-| G2 | a mockup of a card that supports `background` shows it with both fixtures and without an image |
-| G4 | the visual test renders the composition on both fixtures and asserts the contrast |
+| G-B3 | the gallery shows the `backdrop` part on both fixtures, light and dark; the owner approves treatment and scrim [A11Y-006] |
+| G2 | a mockup of a card that supports `background` shows it with both fixtures and without an image [A11Y-006, STY-010] |
+| G4 | the visual test renders the composition on both fixtures and asserts the contrast [A11Y-006] |
 
-`frame: none` (§ 6) is tested the same way: the content of a card without its tile is read directly on `ground`, light and dark, and — over a full-bleed view backdrop — on both fixtures through the scrim.
+`frame: none` (§ 6) is tested the same way: the content of a card without its tile is read directly on `ground`, light and dark, and — over a full-bleed view backdrop — on both fixtures through the scrim. [A11Y-007]
 
-A failure is fixed in the style (the scrim token, the treatment), not card by card. If no scrim serves both extremes in both modes, the style changes its treatment, not the fixtures.
+A failure is fixed in the style (the scrim token, the treatment), not card by card. If no scrim serves both extremes in both modes, the style changes its treatment, not the fixtures. [A11Y-010]
 
-## 6. Frame (the tile's chrome)
+## 6. Frame (the tile's chrome) [STY-013]
 
-The tile's chrome is three things: border (`size.tile-border`, in `color.line`), background (`color.surface`) and shadow (`elevation.tile`). The common field `frame: default | none` (docs/01-architecture.md) lets the user drop all three; **every style supports it** (CLAUDE.md §6.4).
+The tile's chrome is three things: border (`size.tile-border`, in `color.line`), background (`color.surface`) and shadow (`elevation.tile`). The common field `frame: default | none` (docs/01-architecture.md) lets the user drop all three; **every style supports it** (CLAUDE.md §6.4). [STY-013]
 
 ```css
 /* parts.css */
@@ -172,7 +172,7 @@ The tile's chrome is three things: border (`size.tile-border`, in `color.line`),
 .nh-root[data-frame="none"] .nh-tile { border: 0; background: transparent; box-shadow: none; }
 ```
 
-- `size.tile-border: 0` is a valid style choice (a style that separates tiles with shadow or colour alone); `frame: none` is then the same minus background and shadow.
-- Nothing may depend on the chrome alone: all five states (off, on, pending, unavailable, error), tap feedback and focus stay distinguishable without it. The mockup (G2) and the visual test (G4) show every state with `frame: none`, size M, light and dark.
-- Touch targets (≥ 44px) and the card's size do not change: the frame is only not drawn.
-- Readability: see § 5, "Readability test".
+- `size.tile-border: 0` is a valid style choice (a style that separates tiles with shadow or colour alone); `frame: none` is then the same minus background and shadow. [STY-007]
+- Nothing may depend on the chrome alone: all five states (off, on, pending, unavailable, error), tap feedback and focus stay distinguishable without it. The mockup (G2) and the visual test (G4) show every state with `frame: none`, size M, light and dark. [STY-010, STY-015]
+- Touch targets (≥ 44px) and the card's size do not change: the frame is only not drawn. [A11Y-002, STY-015]
+- Readability: see § 5, "Readability test". [A11Y-007]

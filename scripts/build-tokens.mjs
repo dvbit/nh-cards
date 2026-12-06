@@ -15,6 +15,8 @@ const contract = JSON.parse(readFileSync(join(root, "tokens/contract.json"), "ut
 const vocabulary = JSON.parse(readFileSync(join(root, "controls/vocabulary.json"), "utf8"));
 const stylesDir = join(root, "styles");
 
+// @req STY-038, STY-024
+// Folders starting with "_" (styles/_template) are not styles; with none left the style checks are skipped (see below).
 const requested = process.argv.slice(2);
 const styles = requested.length
   ? requested
@@ -22,6 +24,8 @@ const styles = requested.length
 
 const varName = (group, key, field) => `--nh-${group}-${key}${field ? "-" + field : ""}`;
 
+// @req STY-001, STY-006, STY-007, STY-026
+// Tokens against tokens/contract.json: every key present (light and dark where required), none outside the contract.
 function validate(style, t) {
   const errors = [];
   for (const [group, spec] of Object.entries(contract.groups)) {
@@ -51,6 +55,8 @@ function validate(style, t) {
   return errors;
 }
 
+// @req CTL-003, CTL-004, CTL-006, STY-031
+// controls.json against controls/vocabulary.json: declared parts, every kind and every case mapped (backdrop included).
 function validateControls(style, c) {
   const errors = [];
   if (c.style !== style) errors.push(`controls.json: "style" is "${c.style}", folder is "${style}"`);
@@ -69,6 +75,8 @@ function validateControls(style, c) {
   return errors;
 }
 
+// @req STY-027
+// Tokens become CSS variables in the generated tokens.css.
 function css(t) {
   const common = [];
   const light = [];
@@ -101,6 +109,7 @@ function css(t) {
 }
 
 // Home Assistant theme from the style's tokens (tokens/ha-theme-map.json).
+// @req STY-004, STY-028
 const themeMap = JSON.parse(readFileSync(join(root, "tokens/ha-theme-map.json"), "utf8"));
 const yamlValue = (v) => JSON.stringify(String(v)); // JSON strings are valid YAML double-quoted scalars
 function resolve(t, ref, mode) {
@@ -136,6 +145,7 @@ for (const style of styles) {
   const errors = validate(style, tokens);
   if (existsSync(controlsFile)) errors.push(...validateControls(style, JSON.parse(readFileSync(controlsFile, "utf8"))));
   else errors.push("controls.json missing");
+  // @req STY-014
   // frame: none (CLAUDE.md §6.4): the style's tile must drop border, background and shadow under [data-frame="none"].
   const partsFile = join(stylesDir, style, "parts.css");
   if (existsSync(partsFile) && !/\[data-frame=["']none["']\]/.test(readFileSync(partsFile, "utf8"))) {
@@ -152,6 +162,7 @@ for (const style of styles) {
   const hasParts = existsSync(join(stylesDir, style, "parts.css"));
   console.log(`✓ ${style}: tokens.css + theme.yaml written, controls complete${hasParts ? "" : "  (warning: parts.css missing)"}`);
 }
+// @req STY-017, STY-019, ARC-019
 // catalog.json: every listed style exists; every card whose logic exists has a composition in each of its styles.
 const allStyles = readdirSync(stylesDir).filter((d) => !d.startsWith("_") && statSync(join(stylesDir, d)).isDirectory());
 const catalogFile = join(root, "catalog.json");
@@ -181,6 +192,7 @@ if (existsSync(catalogFile)) {
   failed = true;
   console.error("✗ catalog.json missing");
 }
+// @req I18N-001, I18N-004, I18N-005
 // i18n: every key of en.json exists, non-empty, in every language file.
 const LANGS = ["en", "it", "es", "de", "fr"];
 const i18nDir = join(root, "i18n");

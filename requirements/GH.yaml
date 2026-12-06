@@ -1,0 +1,181 @@
+area: GH
+title: "GitHub: repository, branches, commits, pull requests"
+requirements:
+  - id: GH-001
+    title: Repository is private
+    statement: The repository shall be private on the owner's account and shall become public only for
+      HACS distribution, by explicit decision.
+    rationale: Source of truth stays under the owner's control.
+    source: docs/05-github.md
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: GH-002
+    title: main always works
+    statement: "main shall always work: build-tokens green, tests green, screenshots up to date and
+      bundle within budget."
+    rationale: Every merge leaves a releasable state.
+    source: docs/05-github.md
+    priority: must
+    verification: script
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 1
+        commit: 006ca97
+        change: bundle within budget
+  - id: GH-003
+    title: "Roles: Claude proposes and builds, the owner merges"
+    statement: Claude shall create branches, commits and pushes and open pull requests; only the owner
+      shall merge pull requests into main; Claude shall propose releases and tags and the owner
+      shall approve them.
+    rationale: The merge is the owner's last gate on every element.
+    source: CLAUDE.md §0.4; docs/05-github.md
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: GH-004
+    title: No push to main, no force, no history rewrite
+    statement: Claude shall never push directly to main, never force-push and never rewrite history.
+    rationale: History is the audit trail; requirements introduced by merged PRs are documented in
+      comments, not by rewriting.
+    source: docs/05-github.md
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: GH-005
+    title: One branch per element
+    statement: Work shall be done on one branch per element (setup, style/<style>, card/<card>,
+      fix/<short-description>, method/<short-description>), with only one working branch open at a
+      time.
+    rationale: Consistent with one element at a time.
+    source: docs/05-github.md §Branches
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: GH-006
+    title: One commit per closed step
+    statement: There shall be one commit per closed step, written in English with the step in the
+      message, and STATUS.md shall be updated in the same commit.
+    rationale: The history reads as the procedure.
+    source: docs/05-github.md §Commits
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: GH-007
+    title: Checks before commit and before pull request
+    statement: Before every commit Claude shall run npm run tokens; before every pull request it shall
+      run npm run check and the tests.
+    rationale: Broken work does not reach review.
+    source: docs/05-github.md §Commits
+    priority: must
+    verification: script
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: GH-008
+    title: Content of a pull request
+    statement: A pull request shall state what it changes (element and path), the gates passed with
+      dates, the showcase (one per style), the examples, the checklist rows ticked and the
+      requirements touched.
+    rationale: The owner merges after looking at one complete page.
+    source: docs/05-github.md §Pull requests
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 5
+        commit: null
+        change: added the Requirements table
+  - id: GH-009
+    title: Fallback when a pull request cannot be opened
+    statement: If Claude's GitHub integration cannot open the pull request, Claude shall push the branch
+      and send the owner the compare link with the PR text ready to paste.
+    rationale: The owner is never blocked by tooling.
+    source: docs/05-github.md §Pull requests
+    priority: should
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: GH-010
+    title: Owner merges after reviewing the showcase
+    statement: The owner shall merge after looking at the showcase; if changes are requested Claude
+      shall go back to the indicated step and update the same pull request.
+    rationale: Review feedback is applied where it belongs.
+    source: docs/05-github.md §Pull requests
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: GH-011
+    title: Repository is the source of truth; chats need write access
+    statement: The GitHub repository shall be the project's source of truth (a copy in a Project's
+      knowledge that differs from the repository loses); working chats shall have write access, a
+      Project's GitHub knowledge link being read-only.
+    rationale: Chats read and write where the truth lives.
+    source: docs/05-github.md
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: GH-012
+    title: Mockups reach the repository as showcase pages and compositions
+    statement: Mockups made in Claude Design shall reach the repository as showcase/ pages and compositions.
+    rationale: The canvas and the code stay aligned.
+    source: docs/05-github.md
+    priority: should
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: GH-013
+    title: Semver, changelog, HACS
+    statement: Versions shall follow semver, with a changelog, and the project shall be distributed via
+      HACS; Claude shall propose releases and tags and the owner shall approve them.
+    rationale: Predictable upgrades for users.
+    source: CLAUDE.md §11.3; docs/05-github.md
+    priority: should
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []

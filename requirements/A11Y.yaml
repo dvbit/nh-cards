@@ -1,0 +1,134 @@
+area: A11Y
+title: Accessibility and readability
+requirements:
+  - id: A11Y-001
+    title: Contrast
+    statement: Every composition shall have contrast as defined by the style's Design System.
+    rationale: Legibility.
+    source: CLAUDE.md §9.1
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: A11Y-002
+    title: Touch targets of at least 44px
+    statement: Every touch target shall be at least 44px.
+    rationale: Usable on a wall tablet and a phone.
+    source: CLAUDE.md §9.1
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: A11Y-003
+    title: Visible focus
+    statement: Every interactive element shall have a visible focus.
+    rationale: Keyboard users.
+    source: CLAUDE.md §9.1
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: A11Y-004
+    title: ARIA consistent with the control
+    statement: ARIA shall be consistent with the control (aria-pressed, role="slider", role="radiogroup"
+      and so on).
+    rationale: Screen readers.
+    source: CLAUDE.md §9.1
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: A11Y-005
+    title: prefers-reduced-motion
+    statement: Every composition shall respect prefers-reduced-motion.
+    rationale: Motion sensitivity.
+    source: CLAUDE.md §9.1
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: A11Y-006
+    title: Readability over images on the two worst cases
+    statement: Text, icons and controls drawn over an image shall keep the contrast of A11Y-001 (4.5:1
+      for text, 3:1 for large text and UI) on a very bright and a very dark image (the fixtures in
+      test/fixtures/backdrop/), in light and dark, in every treatment the style uses; the scrim
+      shall come from the token, compositions shall add no overlay of their own and nothing shall
+      analyse an image. The test shall be run at G-B3 (gallery), shown at G2 (mockups) and automated
+      at G4 (visual tests).
+    rationale: Images can never make the interface unreadable.
+    source: CLAUDE.md §15.3; docs/02-styles.md §5
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: 4
+      commit: bee24bb
+    history: []
+  - id: A11Y-007
+    title: "Readability with frame: none"
+    statement: "With frame: none, content shall be readable directly on ground and, over a full-bleed
+      view backdrop, on both fixtures through the scrim, in light and dark."
+    rationale: Without the tile's surface the content must still be readable.
+    source: CLAUDE.md §15.3; docs/02-styles.md §5-6
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: 4
+      commit: bee24bb
+    history: []
+  - id: A11Y-008
+    title: Decorative backdrops are hidden from assistive technology
+    statement: A backdrop without a label shall be decorative (aria-hidden).
+    rationale: Screen readers skip pure decoration.
+    source: docs/02-styles.md §5
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: 4
+      commit: bee24bb
+    history: []
+  - id: A11Y-009
+    title: Readability fixtures
+    statement: The readability fixtures shall be test/fixtures/backdrop/ bright (mean luminance at least
+      0.9, fine detail) and dark (mean luminance at most 0.1, fine detail), the same for every
+      style, created at A.2.
+    rationale: Everyone tests against the same extremes.
+    source: docs/02-styles.md §5
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: 4
+      commit: bee24bb
+    history: []
+  - id: A11Y-010
+    title: Readability failures are fixed in the style
+    statement: A readability failure shall be fixed in the style (scrim token, treatment), not card by
+      card; if no scrim serves both extremes in both modes the style shall change its treatment, not
+      the fixtures.
+    rationale: The cause is fixed once.
+    source: docs/02-styles.md §5
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: 4
+      commit: bee24bb
+    history: []

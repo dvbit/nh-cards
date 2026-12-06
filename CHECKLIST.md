@@ -1,52 +1,53 @@
 # Checklist
 
-Checklist template for developing a card set: everything starts open and is ticked only during development, when gates are passed (docs/04-procedure.md).
-Legend: `[ ]` to do · `[~]` in progress · `[x]` done (gate passed) · `—` not applicable.
-For a new style: add its column in D, its table in E and its three columns in F and H.
+Checklist template for developing a card set: everything starts open and is ticked only during development, when gates are passed (docs/04-procedure.md). [MET-035]
+Legend: `[ ]` to do · `[~]` in progress · `[x]` done (gate passed) · `—` not applicable. [MET-035]
+For a new style: add its column in D, its table in E and its three columns in F and H. [MET-035, STY-030]
 
 ## A. Project setup (Path A)
 
 | # | Item | Status | Phase |
 |---|---|---|---|
 | A1 | Styles to activate: Design Systems created in Claude Design, names fixed (A.1) | [ ] | F1 |
-| A2 | Repository: Vite + TS + Lit, single bundle, lint, test runner, `mock-hass`, readability fixtures `test/fixtures/backdrop/` (bright, dark) (A.2) | [ ] | F1 |
+| A2 | Repository: Vite + TS + Lit, single bundle, lint, test runner, `mock-hass`, readability fixtures `test/fixtures/backdrop/` (bright, dark) (A.2) [MET-011] | [ ] | F1 |
 | A2b | Integration `nh`: registers the panel, serves the bundle, registers the Lovelace resource (A.2) | [ ] | F1 |
-| A3 | Panel visible in HA + Lovelace test dashboard, dev bundle from the dev server (A.3, gate G-A) | [ ] | F1 |
+| A3 | Panel visible in HA + Lovelace test dashboard, dev bundle from the dev server (A.3, gate G-A) [MET-012] | [ ] | F1 |
 | A3b | GlassHome installed temporarily as an add-on (benchmark) | [ ] | F1 |
-| A3c | Bundle-size budget fixed | [ ] | F1 |
-| A3d | Benchmark baseline at G-A (`docs/benchmarks.md`) | [ ] | F1 |
-| A3e | Benchmark after the first two cards | [ ] | F1 |
-| A3f | Image budgets fixed: decoded-size ceiling, refresh minimum (CLAUDE.md §14.5) | [ ] | F1 |
+| A3c | Bundle-size budget fixed [PERF-007] | [ ] | F1 |
+| A3d | Benchmark baseline at G-A (`docs/benchmarks.md`) [PERF-011] | [ ] | F1 |
+| A3e | Benchmark after the first two cards [PERF-011] | [ ] | F1 |
+| A3f | Image budgets fixed: decoded-size ceiling, refresh minimum (CLAUDE.md §14.5) [PERF-019] | [ ] | F1 |
 | A4 | Private GitHub repository, rules of `docs/05-github.md` applied | [ ] | F1 |
 | A4b | Screenshot script working (`npm run screenshots`) | [ ] | F1 |
 | A4c | Claude Project with instructions pointing to the repository | [ ] | F1 |
+| A4d | Traceability: requirements registry (`requirements/`), `scripts/trace.mjs` in `npm run check`, PR template, GitHub Action (CLAUDE.md §16) — `method/traceability`, in review | [~] | F1 |
 | A5 | Release + HACS | [ ] | F2 |
 
 ## B. Core
 
 | # | Module | Code | Tests | Phase |
 |---|---|---|---|---|
-| B1 | Card element `nh-<card>`: config, `watched`, common states, error isolation, `data-frame` | [ ] | [ ] | F1 |
-| B1b | Lovelace adapter `BaseCard` + `window.customCards` | [ ] | [ ] | F1 |
-| B1c | Panel host `nh-panel`: receives `hass`, loads the layout, mounts views and cards | [ ] | [ ] | F1 |
-| B1d | Conditions evaluator (HA schema) | [ ] | [ ] | F1 |
-| B1e | Layout file `nh-layout.yaml`: schema + validation (views with `background`; room views default to the area picture) | [ ] | [ ] | F1 |
-| B2 | `define()` | [ ] | [ ] | F1 |
-| B3 | Actions → `hass-action`, applying `confirm` | [ ] | [ ] | F1 |
-| B4 | Config schemas + validation (common fields incl. `frame` and `background`) | [ ] | [ ] | F1 |
-| B5 | `nh-editor` generated from the schema | [ ] | [ ] | F1 |
-| B6 | Style registry: skin + parts + compositions, chosen by `material`, `data-mode` | [ ] | [ ] | F1 |
-| B7 | Errors "card not available for <style>" / "composition missing for <style>" | [ ] | [ ] | F1 |
-| B8 | `getGridOptions` S/M/L + `getStubConfig` | [ ] | [ ] | F1 |
-| B9 | i18n: en, it, es, de, fr; language from the HA user, fallback en; completeness check | [ ] | [ ] | F1 |
-| B9b | Native-speaker review of it, es, de, fr before the first release | [ ] | — | F2 |
-| B10 | Subscriptions: history, statistics | [ ] | [ ] | F2 |
-| B11 | Subscriptions: logbook | [ ] | [ ] | F3 |
-| B12 | Backdrop resolver `core/backdrop.ts`: source → URL, sizing, lazy loading, status, refresh timer (entity only, visible only) | [ ] | [ ] | F1 |
+| B1 | Card element `nh-<card>`: config, `watched`, common states, error isolation, `data-frame` [ARC-011] | [ ] | [ ] | F1 |
+| B1b | Lovelace adapter `BaseCard` + `window.customCards` [HST-004] | [ ] | [ ] | F1 |
+| B1c | Panel host `nh-panel`: receives `hass`, loads the layout, mounts views and cards [HST-004] | [ ] | [ ] | F1 |
+| B1d | Conditions evaluator (HA schema) [LAY-006] | [ ] | [ ] | F1 |
+| B1e | Layout file `nh-layout.yaml`: schema + validation (views with `background`; room views default to the area picture) [PNL-002] | [ ] | [ ] | F1 |
+| B2 | `define()` [ARC-013] | [ ] | [ ] | F1 |
+| B3 | Actions → `hass-action`, applying `confirm` [SEC-001] | [ ] | [ ] | F1 |
+| B4 | Config schemas + validation (common fields incl. `frame` and `background`) [ARC-009] | [ ] | [ ] | F1 |
+| B5 | `nh-editor` generated from the schema [ARC-009] | [ ] | [ ] | F1 |
+| B6 | Style registry: skin + parts + compositions, chosen by `material`, `data-mode` [STY-005] | [ ] | [ ] | F1 |
+| B7 | Errors "card not available for <style>" / "composition missing for <style>" [ARC-012] | [ ] | [ ] | F1 |
+| B8 | `getGridOptions` S/M/L + `getStubConfig` [ARC-010] | [ ] | [ ] | F1 |
+| B9 | i18n: en, it, es, de, fr; language from the HA user, fallback en; completeness check [I18N-001, I18N-002, I18N-004] | [ ] | [ ] | F1 |
+| B9b | Native-speaker review of it, es, de, fr before the first release [I18N-007] | [ ] | — | F2 |
+| B10 | Subscriptions: history, statistics [PERF-001] | [ ] | [ ] | F2 |
+| B11 | Subscriptions: logbook [PERF-001] | [ ] | [ ] | F3 |
+| B12 | Backdrop resolver `core/backdrop.ts`: source → URL, sizing, lazy loading, status, refresh timer (entity only, visible only) [ARC-015] | [ ] | [ ] | F1 |
 
 ## C. Semantic controls (logic side)
 
-For every control: TypeScript type, builder helper, case computation, tests.
+For every control: TypeScript type, builder helper, case computation, tests. [CTL-014]
 
 | # | Control | Cases | Type + helper | Tests | Phase |
 |---|---|---|---|---|---|
@@ -94,6 +95,7 @@ One table per active style, added at step B.3 when its parts map is approved (G-
 
 ## F. Cards (Path C)
 
+Each card's requirements (`requirements/cards/<card>.yaml`) are defined at C.1 and approved by ID at G1 (CLAUDE.md §16). [MET-045]
 Exclusive cards (`catalog.json`): `—` in the columns of excluded styles. Columns per style: **M** mockup approved (G2) · **C** composition with visual tests (G4) · **P** HA test (G5). **V** showcase (screenshots, README, example) · **PR** pull request merged.
 
 | # | Card | Spec (G1) | Logic (G3) | *(per style: M · C · P)* | V | PR | Phase |
@@ -146,7 +148,7 @@ Same columns as section F.
 
 ## Phases (work order)
 
-- **F1 — Foundations:** A1–A4c (with A2b, A3b–A3f), B1–B9 (with B1b–B1e) and B12, C (toggle, state, reading, level, action, backdrop), D for the active styles, E (parts used by the F1 cards), F1–F2, H1–H5, G1–G2.
+- **F1 — Foundations:** A1–A4d (with A2b, A3b–A3f), B1–B9 (with B1b–B1e) and B12, C (toggle, state, reading, level, action, backdrop), D for the active styles, E (parts used by the F1 cards), F1–F2, H1–H5, G1–G2.
 - **F2 — Everyday dashboard:** A5, B10, C (setpoint, mode-select, duration, trend, summary, color), F3–F8, H6–H8, G3–G4.
 - **F3 — What GlassHome does not offer:** B11, C (events, keypad), F9–F12, G5–G7.
 - **F4 — Polish:** C (transport, media-frame), F13–F16, H9, G8, new styles.

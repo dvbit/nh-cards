@@ -1,0 +1,98 @@
+area: I18N
+title: Internationalisation
+requirements:
+  - id: I18N-001
+    title: UI in five languages
+    statement: The UI shall ship in English, Italian, Spanish, German and French (i18n/<lang>.json).
+    rationale: The owner's household and users.
+    source: CLAUDE.md §9.2
+    priority: must
+    verification: script
+    status: verified
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 1
+        commit: d54467f
+        change: five languages instead of Italian first
+  - id: I18N-002
+    title: Language follows the HA user, English fallback
+    statement: The language shall follow the Home Assistant user (hass.locale.language, then
+      hass.language), with English as the fallback when it is not one of the five.
+    rationale: Predictable language per user.
+    source: CLAUDE.md §9.2; i18n/README.md
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: d54467f
+    history: []
+  - id: I18N-003
+    title: UI text only in i18n files
+    statement: Every UI text shall live in the i18n files and be used through t(key, params), never
+      written in templates.
+    rationale: Translations stay complete.
+    source: CLAUDE.md §9.2; i18n/README.md
+    priority: must
+    verification: script
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: I18N-004
+    title: Every key exists in all five languages
+    statement: Every key of en.json shall exist, non-empty, in it.json, es.json, de.json and fr.json,
+      and build-tokens shall fail otherwise; all new texts of a card shall be present in the five
+      languages.
+    rationale: No missing translations at runtime.
+    source: CLAUDE.md §9.2; i18n/README.md
+    priority: must
+    verification: script
+    status: verified
+    introduced_in:
+      pr: 1
+      commit: d54467f
+    history: []
+  - id: I18N-005
+    title: en.json is the reference
+    statement: "en.json shall be the reference: a key in another language file that is not in en.json
+      shall make build-tokens fail."
+    rationale: No orphan translations.
+    source: i18n/README.md; scripts/build-tokens.mjs
+    priority: must
+    verification: script
+    status: verified
+    introduced_in:
+      pr: 1
+      commit: d54467f
+    history: []
+  - id: I18N-006
+    title: Key and placeholder conventions
+    statement: Keys shall be dotted (state.on, fan.speed), placeholders shall use {name}, shared texts
+      shall live in the shared files and cards and panel elements shall add their keys under their
+      own name (fan.*, panel.nav.*).
+    rationale: A predictable translation catalogue.
+    source: i18n/README.md
+    priority: should
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: d54467f
+    history: []
+  - id: I18N-007
+    title: Native-speaker review before the first release
+    statement: A native-speaker review of the Italian, Spanish, German and French texts shall be done
+      before the first release.
+    rationale: The starting texts are a first draft.
+    source: i18n/README.md; CHECKLIST.md B9b
+    priority: should
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: d54467f
+    history: []

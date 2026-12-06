@@ -1,0 +1,172 @@
+area: DOC
+title: Documentation, showcases, examples, screenshots
+requirements:
+  - id: DOC-001
+    title: Code, identifiers, commits and documentation in English
+    statement: Code, identifiers, commits and documentation shall be written in English.
+    rationale: One working language for the repository; the UI is translated separately.
+    source: CLAUDE.md §9.2
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 1
+        commit: b8a671a
+        change: documentation and project files translated to English
+  - id: DOC-002
+    title: Every change updates CHECKLIST.md and STATUS.md
+    statement: Every change shall update CHECKLIST.md and STATUS.md.
+    rationale: The two files are the shared picture of progress.
+    source: CLAUDE.md §11.1
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: DOC-003
+    title: Screenshots only from the script
+    statement: Repository screenshots shall be generated only by scripts/screenshots.mjs, never by hand,
+      and only for the main combinations (size M; off, on, unavailable; light and dark).
+    rationale: Screenshots are reproducible and comparable.
+    source: CLAUDE.md §11.2; docs/05-github.md
+    priority: must
+    verification: inspection
+    status: implemented
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: DOC-004
+    title: Screenshot script contract
+    statement: scripts/screenshots.mjs shall render each style's gallery.html and showcase/<card>.html
+      in light and dark (?mode=), capture the element with class nh-root into
+      styles/<style>/screenshots/, and succeed without launching a browser when no style exists.
+    rationale: Defines what the showcase pages must provide.
+    source: scripts/screenshots.mjs
+    priority: must
+    verification: script
+    status: implemented
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 3
+        commit: 4d91f6f
+        change: exits successfully with no active style
+  - id: DOC-005
+    title: Showcase of every closed card
+    statement: Every closed card shall have, for each of its styles, a showcase page
+      styles/<style>/showcase/<card>.html (size M; off, on, unavailable; fake view-model; loading
+      ../tokens.css and ../parts.css; reading ?mode=dark; container class nh-root) and its row in
+      the style's README and in the comparison of the main README.
+    rationale: Reviewers see the card in every style at a glance.
+    source: CLAUDE.md §10; docs/05-github.md
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: DOC-006
+    title: Example and comparison dashboard of every closed card
+    statement: Every closed card shall have examples/<card>.yaml, identical in every style, and a
+      section in examples/dashboard-comparison.yaml.
+    rationale: Users copy a working configuration; the owner compares styles side by side.
+    source: CLAUDE.md §10; examples/README.md
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: DOC-007
+    title: Excluded styles shown as —, exclusive cards named in the comparison
+    statement: For an exclusive card the checklist and the showcases shall show — for excluded styles
+      and the comparison in the main README shall say "<style> only".
+    rationale: Absence is explicit, not a gap.
+    source: CLAUDE.md §12.5
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: 2cfc3fa
+    history: []
+  - id: DOC-008
+    title: Style showcase README
+    statement: Each style shall have a showcase README with its description, links to its Design System
+      and canvas, typical layout, parts gallery (light and dark), the control-to-part table and the
+      cards table.
+    rationale: A style can be understood without opening the code.
+    source: styles/_template/README.md
+    priority: should
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: DOC-009
+    title: Main README lists styles and the comparison
+    statement: The main README shall list the active styles (a row added when the style's Path B pull
+      request is merged) and a comparison with one gallery screenshot per style and one row per
+      closed card.
+    rationale: The README is the front page of the project.
+    source: README.md
+    priority: should
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: DOC-010
+    title: Benchmark log format
+    statement: docs/benchmarks.md shall record every benchmark run, newest first, with date, run,
+      device, NH panel, NH Lovelace, GlassHome and notes.
+    rationale: Performance claims have a record.
+    source: docs/benchmarks.md
+    priority: should
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: 006ca97
+    history: []
+  - id: DOC-011
+    title: Hypothetical styles in examples
+    statement: Examples in the documentation that name styles shall use the hypothetical styles Rams and
+      Neumorphic and shall say that they are not active styles.
+    rationale: Docs stay valid when real styles are chosen.
+    source: docs/01-architecture.md; docs/02-styles.md
+    priority: should
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: 3
+      commit: 4d91f6f
+    history: []
+  - id: DOC-012
+    title: Style SOURCE.md
+    statement: Each style's SOURCE.md shall hold the links to its Design System and mockup canvas, the
+      table mapping Design System names to semantic tokens (scrim and backdrop-treatment included)
+      and the table mapping Design System components to parts.
+    rationale: The mapping to the Design System is documented once, in the style.
+    source: styles/_template/SOURCE.md; CLAUDE.md §2.2
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 4
+        commit: bee24bb
+        change: rows for color.scrim and behavior.backdrop-treatment
