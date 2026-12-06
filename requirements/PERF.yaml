@@ -1,0 +1,263 @@
+area: PERF
+title: Performance and fidelity
+requirements:
+  - id: PERF-001
+    title: No polling; subscriptions with unsubscribe
+    statement: The code shall not poll; it shall use WebSocket subscriptions (history, statistics,
+      logbook) with unsubscribe.
+    rationale: Battery and load on the wall tablet.
+    source: CLAUDE.md §9.3
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 4
+        commit: bee24bb
+        change: the backdrop refresh timer is the only exception (PERF-002)
+  - id: PERF-002
+    title: The only timer is the backdrop refresh
+    statement: The only timer allowed shall be a backdrop's refresh for entity snapshots, at the
+      configured interval and only while visible.
+    rationale: Cameras need a refresh; nothing else does.
+    source: CLAUDE.md §9.3; §14.5
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: 4
+      commit: bee24bb
+    history: []
+  - id: PERF-003
+    title: Measured in both hosts on the wall tablet
+    statement: Performance and fidelity shall be measured on the slowest real target, the wall tablet,
+      in both hosts.
+    rationale: Budgets mean nothing off-device.
+    source: CLAUDE.md §13.6, §14.1
+    priority: must
+    verification: benchmark
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: b8a671a
+    history: []
+  - id: PERF-004
+    title: Tap feedback under 100 ms
+    statement: Tap to visible feedback shall take less than 100 ms, shown locally before Home Assistant
+      confirms.
+    rationale: The UI feels instant.
+    source: CLAUDE.md §14.1
+    priority: must
+    verification: device-test
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: 006ca97
+    history: []
+  - id: PERF-005
+    title: Drag at 60 fps with local value
+    statement: Dragging a slider, arc or knob shall run at 60 fps, the value shall follow the finger
+      locally and service calls shall be throttled.
+    rationale: Smooth controls.
+    source: CLAUDE.md §14.1
+    priority: must
+    verification: device-test
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: 006ca97
+    history: []
+  - id: PERF-006
+    title: No re-render on unrelated state change
+    statement: A state change unrelated to a card shall not re-render it, proven by a test.
+    rationale: Dozens of cards on one wall tablet.
+    source: CLAUDE.md §14.1
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: 006ca97
+    history: []
+  - id: PERF-007
+    title: Bundle-size budget
+    statement: A bundle-size budget shall be fixed during project setup and checked on every pull request.
+    rationale: Load time on the tablet.
+    source: CLAUDE.md §14.1; docs/04-procedure.md A.3
+    priority: must
+    verification: script
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: 006ca97
+    history: []
+  - id: PERF-008
+    title: Visual difference from the approved mockup
+    statement: The visual difference of a composition from its approved mockup shall be below the
+      threshold fixed for the style at G-B3, checked at G4.
+    rationale: Compositions stay faithful to the design.
+    source: CLAUDE.md §14.1
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: 006ca97
+    history: []
+  - id: PERF-009
+    title: Backdrop image budget
+    statement: Backdrop images shall be sized to the slot, lazy-loaded, without blur and refreshed only
+      at the configured interval, as detailed in PERF-013 to PERF-017, tested at G3 and checked on
+      the device at G5.
+    rationale: Images must not hurt the tablet.
+    source: CLAUDE.md §14.1, §15.5
+    priority: must
+    verification: device-test
+    status: approved
+    introduced_in:
+      pr: 4
+      commit: bee24bb
+    history: []
+  - id: PERF-010
+    title: Animations use only transform and opacity
+    statement: Animations shall use only transform and opacity; heavy blur and large shadows shall be
+      measured on the tablet before they are approved at G-B3.
+    rationale: Keeps 60 fps on weak hardware.
+    source: CLAUDE.md §14.2
+    priority: must
+    verification: device-test
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: 006ca97
+    history: []
+  - id: PERF-011
+    title: GlassHome benchmark
+    statement: GlassHome shall be installed temporarily as a Home Assistant add-on and compared side by
+      side with NH on the wall tablet with the same entities, once at G-A (baseline) and again after
+      the first two cards are closed, with results in docs/benchmarks.md.
+    rationale: NH must not be slower than the alternative it replaces.
+    source: CLAUDE.md §14.3; docs/benchmarks.md
+    priority: must
+    verification: benchmark
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: 006ca97
+    history: []
+  - id: PERF-012
+    title: Stop and fix when NH trails GlassHome
+    statement: If NH is noticeably slower or less smooth than GlassHome, or a performance budget is
+      failing, Claude shall stop and propose the fix before starting another card.
+    rationale: Performance debt is paid before it compounds.
+    source: CLAUDE.md §14.4; docs/04-procedure.md §7
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: 006ca97
+    history: []
+  - id: PERF-013
+    title: Images resized to the slot
+    statement: An image shall be requested and decoded at no more than the slot needs at the device
+      pixel ratio, with a decoded-size ceiling fixed during project setup and checked on the wall
+      tablet.
+    rationale: Memory on the tablet.
+    source: CLAUDE.md §14.5
+    priority: must
+    verification: device-test
+    status: approved
+    introduced_in:
+      pr: 4
+      commit: bee24bb
+    history: []
+  - id: PERF-014
+    title: Images lazy-loaded and released
+    statement: An image shall load only when its card or view is about to be visible, a view that is no
+      longer active shall release its images, decoding shall never block the main thread and the
+      image shall appear with an opacity fade only.
+    rationale: Only what is visible costs anything.
+    source: CLAUDE.md §14.5
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: 4
+      commit: bee24bb
+    history: []
+  - id: PERF-015
+    title: No blur on or over images
+    statement: "No blur (filter: blur, backdrop-filter) shall be used on or over an image unless it was
+      measured on the wall tablet and approved at G-B3; the scrim shall be a flat colour layer."
+    rationale: Blur is the first thing to drop frames.
+    source: CLAUDE.md §14.5; docs/02-styles.md §5
+    priority: must
+    verification: device-test
+    status: approved
+    introduced_in:
+      pr: 4
+      commit: bee24bb
+    history: []
+  - id: PERF-016
+    title: Camera refresh only at the configured interval
+    statement: refresh (never below the schema minimum) shall reload a still snapshot, never a stream,
+      and only while the backdrop is visible (view active, page visible, screen awake), one request
+      at a time, keeping the previous frame until the new one is decoded; no other timer or polling
+      shall exist, and a picture that changes with the entity's state shall reload from the state
+      subscription.
+    rationale: Predictable network and CPU use.
+    source: CLAUDE.md §14.5
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: 4
+      commit: bee24bb
+    history: []
+  - id: PERF-017
+    title: Image timing proven with fake timers
+    statement: G3 tests shall prove with fake timers that no request happens before the interval, none
+      while hidden and none for a view that is not active.
+    rationale: The refresh rules are tested, not trusted.
+    source: CLAUDE.md §14.5
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: 4
+      commit: bee24bb
+    history: []
+  - id: PERF-018
+    title: Benchmark method
+    statement: Benchmarks shall be run on the wall tablet with the same entities in the NH panel, NH
+      Lovelace and GlassHome, measuring tap to feedback, drag smoothness, first render of a view,
+      memory after 10 minutes and, with a backdrop, time until the image is visible, memory with a
+      full-bleed room view open and image requests per minute with a camera refresh set.
+    rationale: Comparable runs.
+    source: docs/benchmarks.md
+    priority: should
+    verification: benchmark
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: 006ca97
+    history:
+      - pr: 4
+        commit: bee24bb
+        change: backdrop measures
+  - id: PERF-019
+    title: Image budgets are starting values
+    statement: The image budgets (decoded-size ceiling and the 10 s refresh minimum) shall be fixed
+      during project setup and revisited with the wall-tablet measurements.
+    rationale: Numbers come from the device, not guesses.
+    source: CLAUDE.md §14.5; docs/01-architecture.md
+    priority: should
+    verification: benchmark
+    status: approved
+    introduced_in:
+      pr: 4
+      commit: bee24bb
+    history: []

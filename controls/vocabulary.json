@@ -1,6 +1,7 @@
 {
   "$comment": "Vocabulary of semantic controls: what a card's logic exposes in the view-model. Cards say WHAT (a level, a mode selector), styles decide HOW to draw it (styles/<style>/controls.json). Every style must map every kind and every case (completeness rule, CLAUDE.md §3).",
   "version": 1,
+  "@req": "CTL-009, CTL-011, CTL-012, STY-031",
   "common": {
     "available": "boolean — false if the entity is unavailable/unknown",
     "pending": "boolean — command sent, state not confirmed yet",

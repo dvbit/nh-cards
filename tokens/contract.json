@@ -1,6 +1,7 @@
 {
   "$comment": "Semantic tokens every style must provide (SKIN only: colours, shadows, typography, sizes). 'modes' = the key needs light and dark values. Adding a key forces every style to define it (CLAUDE.md §2). Parts and controls live in controls/vocabulary.json and styles/<style>/controls.json.",
   "version": 1,
+  "@req": "STY-001, STY-006, STY-007, STY-025, STY-031",
   "groups": {
     "color": {
       "modes": true,

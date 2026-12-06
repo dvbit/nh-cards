@@ -1,0 +1,68 @@
+area: SEC
+title: "Security: actions, confirmation, permissions"
+requirements:
+  - id: SEC-001
+    title: Actions go through hass-action
+    statement: Actions shall go through Home Assistant's native hass-action event, and controls shall
+      only call view-model functions.
+    rationale: One audited path to every service call.
+    source: CLAUDE.md §7.1
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: SEC-002
+    title: ConfirmGate for sensitive actions
+    statement: A ConfirmGate (hold-to-confirm or PIN, the control's confirm field) shall be mandatory
+      for locks, alarm, gates, garage doors and outdoor covers, and every style shall represent it.
+    rationale: Sensitive devices are never triggered by a stray tap.
+    source: CLAUDE.md §7.2
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: SEC-003
+    title: No PIN in plain text
+    statement: No PIN shall be stored in plain text in configuration; the code shall be asked at runtime
+      and go straight to the service.
+    rationale: Configuration files are copied and shared.
+    source: CLAUDE.md §7.3
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: SEC-004
+    title: Sensitive actions for non-admins go through scripts
+    statement: Sensitive actions for non-admin users shall go through scripts that check
+      context.user_id; hiding a card shall not be considered protection.
+    rationale: Permissions are enforced by Home Assistant, not by the UI.
+    source: CLAUDE.md §7.4
+    priority: must
+    verification: device-test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: SEC-005
+    title: Panel permissions are Home Assistant's
+    statement: The panel shall show what the Home Assistant user may see; users and permissions shall be
+      HA's, and hiding a view shall not be considered protection.
+    rationale: No second permission system.
+    source: CLAUDE.md §13.5
+    priority: must
+    verification: device-test
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: b8a671a
+    history: []

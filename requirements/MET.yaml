@@ -1,0 +1,780 @@
+area: MET
+title: "Method: how Claude and the owner work (procedure, gates, traceability)"
+requirements:
+  - id: MET-001
+    title: Session start reads STATUS.md first
+    statement: At the start of every session Claude shall read STATUS.md first and then only the files
+      and sections it lists under "Read for this step", and shall then propose the next step
+      following docs/04-procedure.md.
+    rationale: Keeps every chat start cheap and consistent; CLAUDE.md already loads with the repository.
+    source: CLAUDE.md §0.1; docs/04-procedure.md §1
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 2
+        commit: 91bb7ee
+        change: STATUS.md first, then only what it lists; CLAUDE.md is no longer re-read
+  - id: MET-002
+    title: No change before the owner's answer; no gate without ok; one element at a time
+    statement: Claude shall not change files before the owner answers the proposal, shall not pass a
+      gate without an explicit "ok", and shall not work on more than one element at a time.
+    rationale: The owner stays in control of scope and gates.
+    source: CLAUDE.md §0.2; docs/04-procedure.md §1, §7
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: MET-003
+    title: "End of step: update STATUS.md and CHECKLIST.md, commit, propose"
+    statement: At the end of each step Claude shall update STATUS.md (including "Next action" and "Read
+      for this step") and, when a gate is passed, CHECKLIST.md, commit on the element's branch and
+      propose the next step.
+    rationale: STATUS.md is the memory between chats.
+    source: CLAUDE.md §0.3
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 2
+        commit: 91bb7ee
+        change: STATUS.md now also carries "Next action" and "Read for this step"
+  - id: MET-004
+    title: The rules bind every change
+    statement: The rules of CLAUDE.md shall bind every change, made by hand or by Claude; when a request
+      contradicts them, Claude shall say so before proceeding and propose how to stay compliant.
+    rationale: A rule that Claude can be talked out of is not a rule.
+    source: CLAUDE.md §0
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: MET-005
+    title: Format of every proposal
+    statement: "Every proposal shall use the format: Where we are / Done / I propose / Need from you / Gate."
+    rationale: A fixed format lets the owner scan and answer quickly.
+    source: docs/04-procedure.md §6
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: MET-006
+    title: Structure of STATUS.md
+    statement: "STATUS.md shall hold: Now (path, active element, branch, step, active styles, waiting
+      for), Next action, Read for this step, Open decisions and Log; only one element is active at a
+      time."
+    rationale: A predictable file is cheap to read at the start of every chat.
+    source: STATUS.md; docs/04-procedure.md
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 2
+        commit: 91bb7ee
+        change: added "Next action" and "Read for this step"
+  - id: MET-007
+    title: Every element has a spec from the template
+    statement: "Every card and panel element shall have a spec docs/specs/<card>.md written from
+      docs/specs/_template.md: styles of the card (all, or exclusive with a reason), domains,
+      configuration, states, view-model, compositions per style, frame and backdrop, actions, edge
+      cases, accessibility and texts, gates."
+    rationale: The spec is what the owner approves at G1 and what mockups, logic and tests follow.
+    source: docs/specs/_template.md; CLAUDE.md §10
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 1
+        commit: 2cfc3fa
+        change: styles of the card declared in the spec
+      - pr: 4
+        commit: bee24bb
+        change: frame and backdrop section; background row
+  - id: MET-008
+    title: Definition of Done of a card
+    statement: A card shall be considered done only when every item of the Definition of Done in
+      CLAUDE.md §10 is met.
+    rationale: One list that says when a card is really finished.
+    source: CLAUDE.md §10
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 1
+        commit: 2cfc3fa
+        change: styles of the card in catalog.json and the spec; compositions for every style of the card
+      - pr: 1
+        commit: b8a671a
+        change: HA test in both hosts
+      - pr: 1
+        commit: d54467f
+        change: texts in the five languages
+      - pr: 4
+        commit: bee24bb
+        change: "frame: none and background readability items"
+      - pr: 5
+        commit: eb10229
+        change: "requirements item: IDs approved at G1, tests name IDs, PR lists IDs, trace green"
+  - id: MET-009
+    title: Reading list for the next step is written at every step close
+    statement: When Claude closes a step, it shall write the next step's reading list into STATUS.md
+      from the table in docs/04-procedure.md §1.
+    rationale: Each chat reads only what its step needs.
+    source: docs/04-procedure.md §1
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: 2
+      commit: 91bb7ee
+    history: []
+  - id: MET-010
+    title: "Path A, A.1: styles and Design Systems"
+    statement: "At A.1 Claude shall summarise the scheme and what a style's Design System must cover
+      (backdrop treatment and scrim included), agree with the owner how many styles to start with
+      and their names (material: values) and record them in STATUS.md; the owner shall create each
+      style's Design System from scratch in Claude Design."
+    rationale: Styles are defined from the owner's own Design Systems, not invented by Claude.
+    source: docs/04-procedure.md §2
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 3
+        commit: 4d91f6f
+        change: "styles restart from scratch: the owner creates every Design System"
+      - pr: 4
+        commit: bee24bb
+        change: A.1 covers backdrop treatment and scrim
+  - id: MET-011
+    title: "Path A, A.2: repository, core, hosts and fixtures"
+    statement: At A.2 Claude shall prepare the repository on branch setup (Vite + TypeScript + Lit,
+      single bundle, tests, mock-hass), the core, the readability fixtures test/fixtures/backdrop/
+      (bright, dark), both hosts (hosts/panel with an empty layout, hosts/lovelace with BaseCard)
+      and the nh integration; build and tests shall pass.
+    rationale: Everything later stands on this foundation.
+    source: docs/04-procedure.md §2
+    priority: must
+    verification: script
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 1
+        commit: b8a671a
+        change: core with conditions; both hosts; nh integration
+      - pr: 4
+        commit: bee24bb
+        change: backdrop resolver and readability fixtures
+  - id: MET-012
+    title: "Path A, A.3: HA setup, budgets and gate G-A"
+    statement: At A.3 Claude shall guide the owner to install the nh integration, the Lovelace test
+      dashboard and GlassHome and fix the bundle-size and image budgets; gate G-A shall pass only
+      when the NH panel appears in the sidebar with a test card, the same card works in the Lovelace
+      test dashboard, with two or more active styles both switch style with material:, and the
+      baseline benchmark is recorded in docs/benchmarks.md.
+    rationale: Proves both hosts work in real Home Assistant before any card is built.
+    source: docs/04-procedure.md §2
+    priority: must
+    verification: device-test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 1
+        commit: b8a671a
+        change: panel host, nh integration, GlassHome baseline
+      - pr: 3
+        commit: 4d91f6f
+        change: style switch only with two or more active styles
+      - pr: 4
+        commit: bee24bb
+        change: image budgets fixed at A.3
+  - id: MET-013
+    title: "Path A, A.4 and A.5: setup PR and start of Path B"
+    statement: Claude shall open the setup pull request (A.4), which the owner merges, and then start
+      Path B for each chosen style, one at a time (A.5).
+    rationale: "Path A closes like every other element: by a PR merged by the owner."
+    source: docs/04-procedure.md §2
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: MET-014
+    title: "Path B, B.1: language of the style and gate G-B1"
+    statement: At B.1 Claude shall read the style's Design System (or propose one) and summarise its
+      language; gate G-B1 shall pass when the owner approves it.
+    rationale: The style's language is agreed before tokens and parts are written.
+    source: docs/04-procedure.md §3
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: MET-015
+    title: "Path B, B.2 and B.3: tokens, parts, map and gate G-B2"
+    statement: At B.2 Claude shall fill in tokens.json and SOURCE.md; at B.3 it shall propose the
+      style's parts and the controls.json map (every control, every case, backdrop included) with
+      the style's backdrop-treatment and scrim; gate G-B2 shall pass when the owner approves the
+      map.
+    rationale: The map is the style's contract with every card.
+    source: docs/04-procedure.md §3
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 4
+        commit: bee24bb
+        change: backdrop control, treatment and scrim in the map
+  - id: MET-016
+    title: "Path B, B.4 and B.5: parts, theme and gate G-B3"
+    statement: "At B.4 Claude shall run build-tokens (tokens and HA theme), write parts.css, parts/ and
+      gallery.html and generate the gallery screenshots; at B.5 it shall show them light and dark
+      and give the owner theme.yaml to try; gate G-B3 shall pass when parts and theme are approved,
+      treatment and scrim are approved on the bright and dark fixtures, frame: none is approved on
+      the tile (readability test), and any blur proposed has been measured on the tablet."
+    rationale: The look, the theme and the image readability are approved on real output before any card
+      uses them.
+    source: docs/04-procedure.md §3
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 1
+        commit: 2baa91e
+        change: HA theme generated and tried at G-B3
+      - pr: 4
+        commit: bee24bb
+        change: "treatment, scrim, frame: none and blur measured at G-B3"
+  - id: MET-017
+    title: "Path B, B.6 and B.7: Design System alignment, style PR, closed cards"
+    statement: At B.6 Claude shall align the Design System (CSS, components, "Mapping to Lovelace"),
+      create the mockup canvas, write the style's showcase README and open the style/<style> pull
+      request; at B.7 it shall open Path C from C.2 for the new style for every card already closed.
+    rationale: A new style catches up with the cards that already exist.
+    source: docs/04-procedure.md §3
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: MET-018
+    title: Path C applies to every card and panel element in checklist order
+    statement: Path C shall apply to every card and every panel element, in the order of CHECKLIST.md
+      phase by phase (an exception only for a direct dependency and after asking); a panel element
+      follows the same steps with its files in src/panel/ and styles/<style>/panel/.
+    rationale: One procedure for everything that is built.
+    source: docs/04-procedure.md §4
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 1
+        commit: b8a671a
+        change: panel elements follow Path C
+  - id: MET-019
+    title: "Path C, C.1: spec and gate G1"
+    statement: At C.1 Claude shall write docs/specs/<card>.md from the template (the card's styles,
+      domains, configuration, states, view-model, whether it supports background, actions, edge
+      cases) and update catalog.json; gate G1 shall pass when the owner approves spec and styles.
+    rationale: Nothing is mocked up or coded before the spec is approved.
+    source: docs/04-procedure.md §4
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 1
+        commit: 2cfc3fa
+        change: card's styles and catalog.json
+      - pr: 4
+        commit: bee24bb
+        change: background support and what is drawn over the image
+  - id: MET-020
+    title: "Path C, C.2: mockups and gate G2"
+    statement: "At C.2 Claude shall mock up the card for every style of the card on the style's canvas,
+      in all states × S/M/L × light/dark × control cases, flagging every proposed exception, also
+      with frame: none and, for a card that supports background, with no image and with the bright
+      and dark fixtures; gate G2 shall pass when the owner approves the mockups per style."
+    rationale: "The mockup is the composition: it is approved before any code."
+    source: docs/04-procedure.md §4
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 4
+        commit: bee24bb
+        change: "frame: none and background fixtures in the mockups"
+  - id: MET-021
+    title: "Path C, C.3: new parts only when a mockup needs them"
+    statement: At C.3, only if an approved mockup needs new parts, Claude shall add them to the style
+      (controls.json, parts.css, parts/, gallery, Design System) and the script shall be green.
+    rationale: A style grows only by what an approved design needs.
+    source: docs/04-procedure.md §4
+    priority: must
+    verification: script
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: MET-022
+    title: "Path C, C.4: logic, texts, tests and gate G3"
+    statement: "At C.4 Claude shall write src/cards/<card>/logic.ts, the schema, the texts in the five
+      languages and the view-model tests on all states and cases (for background: schema errors,
+      status and no request outside the refresh rules, with fake timers); gate G3 shall pass when
+      the tests are green."
+    rationale: Logic is written after the design is fixed and is proven by tests.
+    source: docs/04-procedure.md §4
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 1
+        commit: d54467f
+        change: texts in the five languages
+      - pr: 4
+        commit: bee24bb
+        change: background tests with fake timers
+  - id: MET-023
+    title: "Path C, C.5: compositions, showcase and gate G4"
+    statement: "At C.5 Claude shall write styles/<style>/cards/<card>.ts for every style of the card,
+      faithful to the mockups, with visual tests and showcase/<card>.html; gate G4 shall pass when
+      the visual tests are green, there are no literal values, and readability is asserted with
+      frame: none and, where the card has a backdrop, on both fixtures."
+    rationale: Compositions are checked against the approved mockups and the skin rules.
+    source: docs/04-procedure.md §4
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 4
+        commit: bee24bb
+        change: "readability asserted with frame: none and on both fixtures"
+  - id: MET-024
+    title: "Path C, C.6: HA test on the wall tablet and gate G5"
+    statement: "At C.6 Claude shall check the performance budgets (image budgets included) on the wall
+      tablet with the owner and give the YAML config and the checks: states, sizes, light/dark,
+      every style of the card by changing material:, both hosts, phone and tablet, non-admin user;
+      gate G5 shall pass when the owner's test is passed."
+    rationale: Real devices and real Home Assistant are the final judge.
+    source: docs/04-procedure.md §4
+    priority: must
+    verification: device-test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 1
+        commit: b8a671a
+        change: both hosts and performance budgets
+      - pr: 4
+        commit: bee24bb
+        change: image budgets
+  - id: MET-025
+    title: "Path C, C.7: closing and pull request"
+    statement: At C.7 Claude shall run npm run check, generate the card's screenshots for every style,
+      add the rows in the showcases and the comparison, the example and the comparison dashboard
+      section, update CHECKLIST.md, STATUS.md and the changelog, and open the pull request with the
+      showcase; the owner shall merge it.
+    rationale: A card is closed by a reviewed, merged pull request.
+    source: docs/04-procedure.md §4
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: MET-026
+    title: "Path C, C.8: next card and second benchmark"
+    statement: After the merge Claude shall propose the next card; after the second card is closed it
+      shall propose the second GlassHome benchmark first.
+    rationale: Performance is compared with GlassHome early, while changes are cheap.
+    source: docs/04-procedure.md §4
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: b8a671a
+    history: []
+  - id: MET-027
+    title: A "no" at a gate sends the work back
+    statement: A "no" at a gate shall send the work back to the step the correction points to (layout to
+      C.2, behaviour to C.4, a part that does not hold up to C.3) and Claude shall note it in
+      STATUS.md.
+    rationale: Corrections are made where the defect was introduced.
+    source: docs/04-procedure.md §4
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: MET-028
+    title: One chat per path, style or card
+    statement: Path A shall use one chat, Path B one chat per style and Path C one chat per card; a new
+      chat shall be opened when the element changes or the chat gets long, after closing the step,
+      updating STATUS.md and committing.
+    rationale: Short chats stay accurate; STATUS.md carries the state across them.
+    source: docs/04-procedure.md §5
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: MET-029
+    title: No logic before G2, no compositions before G3
+    statement: Claude shall not write logic before G2 nor compositions before G3.
+    rationale: Design before code.
+    source: docs/04-procedure.md §7
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: MET-030
+    title: No exclusive card unless approved in the spec
+    statement: Claude shall not make a card exclusive to some styles unless the choice is in the
+      approved spec.
+    rationale: Exclusivity is a product decision, not an implementation shortcut.
+    source: docs/04-procedure.md §7
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: 2cfc3fa
+    history: []
+  - id: MET-031
+    title: No [x] before G5
+    statement: Claude shall not tick [x] in CHECKLIST.md before G5.
+    rationale: A tick means the real-device test passed.
+    source: docs/04-procedure.md §7
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: MET-032
+    title: Fix of a closed card
+    statement: 'A fix of a closed card shall be a new element "fix: …" with C.1 reduced to one line, and
+      C.2 shall be skipped only if the defect is not visual.'
+    rationale: Fixes stay small without bypassing the gates that matter.
+    source: docs/04-procedure.md §8
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: MET-033
+    title: Extending an exclusive card to another style
+    statement: Extending an exclusive card to another style shall be a new element on branch
+      card/<card>, running Path C from step C.2 for the new style and updating catalog.json.
+    rationale: The shared logic is reused; only mockup and composition are new.
+    source: docs/04-procedure.md §8
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: 2cfc3fa
+    history: []
+  - id: MET-034
+    title: Exclusivity is decided at C.1 and approved at G1
+    statement: A card shall be made exclusive to some styles only at step C.1, with the reason written
+      in the spec, and the choice shall be approved at G1.
+    rationale: The reason for exclusivity is on record.
+    source: CLAUDE.md §12.4; docs/04-procedure.md §8
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: 2cfc3fa
+    history: []
+  - id: MET-035
+    title: CHECKLIST.md is a template ticked only at gates
+    statement: CHECKLIST.md shall be a template where everything starts open and is ticked ([ ] to do,
+      [~] in progress, [x] done, — not applicable) only when gates are passed; a new style adds its
+      column in D, its table in E and its columns in F and H.
+    rationale: The checklist shows real progress.
+    source: CHECKLIST.md
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 3
+        commit: 4d91f6f
+        change: style columns cleared; added when styles are chosen at A.1
+  - id: MET-036
+    title: Requirements registry layout
+    statement: Every requirement shall be recorded in requirements/<AREA>.yaml, one file per area (MET,
+      GH, DOC, ARC, HST, LAY, PNL, STY, CTL, SEC, A11Y, I18N, PERF); a card's requirements shall be
+      recorded in requirements/cards/<card>.yaml with IDs CRD-<CARD>-NNN.
+    rationale: One place where every rule lives, small enough to read per step.
+    source: CLAUDE.md §16.1; docs/06-traceability.md
+    priority: must
+    verification: script
+    status: verified
+    introduced_in:
+      pr: 5
+      commit: eb10229
+    history: []
+  - id: MET-037
+    title: Fields of a requirement
+    statement: Every requirement shall have the fields id, title, statement (using "shall"), rationale,
+      source, priority (must or should), verification (test, script, inspection, device-test or
+      benchmark), status (proposed, approved, implemented, verified or retired), introduced_in (PR
+      number and commit) and history.
+    rationale: A uniform record makes the registry checkable by a script.
+    source: CLAUDE.md §16.2; docs/06-traceability.md
+    priority: must
+    verification: script
+    status: verified
+    introduced_in:
+      pr: 5
+      commit: eb10229
+    history: []
+  - id: MET-038
+    title: IDs are stable, never renumbered or reused
+    statement: Requirement IDs shall have the form AREA-NNN, be stable, never be renumbered or reused,
+      and a retired requirement shall stay in the registry with status retired.
+    rationale: Tags in docs, code, tests and commits stay valid forever.
+    source: CLAUDE.md §16.3; docs/06-traceability.md
+    priority: must
+    verification: script
+    status: verified
+    introduced_in:
+      pr: 5
+      commit: eb10229
+    history: []
+  - id: MET-039
+    title: Inline tags on every rule in CLAUDE.md and docs/
+    statement: Every rule in CLAUDE.md and in docs/ shall carry an inline tag [AREA-NNN] naming its
+      requirement(s); specs shall define their own IDs (CRD-<CARD>-NNN).
+    rationale: A reader of a rule sees which requirement it is and can find its evidence.
+    source: CLAUDE.md §16.4; docs/06-traceability.md
+    priority: must
+    verification: script
+    status: implemented
+    introduced_in:
+      pr: 5
+      commit: eb10229
+    history: []
+  - id: MET-040
+    title: Requirement tags in code and tests
+    statement: 'Code shall name the requirement it implements with a comment (// @req ID, /* @req ID */
+      in CSS, # @req ID in Python and YAML, an "@req" key in JSON) and a test shall carry the ID in
+      its name ("[ID] …").'
+    rationale: Evidence is found by searching for the ID.
+    source: CLAUDE.md §16.5; docs/06-traceability.md
+    priority: must
+    verification: script
+    status: implemented
+    introduced_in:
+      pr: 5
+      commit: eb10229
+    history: []
+  - id: MET-041
+    title: Commit trailer Refs
+    statement: 'Every commit shall end with the trailer "Refs: ID, ID" naming the requirements it touches.'
+    rationale: History can be searched by requirement.
+    source: CLAUDE.md §16.6; docs/05-github.md
+    priority: must
+    verification: script
+    status: verified
+    introduced_in:
+      pr: 5
+      commit: eb10229
+    history: []
+  - id: MET-042
+    title: Pull request template with a Requirements table
+    statement: Every pull request shall use .github/pull_request_template.md, whose Requirements table
+      lists each requirement ID touched with the change and its evidence (ID | change | evidence).
+    rationale: The reviewer sees what each PR changes in terms of requirements.
+    source: CLAUDE.md §16.7; docs/05-github.md
+    priority: must
+    verification: script
+    status: implemented
+    introduced_in:
+      pr: 5
+      commit: eb10229
+    history: []
+  - id: MET-043
+    title: Trace script and generated traceability matrix
+    statement: scripts/trace.mjs shall generate docs/traceability.md (requirement to docs to code to
+      tests to commits and PRs) and shall fail on unknown IDs, duplicate IDs, retired IDs in code
+      and must requirements marked implemented or verified without evidence; it shall be part of npm
+      run check.
+    rationale: Traceability that is not checked decays.
+    source: CLAUDE.md §16.8; docs/06-traceability.md
+    priority: must
+    verification: script
+    status: verified
+    introduced_in:
+      pr: 5
+      commit: eb10229
+    history: []
+  - id: MET-044
+    title: GitHub Action on pull requests
+    statement: A GitHub Action shall run npm run check and the trace on every pull request and shall
+      fail unless the pull request description lists valid requirement IDs.
+    rationale: The rules are enforced by the repository, not by memory.
+    source: CLAUDE.md §16.9; docs/05-github.md
+    priority: must
+    verification: script
+    status: implemented
+    introduced_in:
+      pr: 5
+      commit: eb10229
+    history: []
+  - id: MET-045
+    title: C.1 defines the card's requirements, G1 approves them by ID
+    statement: At C.1 Claude shall define the card's requirements in requirements/cards/<card>.yaml and
+      the owner shall approve them by ID at G1.
+    rationale: The owner approves exactly what will be built and tested.
+    source: CLAUDE.md §16.10; docs/04-procedure.md §4
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: 5
+      commit: eb10229
+    history: []
+  - id: MET-046
+    title: C.4 and C.5 tests name requirement IDs
+    statement: At C.4 and C.5 the tests shall name the requirement IDs they verify, with the ID in the
+      test name.
+    rationale: A green test is evidence for specific requirements.
+    source: CLAUDE.md §16.11; docs/04-procedure.md §4
+    priority: must
+    verification: script
+    status: approved
+    introduced_in:
+      pr: 5
+      commit: eb10229
+    history: []
+  - id: MET-047
+    title: C.7 pull request lists every ID touched with evidence
+    statement: At C.7 the pull request shall list every requirement ID touched with its evidence, and
+      the trace shall be green.
+    rationale: Closing a card is provable.
+    source: CLAUDE.md §16.12; docs/04-procedure.md §4
+    priority: must
+    verification: script
+    status: approved
+    introduced_in:
+      pr: 5
+      commit: eb10229
+    history: []
+  - id: MET-048
+    title: Method changes edit requirements the same way
+    statement: "A method change shall add or edit requirements the same way as any other change:
+      registry, inline tags, trace green."
+    rationale: The rules stay in step with the registry.
+    source: CLAUDE.md §16.13; docs/04-procedure.md §1
+    priority: must
+    verification: script
+    status: approved
+    introduced_in:
+      pr: 5
+      commit: eb10229
+    history: []
+  - id: MET-049
+    title: STATUS.md lists only the relevant registry files
+    statement: The "Read for this step" list in STATUS.md shall name only the registry files the step
+      needs (requirements/<AREA>.yaml and requirements/cards/<card>.yaml).
+    rationale: Reading the whole registry at every chat start would defeat the lean start.
+    source: CLAUDE.md §16.13; docs/04-procedure.md §1
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: 5
+      commit: eb10229
+    history: []
+  - id: MET-050
+    title: Requirement lifecycle
+    statement: A requirement shall move from proposed to approved (the owner agrees), implemented (code
+      carries @req evidence) and verified (its verification ran green or its evidence is recorded);
+      a rule that no longer applies shall become retired and shall never be deleted.
+    rationale: Status tells at a glance how far each rule is from being true.
+    source: docs/06-traceability.md
+    priority: must
+    verification: script
+    status: implemented
+    introduced_in:
+      pr: 5
+      commit: eb10229
+    history: []

@@ -7,9 +7,11 @@
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
     "screenshots": "node scripts/screenshots.mjs",
-    "check": "node scripts/build-tokens.mjs && node scripts/screenshots.mjs"
+    "trace": "node scripts/trace.mjs",
+    "check": "node scripts/build-tokens.mjs && node scripts/screenshots.mjs && node scripts/trace.mjs"
   },
   "devDependencies": {
-    "playwright-core": "^1.65.2"
+    "playwright-core": "^1.65.2",
+    "yaml": "^2.9.1"
   }
 }

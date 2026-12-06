@@ -1,0 +1,190 @@
+area: CTL
+title: Semantic controls and the control-to-part map
+requirements:
+  - id: CTL-001
+    title: View-model is made of vocabulary controls
+    statement: Every card's view-model shall be made of controls from controls/vocabulary.json; logic
+      shall say what is controlled, never how it is drawn.
+    rationale: Logic and drawing are independent.
+    source: CLAUDE.md §3.1
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: CTL-002
+    title: Controls expose all vocabulary fields
+    statement: Every control shall expose all the fields of the vocabulary (range, steps, labels,
+      options), so every style has what it needs for any representation.
+    rationale: A style can choose any part for a control.
+    source: CLAUDE.md §3.2
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: CTL-003
+    title: Style declares parts and the control-to-part map
+    statement: Every style shall declare its parts and the control-to-part map in
+      styles/<style>/controls.json.
+    rationale: Each style has its own vocabulary of parts.
+    source: CLAUDE.md §3.3
+    priority: must
+    verification: script
+    status: implemented
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: CTL-004
+    title: Completeness of the map
+    statement: Every style shall map every control and every one of its cases to a declared part, and
+      build-tokens shall fail when one is missing or points to an undeclared part.
+    rationale: No control is ever unrenderable.
+    source: CLAUDE.md §3.4
+    priority: must
+    verification: script
+    status: implemented
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: CTL-005
+    title: The map is a default; exceptions are in the spec
+    statement: The control-to-part map shall be the style's default, and a composition may use another
+      part of the same style for a control only if the choice is written in the card's spec.
+    rationale: Exceptions are visible and reviewed.
+    source: CLAUDE.md §3.5
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: CTL-006
+    title: A new control comes with its mapping in every style
+    statement: A new control shall enter the vocabulary only together with its mapping in every style.
+    rationale: The vocabulary never gets ahead of the styles.
+    source: CLAUDE.md §3.6
+    priority: must
+    verification: script
+    status: implemented
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: CTL-007
+    title: A new part goes in controls.json, parts.css and the Design System together
+    statement: A new part of a style shall be added to controls.json, parts.css and the Design System in
+      the same change.
+    rationale: No part exists in only one of its three homes.
+    source: CLAUDE.md §3.6
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: CTL-008
+    title: Cases a part cannot handle are covered by another case
+    statement: A case that a part cannot handle (for example 100 speeds with keys) shall be covered by
+      the map with another case, not left to chance.
+    rationale: Extreme cases are designed, not discovered.
+    source: docs/02-styles.md §2
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: CTL-009
+    title: Vocabulary of controls
+    statement: controls/vocabulary.json shall define the controls toggle, state, reading, level,
+      setpoint, mode-select, action, duration, color, trend, summary, events, transport,
+      media-frame, backdrop and keypad with their fields and cases.
+    rationale: The shared language between logic and styles.
+    source: docs/01-architecture.md; controls/vocabulary.json
+    priority: must
+    verification: inspection
+    status: implemented
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history:
+      - pr: 4
+        commit: bee24bb
+        change: backdrop
+  - id: CTL-010
+    title: Case rules of level and mode-select
+    statement: A level shall be continuous when steps are absent, discrete-few when steps.length is at
+      most 6 and discrete-many when it is more than 6; a mode-select shall be few when
+      options.length is at most 6 and many when it is more than 6.
+    rationale: Styles pick parts by case.
+    source: controls/vocabulary.json; docs/01-architecture.md
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: CTL-011
+    title: Common control fields available, pending, confirm
+    statement: Every control shall carry available, pending and confirm (none, tap, hold or pin), the
+      last being set by logic for sensitive domains and honoured by the part.
+    rationale: Unavailable, pending and confirmation are handled uniformly.
+    source: controls/vocabulary.json
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: CTL-012
+    title: Backdrop control
+    statement: The backdrop control shall carry src, source (image, entity or area), focus, refresh,
+      status (loading, ready or missing) and label, and shall not be the card's subject (unlike
+      media-frame).
+    rationale: A content image behind or beside a card or view.
+    source: controls/vocabulary.json; CLAUDE.md §15
+    priority: must
+    verification: inspection
+    status: implemented
+    introduced_in:
+      pr: 4
+      commit: bee24bb
+    history: []
+  - id: CTL-013
+    title: part(kind, control) picks the part from the map
+    statement: part(kind, control) shall pick the part from the style's map by control and case, and a
+      composition shall call a part directly only for an exception written in the spec.
+    rationale: Compositions follow the map.
+    source: docs/02-styles.md §3
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []
+  - id: CTL-014
+    title: Control types and builders in src/controls
+    statement: src/controls shall provide for every control a TypeScript type and a builder helper
+      derived from the vocabulary, with the case computation.
+    rationale: Logic builds controls in one consistent way.
+    source: docs/01-architecture.md; CHECKLIST.md §C
+    priority: should
+    verification: test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: e6ade22
+    history: []

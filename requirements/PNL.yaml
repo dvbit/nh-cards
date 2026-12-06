@@ -1,0 +1,85 @@
+area: PNL
+title: Panel elements and panel layout file
+requirements:
+  - id: PNL-001
+    title: Panel elements follow the three layers
+    statement: "Panel elements (navigation, header and status bar, views, room grid, sheets, wall-tablet
+      mode) shall follow the three layers like cards: logic in src/panel/, one composition per style
+      in styles/<style>/panel/ and skin from the style's tokens, developed with Path C."
+    rationale: The panel is styled like the cards.
+    source: CLAUDE.md §13.3
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: b8a671a
+    history: []
+  - id: PNL-002
+    title: The panel layout is configuration, not code
+    statement: The panel's layout shall be configuration in nh-layout.yaml, describing views (home,
+      rooms from HA areas and floors, security, energy), slots with cards and sizes, view
+      backgrounds and conditions; YAML first, a UI editor later.
+    rationale: Users change the layout without code.
+    source: CLAUDE.md §13.4
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: b8a671a
+    history:
+      - pr: 4
+        commit: bee24bb
+        change: view backgrounds
+  - id: PNL-003
+    title: Room views default to the area's picture
+    statement: "Room views shall default to the HA area's picture as their background; background: false
+      shall turn it off and an explicit background shall replace it."
+    rationale: Rooms look right with no configuration.
+    source: CLAUDE.md §13.4
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: 4
+      commit: bee24bb
+    history: []
+  - id: PNL-004
+    title: Area without picture shows plain ground
+    statement: A room view whose area has no picture shall show its plain ground.
+    rationale: No broken image, no placeholder.
+    source: docs/01-architecture.md §Layout
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: 4
+      commit: bee24bb
+    history: []
+  - id: PNL-005
+    title: A view's background is drawn through the backdrop control
+    statement: A view's background shall resolve to the backdrop control of the view and the style's
+      panel/ composition shall draw it with the style's treatment.
+    rationale: Same mechanism as on cards.
+    source: docs/01-architecture.md §Layout
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: 4
+      commit: bee24bb
+    history: []
+  - id: PNL-006
+    title: Rooms generated from HA areas and floors
+    statement: "A layout view with source: areas shall generate one view per Home Assistant area,
+      grouped by floor."
+    rationale: Rooms follow the HA setup.
+    source: docs/01-architecture.md §Layout
+    priority: should
+    verification: test
+    status: approved
+    introduced_in:
+      pr: 1
+      commit: b8a671a
+    history: []
