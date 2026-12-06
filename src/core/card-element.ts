@@ -1,4 +1,4 @@
-// @req ARC-008, ARC-010, ARC-011, ARC-012, ARC-017, STY-037, PERF-006
+// @req ARC-008, ARC-010, ARC-011, ARC-012, ARC-017, STY-037, STY-043, PERF-006
 // The card element nh-<card>: config, validation, watched()/shouldUpdate, common states, error isolation.
 // It calls the card's logic → view-model → the composition of the active style. Never a silent fallback to another style.
 import { LitElement, css, html, nothing, unsafeCSS, type CSSResultGroup, type PropertyValues, type TemplateResult } from "lit";
@@ -6,6 +6,7 @@ import catalog from "../../catalog.json";
 import { runAction, type Gesture } from "./actions";
 import { resolveBackdrop } from "./backdrop";
 import { cardTag, define } from "./define";
+import { ensureFonts } from "./fonts";
 import { languageOf, translatorFor } from "./i18n";
 import { validate, type Schema } from "./schema";
 import { getStyle, modeOf, resolveMaterial, type AnyComposition, type CompositionContext } from "./style";
@@ -129,6 +130,17 @@ export class NhCardElement<C extends CommonConfig = CommonConfig, VM extends Vie
       // error isolation: an exception in one card never breaks the others
       return fail({ kind: "render", params: { message: e instanceof Error ? e.message : String(e) } });
     }
+  }
+
+  private fontKey?: string;
+
+  /** Adds the style's (or the owner's) Google Fonts stylesheet once, after the first render and when the style or theme changes (STY-043). */
+  protected updated(changed: PropertyValues): void {
+    super.updated(changed);
+    const key = `${this._config?.material}|${this.layoutMaterial}|${this.hass?.themes?.theme}`;
+    if (key === this.fontKey || !this._config) return;
+    this.fontKey = key;
+    ensureFonts(this);
   }
 
   private errorKey(kind: Failure["kind"]): string {

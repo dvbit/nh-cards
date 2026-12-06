@@ -75,6 +75,7 @@ For every control: TypeScript type, builder helper, case computation, tests. [CT
 |---|---|
 | B.1 Language summarised and approved (G-B1) | [x] |
 | B.2 `tokens.json` + `SOURCE.md` | [x] |
+| B.2b Font loader: `src/core/fonts.ts`, `-custom` overrides, layout `font:`, tests [STY-043, STY-044] | [x] |
 | B.3 Parts and `controls.json` map approved (G-B2) | [ ] |
 | B.4 `build-tokens` green, `parts.css`, `parts/`, `gallery.html` | [ ] |
 | B.4 HA theme `theme.yaml` generated (incl. `ha-card-border-width`) | [ ] |

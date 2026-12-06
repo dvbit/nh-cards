@@ -71,6 +71,27 @@ For development only, `dev_url: http://<your-pc-ip>:5173/hosts/entry.ts` loads t
 
 The NH panel appears in the sidebar, and the cards are available as `custom:nh-<name>` on any dashboard, with no Lovelace resource to add by hand.
 
+## Fonts
+Neumorphic uses Space Mono and JetBrains Mono, loaded from Google Fonts with `display=swap` (text shows in a system monospace font at once and never waits). You can change or switch off the fonts:
+
+```yaml
+# nh-layout.yaml (panel)
+font:
+  sans: Inter
+  mono: Fira Code
+  google: [Inter:wght@400;700, Fira Code]
+# font: system        # no request to Google, the style's own stack
+```
+
+```yaml
+# an HA theme (Lovelace cards and the panel)
+my-theme:
+  nh-font-sans-custom: '"Inter", sans-serif'
+  nh-font-google-custom: "family=Inter:wght@400;700"   # "none" = no external request
+```
+
+Order: HA theme, then the panel layout, then the style default.
+
 ## Commands
 
 ```bash

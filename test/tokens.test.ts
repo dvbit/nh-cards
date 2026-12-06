@@ -32,11 +32,14 @@ describe("token contract", () => {
     });
   }
 
-  it("[STY-041] font.google is exposed as --nh-font-google only when the style sets it", () => {
+  it("[STY-041] [STY-044] fonts are exposed with a -custom override, and font.google is `none` when the style sets none", () => {
     for (const style of styles) {
       const tokens = JSON.parse(readFileSync(join(root, "styles", style, "tokens.json"), "utf8"));
       const css = readFileSync(join(root, "styles", style, "tokens.css"), "utf8");
-      expect(css.includes("--nh-font-google:")).toBe(Boolean(tokens.font.google?.trim()));
+      expect(css).toContain("--nh-font-sans: var(--nh-font-sans-custom, ");
+      expect(css).toContain("--nh-font-mono: var(--nh-font-mono-custom, ");
+      const google = tokens.font.google?.trim() ? JSON.stringify(tokens.font.google) : "none";
+      expect(css).toContain(`--nh-font-google: var(--nh-font-google-custom, ${google});`);
     }
   });
 });

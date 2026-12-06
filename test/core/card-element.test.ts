@@ -160,4 +160,19 @@ describe("card element", () => {
     expect(seen.act!()).toBe("fired");
     expect(events).toHaveLength(1);
   });
+  it("[STY-043] after rendering, the card adds the Google Fonts stylesheet once, and again only when the theme changes", async () => {
+    document.head.querySelectorAll("link[data-nh-fonts]").forEach((l) => l.remove());
+    const { el } = setup();
+    el.style.setProperty("--nh-font-google", '"family=Inter"');
+    const hass = await show(el, { entity: "light.a" });
+    const links = () => document.head.querySelectorAll("link[data-nh-fonts]").length;
+    expect(links()).toBe(1);
+    el.hass = { ...hass, states: { ...hass.states, "light.a": entity("light.a", "off") } };
+    await el.updateComplete;
+    expect(links()).toBe(1);
+    el.style.setProperty("--nh-font-google", '"family=Roboto"');
+    el.hass = { ...hass, themes: { ...hass.themes, theme: "other" } } as typeof hass;
+    await el.updateComplete;
+    expect(links()).toBe(2);
+  });
 });

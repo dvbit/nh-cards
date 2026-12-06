@@ -10,19 +10,20 @@ At the start of a chat, read this file first, then only what "Read for this step
 | Path | B — Style setup (Neumorphic) |
 | Active element | style `neumorphic` |
 | Branch | `style/neumorphic` (from `main` at `d3bf1ed`) |
-| Step | B.2 done (owner ok on the whole table, 2026-12-06); next: B.2b font loader, then B.3 |
+| Step | B.2b done; next: B.3 (parts and `controls.json` map, G-B2) — proposal not started |
 | Active styles | `neumorphic` (`material: neumorphic`) — Design System "Neumorphism club": https://claude.ai/artifact/WaPSrkYDvZuPL5HkCYD6dD [MET-010] |
-| Waiting for | nothing: B.2b was approved with B.2; B.3 needs the owner's approval of the parts (G-B2) |
+| Waiting for | nothing: next I propose B.3 and wait for the owner's ok before writing |
 
 ## Next action
-B.2b — font loader (own commit): `src/core/fonts.ts` adds one stylesheet `<link>` with the style's `--nh-font-google` query and `display=swap` to the page head (once, idempotent); order: HA theme variable `nh-font-sans` / `nh-font-mono`, then `font:` in `nh-layout.yaml` and in the card config (`sans`, `mono`, `google`, or `font: system` for no external request), then the style default; tests with fake DOM; docs and requirements (STY-043…). Then **B.3** — propose the style's parts and the `controls.json` map for all 16 controls and every case (backdrop included), with `backdrop-treatment: framed` and the `scrim` already in the tokens (G-B2). **Note:** until `controls.json` and `parts.css` exist (B.3, B.4) the full `node scripts/build-tokens.mjs` (and so `npm run check`) fails for `neumorphic` with "controls.json missing"; this is expected on this branch (no pull request yet); use `--tokens-only` meanwhile. [MET-015, STY-041, STY-042]
+**B.3** — propose the style's **parts** and the `controls.json` map: every one of the 16 controls and every case of `controls/vocabulary.json` (backdrop included), with the style's `backdrop-treatment: framed` and the `scrim` already in the tokens. The Design System's components are examples, not the final parts. For each part: what it draws, which controls and cases it serves, what it does at 44 px, in the five states and with `frame: none`. Gate **G-B2** (owner approves the map). Writes nothing before the owner's ok. **Note:** until `controls.json` and `parts.css` exist (B.3, B.4) the full `node scripts/build-tokens.mjs` (and so `npm run check`) fails for `neumorphic` with "controls.json missing"; expected on this branch (no pull request yet); use `--tokens-only` meanwhile. [MET-015, CTL-003, CTL-004, STY-031]
 
 ## Read for this step [MET-009, MET-049]
-- `docs/04-procedure.md` § 3 (Path B)
-- `docs/02-styles.md` § 1 (token contract), § 4 (new style), § 6 (frame)
-- `tokens/contract.json`, `tokens/ha-theme-map.json`, `styles/_template/`
-- `requirements/STY.yaml` (STY-001 to STY-007, STY-025 to STY-027)
-- the Design System "Neumorphism club": `project/tokens.json`, `project/README.md`
+- `docs/04-procedure.md` § 3 (Path B, B.3)
+- `docs/02-styles.md` § 2 (parts and control map), § 5 (backdrops), § 6 (frame)
+- `controls/vocabulary.json`, `styles/_template/controls.json`
+- `styles/neumorphic/tokens.json`, `styles/neumorphic/SOURCE.md`
+- `requirements/CTL.yaml` (CTL-003 to CTL-008, CTL-012)
+- the Design System "Neumorphism club" (components are examples)
 
 ## Open decisions
 
@@ -38,6 +39,7 @@ B.2b — font loader (own commit): `src/core/fonts.ts` adds one stylesheet `<lin
 |---|---|---|---|
 | 2026-12-06 | setup | A.3 / G-A | **G-A passed (owner ok):** NH panel in the sidebar and `custom:nh-dev-test` in the Lovelace test dashboard, both on HA 2026.12.0 (installed from the Marketplace); with one style the `material:` switch check does not apply; the GlassHome baseline is deferred to the first card's C.6 (PR #7); budgets fixed (100 kB gzip, 1280 px, 10 s) [MET-012, PERF-007, PERF-019, PERF-011] |
 | 2026-12-06 | setup | A.3 step 3 | Lovelace test dashboard `NH test` with two `custom:nh-dev-test` cards (a real light and an unknown entity): both render the explicit "no style available" state, the generated editor opens, no "custom element doesn't exist" error (owner screenshot); README install section now has the full `nh:` block [HST-002, HST-004, HST-008] |
+| 2026-12-07 | style/neumorphic | B.2b | font loader: `src/core/fonts.ts` (one `<link>` per query, `display=swap`, only `family=…` queries), `-custom` overrides in `tokens.css`, layout `font:` and HA theme keys, `font: system` opt-out, hooked in `nh-card` and `nh-panel`; tests; README Fonts section [STY-041, STY-043, STY-044] |
 | 2026-12-07 | style/neumorphic | B.2 | `styles/neumorphic/tokens.json` + `SOURCE.md` (owner ok on the whole table); contract extended: `font.mono`, optional `font.google`, `elevation.on` (STY-041, STY-042); `build-tokens --tokens-only`; `tokens.css` and `theme.yaml` generated; contrast of the colour pairs checked (AA in light and dark); `test/tokens.test.ts` [MET-015, STY-001, STY-025, STY-041, STY-042] |
 | 2026-12-06 | style/neumorphic | B.1 | Design System "Neumorphism club" read and its language summarised; **G-B1 passed (owner ok)**; its components are examples, not the final parts; 44 px hit areas, `framed` backdrops, states from the Design System's own looks, Google Fonts allowed and user-selectable [MET-014] |
 | 2026-12-06 | method/defer-benchmark | method change | owner deferred the GlassHome baseline benchmark: it moves from G-A to the first card's HA test (C.6); the second run after two cards is unchanged; PERF-012 stays; CLAUDE.md §14.3, PERF-011 (+ history), docs/04-procedure.md (A.3 row, C.6 row), docs/benchmarks.md, CHECKLIST A3b/A3d [PERF-011, PERF-012, MET-012] |

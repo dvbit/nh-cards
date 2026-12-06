@@ -93,14 +93,16 @@ function css(t) {
       } else if (spec.fields) {
         for (const f of spec.fields) common.push(`  ${varName(group, key, f)}: ${v[f]};`);
       } else {
-        common.push(`  ${varName(group, key)}: ${v};`);
+        // @req STY-044
+        // Fonts take a `-custom` override (HA theme variable or panel layout) before the style's own value.
+        common.push(group === "font" ? `  ${varName(group, key)}: var(${varName(group, key)}-custom, ${v});` : `  ${varName(group, key)}: ${v};`);
       }
     }
-    // @req STY-041
-    // Optional keys (font.google): emitted only when set, as a quoted string the font loader reads.
+    // @req STY-041, STY-044
+    // Optional keys (font.google): always exposed, `none` when the style sets none, so an override can still ask for a font.
     for (const key of spec.optional ?? []) {
       const v = t[group][key];
-      if (typeof v === "string" && v.trim()) common.push(`  ${varName(group, key)}: ${JSON.stringify(v)};`);
+      common.push(`  ${varName(group, key)}: var(${varName(group, key)}-custom, ${typeof v === "string" && v.trim() ? JSON.stringify(v) : "none"});`);
     }
   }
   return [

@@ -589,3 +589,31 @@ requirements:
       pr: null
       commit: null
     history: []
+  - id: STY-043
+    title: Font loader
+    statement: The font loader shall add at most one Google Fonts stylesheet link per distinct query to the page,
+      with display=swap, only for a family=... query and never for none, so text is shown in the fallback
+      at once and never waits for a font; it shall not use timers or polling.
+    rationale: Fonts may come from Google, but never delay a card or load arbitrary URLs.
+    source: src/core/fonts.ts; docs/02-styles.md §1
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: null
+    history: []
+  - id: STY-044
+    title: Choosing and changing fonts
+    statement: The owner shall be able to replace a style's fonts through the HA theme keys nh-font-sans-custom,
+      nh-font-mono-custom and nh-font-google-custom or through font in nh-layout.yaml, in the order HA theme,
+      panel layout, style default, and to switch off external font requests with font system.
+    rationale: The owner wants to choose and change the fonts, and EU users may not want requests to Google.
+    source: docs/02-styles.md §1; docs/01-architecture.md; owner decision at B.2 (2026-12-06)
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: null
+    history: []

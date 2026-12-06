@@ -1,10 +1,11 @@
-// @req HST-001, HST-004, LAY-002, LAY-006, LAY-007, PNL-001, SEC-005
+// @req HST-001, HST-004, LAY-002, LAY-006, LAY-007, PNL-001, SEC-005, STY-044
 // nh-panel: the full-screen app registered in the HA sidebar by custom_components/nh. It receives hass, panel and narrow from HA,
 // reads the layout, evaluates visibility conditions and mounts views and cards. No chrome of its own yet: the panel elements
 // (navigation, header, views) are developed with Path C, one composition per style (H1–H5).
 import { LitElement, css, html, nothing } from "lit";
 import { html as shtml, unsafeStatic } from "lit/static-html.js";
 import { visible, type Condition } from "../../src/core/conditions";
+import { applyFontVars, type FontSetting } from "../../src/core/fonts";
 import { translatorFor } from "../../src/core/i18n";
 import type { BackgroundConfig, Hass } from "../../src/core/types";
 
@@ -25,6 +26,8 @@ export interface View {
 
 export interface Layout {
   material?: string;
+  /** `system` (no external font request) or { sans, mono, google }: replaces the style's fonts (STY-044) */
+  font?: FontSetting;
   views?: View[];
 }
 
@@ -52,6 +55,11 @@ export class NhPanel extends LitElement {
     nav { display: flex; gap: var(--nh-space-4, 8px); padding: var(--nh-space-4, 8px); flex-wrap: wrap; }
     .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--nh-space-6, 16px); padding: var(--nh-space-6, 16px); }
   `;
+
+  protected willUpdate(): void {
+    const error = applyFontVars(this, this.layout.font);
+    if (error) console.warn(`[nh] layout font ignored: ${error}`);
+  }
 
   private get layout(): Layout {
     return this.panel?.config?.layout ?? {};

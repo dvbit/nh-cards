@@ -302,7 +302,7 @@ var v = class extends HTMLElement {
 };
 v.elementStyles = [], v.shadowRootOptions = { mode: "open" }, v[m("elementProperties")] = /* @__PURE__ */ new Map(), v[m("finalized")] = /* @__PURE__ */ new Map(), ue?.({ ReactiveElement: v }), (p.reactiveElementVersions ??= []).push("2.1.2");
 // node_modules/lit-html/lit-html.js
-var y = globalThis, b = (e) => e, x = y.trustedTypes, de = x ? x.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, fe = "$lit$", S = `lit$${Math.random().toFixed(9).slice(2)}$`, pe = "?" + S, me = `<${pe}>`, C = document, w = () => C.createComment(""), T = (e) => e === null || typeof e != "object" && typeof e != "function", E = Array.isArray, he = (e) => E(e) || typeof e?.[Symbol.iterator] == "function", D = "[ 	\n\f\r]", O = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, ge = /-->/g, k = />/g, A = RegExp(`>|${D}(?:([^\\s"'>=/]+)(${D}*=${D}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), j = /'/g, M = /"/g, N = /^(?:script|style|textarea|title)$/i, P = ((e) => (t, ...n) => ({
+var y = globalThis, b = (e) => e, x = y.trustedTypes, de = x ? x.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, fe = "$lit$", S = `lit$${Math.random().toFixed(9).slice(2)}$`, pe = "?" + S, me = `<${pe}>`, C = document, w = () => C.createComment(""), T = (e) => e === null || typeof e != "object" && typeof e != "function", E = Array.isArray, he = (e) => E(e) || typeof e?.[Symbol.iterator] == "function", D = "[ 	\n\f\r]", O = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, k = /-->/g, A = />/g, j = RegExp(`>|${D}(?:([^\\s"'>=/]+)(${D}*=${D}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), M = /'/g, ge = /"/g, N = /^(?:script|style|textarea|title)$/i, P = ((e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
 	values: n
@@ -315,8 +315,8 @@ var _e = (e, t) => {
 	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = O;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
-		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === O ? c[1] === "!--" ? o = ge : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = A) : (N.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = A) : o = k : o === A ? c[0] === ">" ? (o = i ?? O, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? A : c[3] === "\"" ? M : j) : o === M || o === j ? o = A : o === ge || o === k ? o = O : (o = A, i = void 0);
-		let d = o === A && e[t + 1].startsWith("/>") ? " " : "";
+		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === O ? c[1] === "!--" ? o = k : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = j) : (N.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = j) : o = A : o === j ? c[0] === ">" ? (o = i ?? O, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? j : c[3] === "\"" ? ge : M) : o === ge || o === M ? o = j : o === k || o === A ? o = O : (o = j, i = void 0);
+		let d = o === j && e[t + 1].startsWith("/>") ? " " : "";
 		a += o === O ? n + me : l >= 0 ? (r.push(s), n.slice(0, l) + fe + n.slice(l) + S + d) : n + S + (l === -2 ? t : d);
 	}
 	return [z(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
@@ -697,7 +697,68 @@ function Pe(e, t, n, r = {}) {
 function K(e, t) {
 	return !customElements.get(e) && (customElements.define(e, t), !0);
 }
-var Fe = (e) => `nh-${e}`, Ie = {
+var Fe = (e) => `nh-${e}`, Ie = "https://fonts.googleapis.com/css2", Le = /^family=[A-Za-z0-9+:;@.,=&-]+$/, Re = 600, ze = (e) => e.trim().replace(/^(["'])(.*)\1$/, "$2").trim();
+function Be(e) {
+	let t = ze(e ?? "");
+	if (!(!t || t.toLowerCase() === "none" || t.length > Re || !Le.test(t))) return `${Ie}?${t}${/(^|&)display=/.test(t) ? "" : "&display=swap"}`;
+}
+function Ve(e) {
+	return (Array.isArray(e) ? e : [e]).map((e) => e.trim()).filter(Boolean).map((e) => e.startsWith("family=") ? e : `family=${e.replace(/\s+/g, "+")}`).join("&");
+}
+function He(e, t) {
+	let n = e.trim();
+	return /[,"']/.test(n) ? n : t === "mono" ? `"${n}", ui-monospace, "SF Mono", Menlo, monospace` : `"${n}", ui-sans-serif, system-ui, sans-serif`;
+}
+function Ue(e) {
+	if (e === void 0) return { vars: {} };
+	if (e === "system") return { vars: { "--nh-font-google-custom": "none" } };
+	if (typeof e != "object" || !e || Array.isArray(e)) return {
+		vars: {},
+		error: "font must be \"system\" or an object with sans, mono, google"
+	};
+	let t = {};
+	for (let n of ["sans", "mono"]) {
+		let r = e[n];
+		if (r !== void 0) {
+			if (typeof r != "string" || !r.trim()) return {
+				vars: {},
+				error: `font.${n} must be a font family or stack`
+			};
+			t[`--nh-font-${n}-custom`] = He(r, n);
+		}
+	}
+	let n = e.google;
+	if (n === !1) t["--nh-font-google-custom"] = "none";
+	else if (n !== void 0) {
+		let e = typeof n == "string" || Array.isArray(n) ? Ve(n) : "";
+		if (!Be(e)) return {
+			vars: {},
+			error: "font.google must be Google family names or a family=… query"
+		};
+		t["--nh-font-google-custom"] = JSON.stringify(e);
+	}
+	return { vars: t };
+}
+function We(e, t) {
+	for (let t of [
+		"--nh-font-sans-custom",
+		"--nh-font-mono-custom",
+		"--nh-font-google-custom"
+	]) e.style.removeProperty(t);
+	let { vars: n, error: r } = Ue(t);
+	for (let [t, r] of Object.entries(n)) e.style.setProperty(t, r);
+	return r;
+}
+function Ge(e, t = document) {
+	let n = Be(getComputedStyle(e).getPropertyValue("--nh-font-google"));
+	if (!n) return;
+	let r = t.head;
+	if (!r || [...r.querySelectorAll("link[data-nh-fonts]")].some((e) => e.getAttribute("href") === n)) return n;
+	let i = t.createElement("link");
+	return i.rel = "stylesheet", i.href = n, i.setAttribute("data-nh-fonts", ""), r.appendChild(i), n;
+}
+// i18n/en.json
+var Ke = {
 	"state.on": "on",
 	"state.off": "off",
 	"state.pending": "updating…",
@@ -709,7 +770,7 @@ var Fe = (e) => `nh-${e}`, Ie = {
 	"error.invalid_config": "invalid configuration: {message}",
 	"error.render": "card error: {message}",
 	"panel.empty": "The layout has no views yet"
-}, Le = {
+}, qe = {
 	"state.on": "acceso",
 	"state.off": "spento",
 	"state.pending": "in aggiornamento…",
@@ -721,7 +782,7 @@ var Fe = (e) => `nh-${e}`, Ie = {
 	"error.invalid_config": "configurazione non valida: {message}",
 	"error.render": "errore della card: {message}",
 	"panel.empty": "Il layout non ha ancora viste"
-}, Re = {
+}, Je = {
 	"state.on": "encendido",
 	"state.off": "apagado",
 	"state.pending": "actualizando…",
@@ -733,7 +794,7 @@ var Fe = (e) => `nh-${e}`, Ie = {
 	"error.invalid_config": "configuración no válida: {message}",
 	"error.render": "error de la tarjeta: {message}",
 	"panel.empty": "El diseño aún no tiene vistas"
-}, ze = {
+}, Ye = {
 	"state.on": "an",
 	"state.off": "aus",
 	"state.pending": "wird aktualisiert…",
@@ -745,7 +806,7 @@ var Fe = (e) => `nh-${e}`, Ie = {
 	"error.invalid_config": "ungültige Konfiguration: {message}",
 	"error.render": "Fehler der Karte: {message}",
 	"panel.empty": "Das Layout hat noch keine Ansichten"
-}, Be = {
+}, Xe = {
 	"state.on": "allumé",
 	"state.off": "éteint",
 	"state.pending": "mise à jour…",
@@ -757,30 +818,30 @@ var Fe = (e) => `nh-${e}`, Ie = {
 	"error.invalid_config": "configuration invalide : {message}",
 	"error.render": "erreur de la carte : {message}",
 	"panel.empty": "La mise en page n'a pas encore de vues"
-}, Ve = [
+}, Ze = [
 	"en",
 	"it",
 	"es",
 	"de",
 	"fr"
-], He = {
-	en: Ie,
-	it: Le,
-	es: Re,
-	de: ze,
-	fr: Be
+], Qe = {
+	en: Ke,
+	it: qe,
+	es: Je,
+	de: Ye,
+	fr: Xe
 };
 function q(e) {
 	let t = (e?.locale?.language ?? e?.language ?? "en").toLowerCase().split(/[-_]/)[0];
-	return Ve.includes(t) ? t : "en";
+	return Ze.includes(t) ? t : "en";
 }
-function Ue(e) {
+function $e(e) {
 	return (t, n) => {
-		let r = He[e][t] ?? He.en[t] ?? t;
+		let r = Qe[e][t] ?? Qe.en[t] ?? t;
 		return n ? r.replace(/\{(\w+)\}/g, (e, t) => t in n ? String(n[t]) : e) : r;
 	};
 }
-var We = (e) => Ue(q(e)), Ge = [
+var et = (e) => $e(q(e)), tt = [
 	{
 		name: "entity",
 		kind: "entity"
@@ -842,7 +903,7 @@ var We = (e) => Ue(q(e)), Ge = [
 		]
 	}
 ], J = (e) => typeof e == "object" && !!e && !Array.isArray(e);
-function Ke(e) {
+function nt(e) {
 	if (e === void 0 || e === !1) return;
 	if (!J(e)) return "background: expected an object or false";
 	let t = [
@@ -870,7 +931,7 @@ function Ke(e) {
 	].includes(e));
 	if (n.length) return `background: unknown field ${n[0]}`;
 }
-function qe(e, t) {
+function rt(e, t) {
 	if (t === void 0) return e.required ? `${e.name}: required` : void 0;
 	switch (e.kind) {
 		case "string":
@@ -880,17 +941,17 @@ function qe(e, t) {
 		case "boolean": return typeof t == "boolean" ? void 0 : `${e.name}: expected true or false`;
 		case "number": return typeof t == "number" ? void 0 : `${e.name}: expected a number`;
 		case "action": return J(t) && typeof t.action == "string" ? void 0 : `${e.name}: expected an object with an action`;
-		case "background": return Ke(t);
+		case "background": return nt(t);
 	}
 }
-function Je(e, t = []) {
+function it(e, t = []) {
 	if (!J(e)) return {
 		ok: !1,
 		message: "config: expected an object"
 	};
-	let n = [...Ge, ...t];
+	let n = [...tt, ...t];
 	for (let t of n) {
-		let n = qe(t, e[t.name]);
+		let n = rt(t, e[t.name]);
 		if (n) return {
 			ok: !1,
 			message: n
@@ -905,8 +966,8 @@ function Je(e, t = []) {
 		config: e
 	};
 }
-function Ye(e = []) {
-	return [...Ge, ...e].filter((e) => e.kind !== "background" && e.kind !== "action").map((e) => {
+function at(e = []) {
+	return [...tt, ...e].filter((e) => e.kind !== "background" && e.kind !== "action").map((e) => {
 		let t = {
 			name: e.name,
 			required: !!e.required
@@ -944,20 +1005,20 @@ function Ye(e = []) {
 }
 // src/core/style.ts
 var Y = /* @__PURE__ */ new Map();
-function Xe(e) {
+function ot(e) {
 	Y.set(e.id, e);
 }
-var Ze = (e) => Y.get(e), Qe = () => [...Y.values()].sort((e, t) => e.id.localeCompare(t.id));
-function $e(e) {
+var st = (e) => Y.get(e), ct = () => [...Y.values()].sort((e, t) => e.id.localeCompare(t.id));
+function lt(e) {
 	let t = e?.themes, n = t?.theme, r = n ? t?.themes?.[n]?.["nh-material"] : void 0;
 	return typeof r == "string" && r ? r : void 0;
 }
-function et({ card: e, layout: t, hass: n }) {
-	return e || t || $e(n) || Qe()[0]?.id;
+function ut({ card: e, layout: t, hass: n }) {
+	return e || t || lt(n) || ct()[0]?.id;
 }
 var X = (e) => e?.themes?.darkMode ? "dark" : "light";
 // src/core/card-element.ts
-function tt(e, t) {
+function dt(e, t) {
 	if (e.internal) return !0;
 	let n = we.cards[e.name];
 	return n ? n.styles === "*" || n.styles.includes(t) : !1;
@@ -979,7 +1040,7 @@ var Z = class extends G {
 		return this.constructor.definition;
 	}
 	setConfig(e) {
-		let t = Je(e, this.definition.schema);
+		let t = it(e, this.definition.schema);
 		t.ok ? (this._config = t.config, this.configError = void 0) : (this._config = void 0, this.configError = t.message), this.requestUpdate();
 	}
 	get config() {
@@ -994,20 +1055,20 @@ var Z = class extends G {
 		return !t || !n || !this._config || q(t) !== q(n) || X(t) !== X(n) || t.themes?.theme !== n.themes?.theme || t.areas !== n.areas && this._config.background ? !0 : this.definition.watched(this._config).some((e) => t.states[e] !== n.states[e]);
 	}
 	render() {
-		let e = this.hass, t = We(e), n = (e) => (this.setAttribute("data-state", "error"), P`<div class="nh-error" role="alert" data-error=${e.kind}>${t(this.errorKey(e.kind), e.params)}</div>`);
+		let e = this.hass, t = et(e), n = (e) => (this.setAttribute("data-state", "error"), P`<div class="nh-error" role="alert" data-error=${e.kind}>${t(this.errorKey(e.kind), e.params)}</div>`);
 		if (this.configError) return n({
 			kind: "invalid_config",
 			params: { message: this.configError }
 		});
 		if (!this._config || !e) return P`${I}`;
 		try {
-			let r = this._config, i = et({
+			let r = this._config, i = ut({
 				card: r.material,
 				layout: this.layoutMaterial,
 				hass: e
-			}), a = i ? Ze(i) : void 0;
+			}), a = i ? st(i) : void 0;
 			if (!a) return n({ kind: "no_style" });
-			if (!tt(this.definition, a.id)) return n({
+			if (!dt(this.definition, a.id)) return n({
 				kind: "not_available",
 				params: { style: a.id }
 			});
@@ -1041,6 +1102,11 @@ var Z = class extends G {
 			});
 		}
 	}
+	updated(e) {
+		super.updated(e);
+		let t = `${this._config?.material}|${this.layoutMaterial}|${this.hass?.themes?.theme}`;
+		t !== this.fontKey && this._config && (this.fontKey = t, Ge(this));
+	}
 	errorKey(e) {
 		return {
 			invalid_config: "error.invalid_config",
@@ -1051,7 +1117,7 @@ var Z = class extends G {
 		}[e];
 	}
 };
-function nt(e, t = Z) {
+function ft(e, t = Z) {
 	let n = class extends t {
 		static {
 			this.definition = e;
@@ -1079,7 +1145,7 @@ var Q = {
 		min_columns: 6,
 		min_rows: 3
 	}
-}, rt = class extends Z {
+}, pt = class extends Z {
 	static {
 		this.styles = [Z.styles, f`
       :host([data-frame="none"]) {
@@ -1106,7 +1172,7 @@ var Q = {
 		return Q[this.config?.size ?? "m"];
 	}
 };
-function it(e, t) {
+function mt(e, t) {
 	window.customCards = window.customCards ?? [];
 	let n = `nh-${e}`;
 	window.customCards.some((e) => e.type === n) || window.customCards.push({
@@ -1116,7 +1182,7 @@ function it(e, t) {
 	});
 }
 // hosts/lovelace/editor.ts
-var at = class extends G {
+var ht = class extends G {
 	constructor(...e) {
 		super(...e), this.changed = (e) => {
 			this.dispatchEvent(new CustomEvent("config-changed", {
@@ -1137,25 +1203,25 @@ var at = class extends G {
 	}
 	render() {
 		let e = a(String(this._config?.type ?? "").replace(/^custom:nh-/, "").replace(/^nh-/, ""));
-		return !this._config || !e ? P`${I}` : P`<ha-form .hass=${this.hass} .data=${this._config} .schema=${Ye(e.schema)} .computeLabel=${(e) => e.name} @value-changed=${this.changed}></ha-form>`;
+		return !this._config || !e ? P`${I}` : P`<ha-form .hass=${this.hass} .data=${this._config} .schema=${at(e.schema)} .computeLabel=${(e) => e.name} @value-changed=${this.changed}></ha-form>`;
 	}
-}, ot = Symbol.for(""), st = (e) => {
-	if (e?.r === ot) return e?._$litStatic$;
-}, ct = (e) => ({
+}, gt = Symbol.for(""), _t = (e) => {
+	if (e?.r === gt) return e?._$litStatic$;
+}, vt = (e) => ({
 	_$litStatic$: e,
-	r: ot
-}), lt = /* @__PURE__ */ new Map(), ut = ((e) => (t, ...n) => {
+	r: gt
+}), yt = /* @__PURE__ */ new Map(), bt = ((e) => (t, ...n) => {
 	let r = n.length, i, a, o = [], s = [], c, l = 0, u = !1;
 	for (; l < r;) {
-		for (c = t[l]; l < r && (a = n[l], (i = st(a)) !== void 0);) c += i + t[++l], u = !0;
+		for (c = t[l]; l < r && (a = n[l], (i = _t(a)) !== void 0);) c += i + t[++l], u = !0;
 		l !== r && s.push(a), o.push(c), l++;
 	}
 	if (l === r && o.push(t[r]), u) {
 		let e = o.join("$$lit$$");
-		(t = lt.get(e)) === void 0 && (o.raw = o, lt.set(e, t = o)), n = s;
+		(t = yt.get(e)) === void 0 && (o.raw = o, yt.set(e, t = o)), n = s;
 	}
 	return e(t, ...n);
-})(P), dt = [
+})(P), xt = [
 	"sun",
 	"mon",
 	"tue",
@@ -1163,14 +1229,14 @@ var at = class extends G {
 	"thu",
 	"fri",
 	"sat"
-], ft = (e) => e === void 0 ? void 0 : Array.isArray(e) ? e : [e];
-function pt(e, t) {
+], St = (e) => e === void 0 ? void 0 : Array.isArray(e) ? e : [e];
+function Ct(e, t) {
 	if (t === void 0) return;
 	if (typeof t == "number") return t;
 	let n = Number(e.states[t]?.state ?? t);
 	return Number.isFinite(n) ? n : void 0;
 }
-function mt(e) {
+function wt(e) {
 	let [t = 0, n = 0, r = 0] = e.split(":").map(Number);
 	return t * 3600 + n * 60 + r;
 }
@@ -1179,21 +1245,21 @@ function $(e, t) {
 		case "state": {
 			let n = t.hass.states[e.entity]?.state;
 			if (n === void 0) return !1;
-			let r = ft(e.state), i = ft(e.state_not);
+			let r = St(e.state), i = St(e.state_not);
 			return (!r || r.includes(n)) && (!i || !i.includes(n));
 		}
 		case "numeric_state": {
 			let n = t.hass.states[e.entity]?.state, r = n === void 0 ? NaN : Number(n);
 			if (!Number.isFinite(r)) return !1;
-			let i = pt(t.hass, e.above), a = pt(t.hass, e.below);
+			let i = Ct(t.hass, e.above), a = Ct(t.hass, e.below);
 			return (i === void 0 || r > i) && (a === void 0 || r < a);
 		}
 		case "user": return !!t.hass.user && e.users.includes(t.hass.user.id);
 		case "screen": return (t.matchMedia ?? ((e) => typeof window < "u" && window.matchMedia ? window.matchMedia(e).matches : !1))(e.media_query);
 		case "time": {
 			let n = t.now ?? /* @__PURE__ */ new Date();
-			if (e.weekday && !e.weekday.includes(dt[n.getDay()])) return !1;
-			let r = n.getHours() * 3600 + n.getMinutes() * 60 + n.getSeconds(), i = e.after === void 0 ? void 0 : mt(e.after), a = e.before === void 0 ? void 0 : mt(e.before);
+			if (e.weekday && !e.weekday.includes(xt[n.getDay()])) return !1;
+			let r = n.getHours() * 3600 + n.getMinutes() * 60 + n.getSeconds(), i = e.after === void 0 ? void 0 : wt(e.after), a = e.before === void 0 ? void 0 : wt(e.before);
 			return i !== void 0 && a !== void 0 && i > a ? r >= i || r < a : (i === void 0 || r >= i) && (a === void 0 || r < a);
 		}
 		case "and": return e.conditions.every((e) => $(e, t));
@@ -1202,11 +1268,11 @@ function $(e, t) {
 		default: return !1;
 	}
 }
-function ht(e, t) {
+function Tt(e, t) {
 	return !e || (Array.isArray(e) ? e : [e]).every((e) => $(e, t));
 }
 // hosts/panel/nh-panel.ts
-var gt = /^nh-[a-z0-9-]+$/, _t = class extends G {
+var Et = /^nh-[a-z0-9-]+$/, Dt = class extends G {
 	constructor(...e) {
 		super(...e), this.narrow = !1;
 	}
@@ -1225,6 +1291,10 @@ var gt = /^nh-[a-z0-9-]+$/, _t = class extends G {
     .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--nh-space-6, 16px); padding: var(--nh-space-6, 16px); }
   `;
 	}
+	willUpdate() {
+		let e = We(this, this.layout.font);
+		e && console.warn(`[nh] layout font ignored: ${e}`);
+	}
 	get layout() {
 		return this.panel?.config?.layout ?? {};
 	}
@@ -1235,22 +1305,22 @@ var gt = /^nh-[a-z0-9-]+$/, _t = class extends G {
 	render() {
 		let e = this.hass;
 		if (!e) return P`${I}`;
-		let t = We(e), n = { hass: e }, r = (this.layout.views ?? []).filter((e) => ht(e.visible, n));
+		let t = et(e), n = { hass: e }, r = (this.layout.views ?? []).filter((e) => Tt(e.visible, n));
 		if (!r.length) return P`<p class="empty">${t("panel.empty")}</p>`;
-		let i = r.find((e) => e.id === this._view) ?? r[0], a = (i.slots ?? []).filter((e) => gt.test(e.card) && ht(e.visible, n));
+		let i = r.find((e) => e.id === this._view) ?? r[0], a = (i.slots ?? []).filter((e) => Et.test(e.card) && Tt(e.visible, n));
 		return P`
       <nav>${r.map((e) => P`<button ?aria-current=${e.id === i.id} @click=${() => this._view = e.id}>${this.titleOf(e)}</button>`)}</nav>
       <div class="slots">${a.map((t) => this.mount(t, e))}</div>
     `;
 	}
 	mount(e, t) {
-		let { card: n, visible: r, ...i } = e, a = ct(n);
-		return ut`<${a} .hass=${t} .layoutMaterial=${this.layout.material} .config=${{
+		let { card: n, visible: r, ...i } = e, a = vt(n);
+		return bt`<${a} .hass=${t} .layoutMaterial=${this.layout.material} .config=${{
 			type: `custom:${n}`,
 			...i
 		}}></${a}>`;
 	}
-}, vt = /* #__PURE__ */ Object.assign({});
-for (let e of Object.values(vt)) Xe(e.default);
-for (let e of i) nt(e, rt), it(e.name, e.name);
-K("nh-editor", at), K("nh-panel", _t);
+}, Ot = /* #__PURE__ */ Object.assign({});
+for (let e of Object.values(Ot)) ot(e.default);
+for (let e of i) ft(e, pt), mt(e.name, e.name);
+K("nh-editor", ht), K("nh-panel", Dt);
