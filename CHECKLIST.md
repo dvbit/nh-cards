@@ -76,7 +76,7 @@ For every control: TypeScript type, builder helper, case computation, tests. [CT
 | B.1 Language summarised and approved (G-B1) | [x] |
 | B.2 `tokens.json` + `SOURCE.md` | [x] |
 | B.2b Font loader: `src/core/fonts.ts`, `-custom` overrides, layout `font:`, tests [STY-043, STY-044] | [x] |
-| B.3 Parts and `controls.json` map approved (G-B2) | [ ] |
+| B.3 Parts and `controls.json` map approved (G-B2) | [x] |
 | B.4 `build-tokens` green, `parts.css`, `parts/`, `gallery.html` | [ ] |
 | B.4 HA theme `theme.yaml` generated (incl. `ha-card-border-width`) | [ ] |
 | B.4 `parts.css` handles `frame: none` (`[data-frame="none"]`) | [ ] |
@@ -94,6 +94,26 @@ For every control: TypeScript type, builder helper, case computation, tests. [CT
 ## E. Parts per style
 
 One table per active style, added at step B.3 when its parts map is approved (G-B2). Columns: Part · Description · CSS · Behaviour (`parts/`) · Gallery · Design System.
+
+**Neumorphic** (map approved at G-B2, 2026-12-07; behaviour column is the plan, confirmed at B.4)
+
+| Part | Description | CSS | Behaviour (`parts/`) | Gallery | Design System |
+|---|---|---|---|---|---|
+| `key` | raised 44 px key (also action and transport) | [ ] | — | [ ] | [ ] |
+| `switch` | sunken pill track, raised thumb | [ ] | — | [ ] | [ ] |
+| `slider` | track, fill, thumb; snapped steps | [ ] | parts/ (drag) | [ ] | [ ] |
+| `scale` | notched steps, one inset | [ ] | — | [ ] | [ ] |
+| `dial` | knob in an arc well | [ ] | parts/ (drag) | [ ] | [ ] |
+| `key-group` | keys, one active; grid when many | [ ] | — | [ ] | [ ] |
+| `chip` | 36 px indicator, 44 px hit area | [ ] | — | [ ] | [ ] |
+| `well` | sunken read-only area | [ ] | — | [ ] | [ ] |
+| `swatch-row` | colour swatches and hue/temperature track | [ ] | — | [ ] | [ ] |
+| `sparkline` | accent line in a well | [ ] | — | [ ] | [ ] |
+| `log` | event list in a well | [ ] | — | [ ] | [ ] |
+| `frame` | image in a recessed frame | [ ] | — | [ ] | [ ] |
+| `backdrop-frame` | framed backdrop with flat scrim | [ ] | — | [ ] | [ ] |
+| `keypad` | 3×4 keys and display | [ ] | — | [ ] | [ ] |
+| `confirm-hold` | ConfirmGate: hold ring, PIN variant | [ ] | parts/ (hold) | [ ] | [ ] |
 
 ## F. Cards (Path C)
 

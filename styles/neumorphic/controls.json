@@ -1,0 +1,44 @@
+{
+  "@req": "CTL-003, CTL-004, STY-031",
+  "$comment": "Approved at G-B2 (owner, 2026-12-07). Parts are the style's own vocabulary; the Design System components are examples. Interactive parts are 44 px. Every part keeps its state (off, on, pending, unavailable, error) in the content, not in the tile chrome, so it also works with frame: none.",
+  "style": "neumorphic",
+  "parts": {
+    "key": "Raised 44 px key: rest, then pressed; inset in accent when active. Also draws action and transport buttons.",
+    "switch": "Sunken pill track with a raised thumb; on is an inset accent track (aria-pressed).",
+    "slider": "Sunken track, accent fill, raised thumb (role=slider); optional snapped steps.",
+    "scale": "Row of notched steps in a well; the active step is inset (role=radiogroup).",
+    "dial": "Raised round knob inside an arc well, for a target and a current value (role=slider).",
+    "key-group": "Row of keys, one active; wraps into a grid when there are many options (role=radiogroup).",
+    "chip": "Compact 36 px indicator with a 44 px hit area, tone shown by colour and glyph.",
+    "well": "Sunken read-only area for text, state and numbers.",
+    "swatch-row": "Round colour swatches plus a hue or temperature track.",
+    "sparkline": "Accent line inside a well, no fill.",
+    "log": "Chronological list in a well, tone dot per entry.",
+    "frame": "Image set into a recessed frame (media-frame: cover art, camera).",
+    "backdrop-frame": "The framed backdrop treatment: image in a recessed frame, flat color.scrim under the text, no blur (CLAUDE.md 15).",
+    "keypad": "3x4 grid of keys plus a well display, for codes.",
+    "confirm-hold": "ConfirmGate: a key with a ring that fills while held; PIN variant opens the keypad (SEC-002)."
+  },
+  "map": {
+    "toggle": { "default": "switch" },
+    "state": { "default": "well" },
+    "reading": { "default": "well" },
+    "level": {
+      "continuous": "slider",
+      "discrete-few": "scale",
+      "discrete-many": "slider"
+    },
+    "setpoint": { "default": "dial" },
+    "mode-select": { "few": "key-group", "many": "key-group" },
+    "action": { "default": "key", "primary": "key" },
+    "duration": { "default": "slider" },
+    "color": { "default": "swatch-row" },
+    "trend": { "default": "sparkline" },
+    "summary": { "default": "chip" },
+    "events": { "default": "log" },
+    "transport": { "default": "key" },
+    "media-frame": { "default": "frame" },
+    "keypad": { "default": "keypad" },
+    "backdrop": { "default": "backdrop-frame" }
+  }
+}

@@ -10,19 +10,18 @@ At the start of a chat, read this file first, then only what "Read for this step
 | Path | B — Style setup (Neumorphic) |
 | Active element | style `neumorphic` |
 | Branch | `style/neumorphic` (from `main` at `d3bf1ed`) |
-| Step | B.2b done; next: B.3 (parts and `controls.json` map, G-B2) — proposal not started |
+| Step | B.3 done (G-B2 passed); next: B.4 (`parts.css`, `parts/`, `gallery.html`, `build-tokens`, `index.ts`, gallery screenshots) — proposal not started |
 | Active styles | `neumorphic` (`material: neumorphic`) — Design System "Neumorphism club": https://claude.ai/artifact/WaPSrkYDvZuPL5HkCYD6dD [MET-010] |
-| Waiting for | nothing: next I propose B.3 and wait for the owner's ok before writing |
+| Waiting for | nothing: next I propose B.4 and wait for the owner's ok before writing |
 
 ## Next action
-**B.3** — propose the style's **parts** and the `controls.json` map: every one of the 16 controls and every case of `controls/vocabulary.json` (backdrop included), with the style's `backdrop-treatment: framed` and the `scrim` already in the tokens. The Design System's components are examples, not the final parts. For each part: what it draws, which controls and cases it serves, what it does at 44 px, in the five states and with `frame: none`. Gate **G-B2** (owner approves the map). Writes nothing before the owner's ok. **Note:** until `controls.json` and `parts.css` exist (B.3, B.4) the full `node scripts/build-tokens.mjs` (and so `npm run check`) fails for `neumorphic` with "controls.json missing"; expected on this branch (no pull request yet); use `--tokens-only` meanwhile. [MET-015, CTL-003, CTL-004, STY-031]
+**B.4** — propose, then write: `styles/neumorphic/parts.css` (one section per part of `controls.json`, plus `.nh-tile`, typography, the `[data-frame="none"]` rule, the five states, 44 px targets, focus, `prefers-reduced-motion`), `parts/` for `slider`, `dial` and `confirm-hold` (drag and hold behaviour), `index.ts` (entry point, STY-040), `gallery.html` (parts in the style's typical composition; `backdrop-frame` on the bright and dark fixtures, light and dark), then `node scripts/build-tokens.mjs neumorphic` green (full run, controls.json now exists) and the gallery screenshots with `npm run screenshots`. No owner gate at B.4 (script passes); G-B3 is at B.5. [MET-016, STY-014, STY-031, STY-039, STY-040]
 
 ## Read for this step [MET-009, MET-049]
-- `docs/04-procedure.md` § 3 (Path B, B.3)
-- `docs/02-styles.md` § 2 (parts and control map), § 5 (backdrops), § 6 (frame)
-- `controls/vocabulary.json`, `styles/_template/controls.json`
-- `styles/neumorphic/tokens.json`, `styles/neumorphic/SOURCE.md`
-- `requirements/CTL.yaml` (CTL-003 to CTL-008, CTL-012)
+- `docs/04-procedure.md` § 3 (Path B, B.4)
+- `docs/02-styles.md` § 2, § 5 (backdrops), § 6 (frame), § 7 (a11y in parts)
+- `styles/neumorphic/controls.json`, `tokens.json`, `SOURCE.md`; `styles/_template/parts.css`, `index.ts`
+- `requirements/STY.yaml`, `requirements/A11Y.yaml`, `requirements/CTL.yaml`
 - the Design System "Neumorphism club" (components are examples)
 
 ## Open decisions
@@ -39,6 +38,7 @@ At the start of a chat, read this file first, then only what "Read for this step
 |---|---|---|---|
 | 2026-12-06 | setup | A.3 / G-A | **G-A passed (owner ok):** NH panel in the sidebar and `custom:nh-dev-test` in the Lovelace test dashboard, both on HA 2026.12.0 (installed from the Marketplace); with one style the `material:` switch check does not apply; the GlassHome baseline is deferred to the first card's C.6 (PR #7); budgets fixed (100 kB gzip, 1280 px, 10 s) [MET-012, PERF-007, PERF-019, PERF-011] |
 | 2026-12-06 | setup | A.3 step 3 | Lovelace test dashboard `NH test` with two `custom:nh-dev-test` cards (a real light and an unknown entity): both render the explicit "no style available" state, the generated editor opens, no "custom element doesn't exist" error (owner screenshot); README install section now has the full `nh:` block [HST-002, HST-004, HST-008] |
+| 2026-12-07 | style/neumorphic | B.3 / G-B2 | **G-B2 passed (owner ok):** 15 parts (`key`, `switch`, `slider`, `scale`, `dial`, `key-group`, `chip`, `well`, `swatch-row`, `sparkline`, `log`, `frame`, `backdrop-frame`, `keypad`, `confirm-hold`) and the map of all 16 controls / 21 cases in `styles/neumorphic/controls.json`; defaults confirmed: mode-select many = wrapping `key-group`, level discrete-many = `slider` with snapped steps, ConfirmGate = hold-to-confirm with PIN through `keypad`; framed backdrop with flat scrim; § E parts table added to CHECKLIST [CTL-003, CTL-004, STY-031, SEC-002] |
 | 2026-12-07 | style/neumorphic | B.2b | font loader: `src/core/fonts.ts` (one `<link>` per query, `display=swap`, only `family=…` queries), `-custom` overrides in `tokens.css`, layout `font:` and HA theme keys, `font: system` opt-out, hooked in `nh-card` and `nh-panel`; tests; README Fonts section [STY-041, STY-043, STY-044] |
 | 2026-12-07 | style/neumorphic | B.2 | `styles/neumorphic/tokens.json` + `SOURCE.md` (owner ok on the whole table); contract extended: `font.mono`, optional `font.google`, `elevation.on` (STY-041, STY-042); `build-tokens --tokens-only`; `tokens.css` and `theme.yaml` generated; contrast of the colour pairs checked (AA in light and dark); `test/tokens.test.ts` [MET-015, STY-001, STY-025, STY-041, STY-042] |
 | 2026-12-06 | style/neumorphic | B.1 | Design System "Neumorphism club" read and its language summarised; **G-B1 passed (owner ok)**; its components are examples, not the final parts; 44 px hit areas, `framed` backdrops, states from the Design System's own looks, Google Fonts allowed and user-selectable [MET-014] |
