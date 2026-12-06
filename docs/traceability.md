@@ -21,7 +21,7 @@ Requirement → documents that state it → code that implements it → tests th
 |---|---|---|---|---|---|---|---|---|---|
 | MET-001 | Session start reads STATUS.md first | must | approved | inspection | `CLAUDE.md`<br>`README.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #2 |
 | MET-002 | No change before the owner's answer; no gate without ok; one element at a time | must | approved | inspection | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/05-github.md` | — | — | — | — |
-| MET-003 | End of step: update STATUS.md and CHECKLIST.md, commit, propose | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md` | — | — | `f29d7f5` `82c79c4` `264babc` `d689863` `fe6a8b6` | #2 |
+| MET-003 | End of step: update STATUS.md and CHECKLIST.md, commit, propose | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md` | — | — | `f29d7f5` `82c79c4` `264babc` `d689863` `fe6a8b6` `61164f1` | #2 |
 | MET-004 | The rules bind every change | must | approved | inspection | `CLAUDE.md` | — | — | — | — |
 | MET-005 | Format of every proposal | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
 | MET-006 | Structure of STATUS.md | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #2 |
@@ -30,10 +30,10 @@ Requirement → documents that state it → code that implements it → tests th
 | MET-009 | Reading list for the next step is written at every step close | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | `82c79c4` | #2 |
 | MET-010 | Path A, A.1: styles and Design Systems | must | approved | inspection | `README.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `f29d7f5` `82c79c4` | #3, #4 |
 | MET-011 | Path A, A.2: repository, core, hosts and fixtures | must | approved | script | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `a0db42b` | #1, #4 |
-| MET-012 | Path A, A.3: HA setup, budgets and gate G-A | must | approved | device-test | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #1, #3, #4 |
-| MET-013 | Path A, A.4 and A.5: setup PR and start of Path B | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | — | — |
-| MET-014 | Path B, B.1: language of the style and gate G-B1 | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
-| MET-015 | Path B, B.2 and B.3: tokens, parts, map and gate G-B2 | must | approved | inspection | `docs/04-procedure.md` | — | — | — | #4 |
+| MET-012 | Path A, A.3: HA setup, budgets and gate G-A | must | approved | device-test | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `bc0ffe0` `61164f1` | #1, #3, #4 |
+| MET-013 | Path A, A.4 and A.5: setup PR and start of Path B | must | approved | inspection | `docs/04-procedure.md` | — | — | `61164f1` | — |
+| MET-014 | Path B, B.1: language of the style and gate G-B1 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | — | — |
+| MET-015 | Path B, B.2 and B.3: tokens, parts, map and gate G-B2 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #4 |
 | MET-016 | Path B, B.4 and B.5: parts, theme and gate G-B3 | must | approved | inspection | `docs/04-procedure.md` | — | — | — | #1, #4 |
 | MET-017 | Path B, B.6 and B.7: Design System alignment, style PR, closed cards | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
 | MET-018 | Path C applies to every card and panel element in checklist order | must | approved | inspection | `docs/04-procedure.md` | — | — | — | #1 |
@@ -172,8 +172,8 @@ Requirement → documents that state it → code that implements it → tests th
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | STY-001 | Token contract completeness | must | implemented | script | `CLAUDE.md` | `scripts/build-tokens.mjs`<br>`tokens/contract.json` | — | — | — |
-| STY-002 | Semantic token names | must | approved | inspection | `CLAUDE.md` | — | — | — | — |
-| STY-003 | New token only with a value in every style | must | approved | inspection | `CLAUDE.md` | — | — | — | — |
+| STY-002 | Semantic token names | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md` | — | — | — | — |
+| STY-003 | New token only with a value in every style | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md` | — | — | — | — |
 | STY-004 | Home Assistant theme generated from tokens | must | implemented | script | `CLAUDE.md`<br>`docs/02-styles.md` | `scripts/build-tokens.mjs`<br>`tokens/ha-theme-map.json` | — | — | #1 |
 | STY-005 | Active style resolution order | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md` | `src/core/style.ts` | `test/core/card-element.test.ts`<br>`test/core/style.test.ts` | — | #1 |
 | STY-006 | Scrim and backdrop-treatment are skin tokens | must | implemented | script | `CLAUDE.md`<br>`docs/02-styles.md`<br>`docs/03-workflow.md` | `scripts/build-tokens.mjs`<br>`tokens/contract.json` | — | — | #4 |
@@ -282,8 +282,8 @@ Requirement → documents that state it → code that implements it → tests th
 | PERF-008 | Visual difference from the approved mockup | must | approved | test | `CLAUDE.md` | — | — | — | #1 |
 | PERF-009 | Backdrop image budget | must | approved | device-test | `CLAUDE.md` | — | — | — | #4 |
 | PERF-010 | Animations use only transform and opacity | must | approved | device-test | `CLAUDE.md` | — | — | — | #1 |
-| PERF-011 | GlassHome benchmark | must | approved | benchmark | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md`<br>`docs/benchmarks.md` | — | — | — | #1 |
-| PERF-012 | Stop and fix when NH trails GlassHome | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #1 |
+| PERF-011 | GlassHome benchmark | must | approved | benchmark | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md`<br>`docs/benchmarks.md` | — | — | `bc0ffe0` `61164f1` | #1 |
+| PERF-012 | Stop and fix when NH trails GlassHome | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `bc0ffe0` | #1 |
 | PERF-013 | Images resized to the slot | must | approved | device-test | `CLAUDE.md`<br>`docs/benchmarks.md` | `src/core/backdrop.ts` | `test/core/backdrop.test.ts` | — | #4 |
 | PERF-014 | Images lazy-loaded and released | must | approved | test | `CLAUDE.md` | `src/core/backdrop.ts` | `test/core/backdrop.test.ts` | — | #4 |
 | PERF-015 | No blur on or over images | must | approved | device-test | `CLAUDE.md`<br>`docs/02-styles.md`<br>`docs/04-procedure.md` | — | — | — | #4 |

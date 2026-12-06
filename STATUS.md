@@ -7,25 +7,26 @@ At the start of a chat, read this file first, then only what "Read for this step
 
 | Field | Value |
 |---|---|
-| Path | A — Project setup |
-| Active element | — (setup) |
-| Branch | `setup` (merged with `main` at `f8e137e`; PR #6 and PR #7 merged) |
-| Step | A.4 — `setup` pull request opened; **G-A passed 2026-12-06** (owner ok) |
+| Path | B — Style setup (Neumorphic) |
+| Active element | style `neumorphic` |
+| Branch | `style/neumorphic` (from `main` at `d3bf1ed`) |
+| Step | B.2 proposed, not started (B.1 closed: **G-B1 passed 2026-12-06**, owner ok) |
 | Active styles | `neumorphic` (`material: neumorphic`) — Design System "Neumorphism club": https://claude.ai/artifact/WaPSrkYDvZuPL5HkCYD6dD [MET-010] |
-| Waiting for | the owner: merge of the A.4 pull request; then the ok to start Path B (B.1) |
+| Waiting for | the owner's answer on the B.2 proposal (fonts mechanism and default) |
 
 ## Next action
-A.4 is done on Claude's side: the `setup` pull request is open; the owner merges it. Then **Path B — the Neumorphic style** (`style/neumorphic`, steps B.1 onward, from the "Neumorphism club" Design System): Claude proposes B.1 in the usual format. Before B.1, settle the gaps listed under "Open decisions". The GlassHome baseline benchmark is deferred to the first card's HA test (C.6). [MET-013, PERF-011]
+B.2 — fill in `styles/neumorphic/tokens.json` and `SOURCE.md` from the Design System "Neumorphism club" (`project/tokens.json`, `project/README.md`), starting from `styles/_template`: map its names to the semantic contract (surface → `ground` and `surface`, outline → `line`, text → `ink`, text-muted → `ink-muted`, primary → `accent`, shadow-raised* / shadow-inset* → `elevation.*`, radii, spacing, `control-lg` → `size.key`), and propose values for the tokens it lacks (`surface-sunk`, `accent-soft`, `scrim`, `unavailable-opacity`, `backdrop-treatment: framed`; `tile-border: 0`). **Fonts:** propose the mechanism for choosing and changing the fonts, including Google Fonts, as a contract change (see Open decisions). Parts and the `controls.json` map come at B.3, not before. [MET-015, STY-002, STY-003]
 
 ## Read for this step [MET-009, MET-049]
-- `docs/04-procedure.md` § 2 (Path A)
-- `docs/05-github.md`
-- `CHECKLIST.md` § A–B
-- `requirements/MET.yaml`, `requirements/GH.yaml`, `requirements/HST.yaml`, `requirements/PERF.yaml` (only the entries the step touches)
-- `docs/04-procedure.md` § 3 (Path B); `docs/02-styles.md`; `styles/_template/`
+- `docs/04-procedure.md` § 3 (Path B)
+- `docs/02-styles.md` § 1 (token contract), § 4 (new style), § 6 (frame)
+- `tokens/contract.json`, `tokens/ha-theme-map.json`, `styles/_template/`
+- `requirements/STY.yaml` (STY-001 to STY-007, STY-025 to STY-027)
+- the Design System "Neumorphism club": `project/tokens.json`, `project/README.md`
 
 ## Open decisions
 
+- Decided at B.1 (owner, 2026-12-06): the Neumorphic **language** is approved (one surface, light from the top-left, out = off / in = on, three depths, colour as signal, compact density, monospaced type). The Design System's **components are examples, not the final parts**: NH's parts are proposed at B.3. Interactive parts are **44 px** (`control-lg`), not the Design System's 36 px default; images use `framed` with a `scrim` token added at B.3 (approved at G-B3); the five states reuse the Design System's disabled, loading and error looks; the club's sample copy is not used. **Fonts:** may come from Google Fonts, and the owner wants to **choose and change** them — mechanism and default to be settled at B.2.
 - Decided at A.1: start with **one style, Neumorphic** (`material: neumorphic`). With one style, the G-A check "switch style with `material:`" does not apply; a second style comes later through Path B. [MET-010]
 - The old Design Systems "GlassHome Rams" and "GlassHome Neumorphic" in Claude Design: not used unless the owner says otherwise. Neumorphic starts from "Neumorphism club" (link above; `project/tokens.json`, `project/README.md`, components Badge, Button, Card, Input, Knob, MediaPlayer, Slider, Switch, Tabs, Thermostat).
 - To settle at B.1/B.2 (seen when reading the Design System, nothing decided): it has no `ground`/`surface-sunk` split (one `surface`), no `scrim`, `tile-border`, `backdrop-treatment` or `unavailable-opacity`, no `backdrop` component and no unavailable/error/pending states; its shadows (`shadow-raised*`, `shadow-inset*`) need mapping to `elevation.*`; its hit areas are 32–44 px (`control-md` 36 px) against CLAUDE.md § 9.1 (≥ 44 px); its copy and brand text are for a members' club, not for a home panel; its README says "no photography" while NH shows HA images as content (`framed` fits).
@@ -37,6 +38,7 @@ A.4 is done on Claude's side: the `setup` pull request is open; the owner merges
 |---|---|---|---|
 | 2026-12-06 | setup | A.3 / G-A | **G-A passed (owner ok):** NH panel in the sidebar and `custom:nh-dev-test` in the Lovelace test dashboard, both on HA 2026.12.0 (installed from the Marketplace); with one style the `material:` switch check does not apply; the GlassHome baseline is deferred to the first card's C.6 (PR #7); budgets fixed (100 kB gzip, 1280 px, 10 s) [MET-012, PERF-007, PERF-019, PERF-011] |
 | 2026-12-06 | setup | A.3 step 3 | Lovelace test dashboard `NH test` with two `custom:nh-dev-test` cards (a real light and an unknown entity): both render the explicit "no style available" state, the generated editor opens, no "custom element doesn't exist" error (owner screenshot); README install section now has the full `nh:` block [HST-002, HST-004, HST-008] |
+| 2026-12-06 | style/neumorphic | B.1 | Design System "Neumorphism club" read and its language summarised; **G-B1 passed (owner ok)**; its components are examples, not the final parts; 44 px hit areas, `framed` backdrops, states from the Design System's own looks, Google Fonts allowed and user-selectable [MET-014] |
 | 2026-12-06 | method/defer-benchmark | method change | owner deferred the GlassHome baseline benchmark: it moves from G-A to the first card's HA test (C.6); the second run after two cards is unchanged; PERF-012 stays; CLAUDE.md §14.3, PERF-011 (+ history), docs/04-procedure.md (A.3 row, C.6 row), docs/benchmarks.md, CHECKLIST A3b/A3d [PERF-011, PERF-012, MET-012] |
 | 2026-12-06 | setup | A.3 step 1 | **owner confirmed: installed from the Marketplace on HA 2026.12.0 (`Add from link`, `nh:` in `configuration.yaml`) and it works; PR #6 merged.** Details: | Marketplace/HACS-compliant repository (owner decisions: public repo, route A = committed bundle, generated "NH" icon): `custom_components/nh/brand/` (icon, logo, `npm run brand`), `www/nh.js` committed (maps ignored, `sourcemap: "hidden"`), manifest keys in hassfest order, workflows `validate.yml` (HACS) and `hassfest.yml`, `check.yml` gained the bundle-size budget and a freshness check; README install section; budgets fixed: 100 kB gzip, 1280 px, 10 s [HST-008, GH-014, GH-001, PERF-007, PERF-019]. PR #6 opened (hassfest and check green; HACS action: 8 of 10 pass, failing `topics` and `license`) |
 | 2026-12-06 | setup | A.2 | repository and core: Vite + TS + Lit single bundle (39.9 kB, 13.2 kB gzip), Vitest (70 tests), ESLint, `mock-hass`; `src/core` (define, schema, i18n, style registry, conditions, actions with ConfirmGate, hass-subscriptions, backdrop resolver and loader, card element), `src/controls` (types and builders), `dev-test` card; fixtures `test/fixtures/backdrop/` bright and dark; `hosts/lovelace` (`BaseCard`, `nh-editor`), `hosts/panel` (`nh-panel`), `hosts/entry.ts`; `custom_components/nh` (panel, bundle, extra JS URL, layout from `nh-layout.yaml`; compiles, **not yet run in HA**); new requirement STY-040 (style entry point `styles/<style>/index.ts`, template added); CI runs lint, tests and build; **gate passed: build and tests pass** [MET-011, ARC-017, ARC-018, HST-003, HST-004, A11Y-009, STY-040] |

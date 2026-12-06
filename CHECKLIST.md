@@ -73,7 +73,7 @@ For every control: TypeScript type, builder helper, case computation, tests. [CT
 
 | Step | Neumorphic |
 |---|---|
-| B.1 Language summarised and approved (G-B1) | [ ] |
+| B.1 Language summarised and approved (G-B1) | [x] |
 | B.2 `tokens.json` + `SOURCE.md` | [ ] |
 | B.3 Parts and `controls.json` map approved (G-B2) | [ ] |
 | B.4 `build-tokens` green, `parts.css`, `parts/`, `gallery.html` | [ ] |
