@@ -9,22 +9,20 @@ At the start of a chat, read this file first, then only what "Read for this step
 |---|---|
 | Path | A — Project setup |
 | Active element | — (setup) |
-| Branch | `setup` (fast-forwarded to `main` at `4e9e264`; PR #6 merged) |
-| Step | A.3 in progress: steps 1-3 done (Marketplace install, panel, Lovelace test dashboard); next: step 4, GlassHome as a temporary App |
+| Branch | `setup` (merged with `main` at `f8e137e`; PR #6 and PR #7 merged) |
+| Step | A.4 — `setup` pull request opened; **G-A passed 2026-12-06** (owner ok) |
 | Active styles | `neumorphic` (`material: neumorphic`) — Design System "Neumorphism club": https://claude.ai/artifact/WaPSrkYDvZuPL5HkCYD6dD [MET-010] |
-| Waiting for | the owner's ok to start step 4 (GlassHome as a temporary App) and the wall tablet model and browser |
+| Waiting for | the owner: merge of the A.4 pull request; then the ok to start Path B (B.1) |
 
 ## Next action
-A.3 — Claude guides the owner, step by step: (1) **done 2026-12-06** — installed through the Marketplace: Settings → Marketplace → Add from link → `https://github.com/dvbit/nh-cards` (Integration), download NH, restart, add `nh:` to `configuration.yaml`, restart (the bundle is committed, route A; no file copy); (2) **done** — the NH panel appears in the sidebar; (3) **done 2026-12-06** — Lovelace test dashboard with `custom:nh-dev-test`: both cards show the explicit "no style available" state and the editor opens; (4) install GlassHome temporarily as an App; (5) budgets are fixed (`docs/benchmarks.md`: 100 kB gzip, 1280 px, 10 s). **G-A:** the NH panel appears in the sidebar showing a test card; the same card works in the Lovelace test dashboard; with two or more active styles both switch with `material:` (one style: not applicable); baseline benchmark against GlassHome on the wall tablet recorded in `docs/benchmarks.md`. [MET-012, HST-008, PERF-007, PERF-019, PERF-011]
-
-Note for A.3: no style exists yet, so the test card shows its explicit error state "no style available" (the panel and Lovelace hosts are what is being proven). A visible test card needs the Neumorphic style (Path B, after A.4); the owner may prefer to run B.1–B.5 first. To decide at the start of A.3.
+A.4 is done on Claude's side: the `setup` pull request is open; the owner merges it. Then **Path B — the Neumorphic style** (`style/neumorphic`, steps B.1 onward, from the "Neumorphism club" Design System): Claude proposes B.1 in the usual format. Before B.1, settle the gaps listed under "Open decisions". The GlassHome baseline benchmark is deferred to the first card's HA test (C.6). [MET-013, PERF-011]
 
 ## Read for this step [MET-009, MET-049]
 - `docs/04-procedure.md` § 2 (Path A)
 - `docs/05-github.md`
 - `CHECKLIST.md` § A–B
 - `requirements/MET.yaml`, `requirements/GH.yaml`, `requirements/HST.yaml`, `requirements/PERF.yaml` (only the entries the step touches)
-- `README.md` § Install and § Commands; `custom_components/nh/__init__.py` (the configuration keys); `docs/benchmarks.md`
+- `docs/04-procedure.md` § 3 (Path B); `docs/02-styles.md`; `styles/_template/`
 
 ## Open decisions
 
@@ -37,7 +35,9 @@ Note for A.3: no style exists yet, so the test card shows its explicit error sta
 
 | Date | Element | Step | Outcome |
 |---|---|---|---|
+| 2026-12-06 | setup | A.3 / G-A | **G-A passed (owner ok):** NH panel in the sidebar and `custom:nh-dev-test` in the Lovelace test dashboard, both on HA 2026.12.0 (installed from the Marketplace); with one style the `material:` switch check does not apply; the GlassHome baseline is deferred to the first card's C.6 (PR #7); budgets fixed (100 kB gzip, 1280 px, 10 s) [MET-012, PERF-007, PERF-019, PERF-011] |
 | 2026-12-06 | setup | A.3 step 3 | Lovelace test dashboard `NH test` with two `custom:nh-dev-test` cards (a real light and an unknown entity): both render the explicit "no style available" state, the generated editor opens, no "custom element doesn't exist" error (owner screenshot); README install section now has the full `nh:` block [HST-002, HST-004, HST-008] |
+| 2026-12-06 | method/defer-benchmark | method change | owner deferred the GlassHome baseline benchmark: it moves from G-A to the first card's HA test (C.6); the second run after two cards is unchanged; PERF-012 stays; CLAUDE.md §14.3, PERF-011 (+ history), docs/04-procedure.md (A.3 row, C.6 row), docs/benchmarks.md, CHECKLIST A3b/A3d [PERF-011, PERF-012, MET-012] |
 | 2026-12-06 | setup | A.3 step 1 | **owner confirmed: installed from the Marketplace on HA 2026.12.0 (`Add from link`, `nh:` in `configuration.yaml`) and it works; PR #6 merged.** Details: | Marketplace/HACS-compliant repository (owner decisions: public repo, route A = committed bundle, generated "NH" icon): `custom_components/nh/brand/` (icon, logo, `npm run brand`), `www/nh.js` committed (maps ignored, `sourcemap: "hidden"`), manifest keys in hassfest order, workflows `validate.yml` (HACS) and `hassfest.yml`, `check.yml` gained the bundle-size budget and a freshness check; README install section; budgets fixed: 100 kB gzip, 1280 px, 10 s [HST-008, GH-014, GH-001, PERF-007, PERF-019]. PR #6 opened (hassfest and check green; HACS action: 8 of 10 pass, failing `topics` and `license`) |
 | 2026-12-06 | setup | A.2 | repository and core: Vite + TS + Lit single bundle (39.9 kB, 13.2 kB gzip), Vitest (70 tests), ESLint, `mock-hass`; `src/core` (define, schema, i18n, style registry, conditions, actions with ConfirmGate, hass-subscriptions, backdrop resolver and loader, card element), `src/controls` (types and builders), `dev-test` card; fixtures `test/fixtures/backdrop/` bright and dark; `hosts/lovelace` (`BaseCard`, `nh-editor`), `hosts/panel` (`nh-panel`), `hosts/entry.ts`; `custom_components/nh` (panel, bundle, extra JS URL, layout from `nh-layout.yaml`; compiles, **not yet run in HA**); new requirement STY-040 (style entry point `styles/<style>/index.ts`, template added); CI runs lint, tests and build; **gate passed: build and tests pass** [MET-011, ARC-017, ARC-018, HST-003, HST-004, A11Y-009, STY-040] |
 | 2026-12-06 | setup | A.1 | one style to start: Neumorphic, `material: neumorphic`; Design System "Neumorphism club" received (link in "Now"); Neumorphic column added to `CHECKLIST.md` § D and its M · C · P columns to § F and § H; A1 ticked; PR #5 recorded as merged [MET-010] |

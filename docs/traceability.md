@@ -21,7 +21,7 @@ Requirement → documents that state it → code that implements it → tests th
 |---|---|---|---|---|---|---|---|---|---|
 | MET-001 | Session start reads STATUS.md first | must | approved | inspection | `CLAUDE.md`<br>`README.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #2 |
 | MET-002 | No change before the owner's answer; no gate without ok; one element at a time | must | approved | inspection | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/05-github.md` | — | — | — | — |
-| MET-003 | End of step: update STATUS.md and CHECKLIST.md, commit, propose | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md` | — | — | `f29d7f5` `82c79c4` `264babc` `d689863` | #2 |
+| MET-003 | End of step: update STATUS.md and CHECKLIST.md, commit, propose | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md` | — | — | `f29d7f5` `82c79c4` `264babc` `d689863` `fe6a8b6` | #2 |
 | MET-004 | The rules bind every change | must | approved | inspection | `CLAUDE.md` | — | — | — | — |
 | MET-005 | Format of every proposal | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
 | MET-006 | Structure of STATUS.md | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #2 |
@@ -31,7 +31,7 @@ Requirement → documents that state it → code that implements it → tests th
 | MET-010 | Path A, A.1: styles and Design Systems | must | approved | inspection | `README.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `f29d7f5` `82c79c4` | #3, #4 |
 | MET-011 | Path A, A.2: repository, core, hosts and fixtures | must | approved | script | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `a0db42b` | #1, #4 |
 | MET-012 | Path A, A.3: HA setup, budgets and gate G-A | must | approved | device-test | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #1, #3, #4 |
-| MET-013 | Path A, A.4 and A.5: setup PR and start of Path B | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
+| MET-013 | Path A, A.4 and A.5: setup PR and start of Path B | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | — | — |
 | MET-014 | Path B, B.1: language of the style and gate G-B1 | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
 | MET-015 | Path B, B.2 and B.3: tokens, parts, map and gate G-B2 | must | approved | inspection | `docs/04-procedure.md` | — | — | — | #4 |
 | MET-016 | Path B, B.4 and B.5: parts, theme and gate G-B3 | must | approved | inspection | `docs/04-procedure.md` | — | — | — | #1, #4 |
@@ -74,7 +74,7 @@ Requirement → documents that state it → code that implements it → tests th
 
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| GH-001 | Repository is private | must | approved | inspection | `STATUS.md`<br>`docs/05-github.md` | — | — | `548129f` | — |
+| GH-001 | Repository is private | must | approved | inspection | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/05-github.md` | — | — | `548129f` | — |
 | GH-002 | main always works | must | approved | script | `docs/05-github.md` | `.github/workflows/check.yml` | — | — | #1 |
 | GH-003 | Roles: Claude proposes and builds, the owner merges | must | approved | inspection | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/05-github.md` | — | — | — | — |
 | GH-004 | No push to main, no force, no history rewrite | must | approved | inspection | `docs/04-procedure.md`<br>`docs/05-github.md` | — | — | — | — |
@@ -136,13 +136,13 @@ Requirement → documents that state it → code that implements it → tests th
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | HST-001 | Panel host is primary | must | approved | device-test | `CLAUDE.md`<br>`docs/01-architecture.md` | `custom_components/nh/__init__.py`<br>`hosts/panel/nh-panel.ts` | — | — | #1 |
-| HST-002 | Lovelace host is secondary | must | approved | device-test | `CLAUDE.md`<br>`STATUS.md`<br>`docs/01-architecture.md` | — | — | — | #1 |
+| HST-002 | Lovelace host is secondary | must | approved | device-test | `CLAUDE.md`<br>`STATUS.md`<br>`docs/01-architecture.md` | — | — | `fe6a8b6` | #1 |
 | HST-003 | One install gives both hosts | must | approved | device-test | `STATUS.md`<br>`docs/01-architecture.md` | `custom_components/nh/__init__.py`<br>`custom_components/nh/const.py`<br>`hosts/entry.ts`<br>`vite.config.ts` | — | `a0db42b` `d689863` | #1 |
-| HST-004 | Host adapters | must | approved | test | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/01-architecture.md` | `hosts/entry.ts`<br>`hosts/lovelace/base-card.ts`<br>`hosts/lovelace/editor.ts`<br>`hosts/panel/nh-panel.ts` | `test/hosts.test.ts` | `a0db42b` | #1 |
+| HST-004 | Host adapters | must | approved | test | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/01-architecture.md` | `hosts/entry.ts`<br>`hosts/lovelace/base-card.ts`<br>`hosts/lovelace/editor.ts`<br>`hosts/panel/nh-panel.ts` | `test/hosts.test.ts` | `a0db42b` `fe6a8b6` | #1 |
 | HST-005 | BaseCard hides HA's own card chrome with frame: none | must | approved | device-test | `CLAUDE.md`<br>`docs/01-architecture.md` | `hosts/lovelace/base-card.ts` | `test/hosts.test.ts` | `a0db42b` | #4 |
 | HST-006 | Development and test dashboard | should | approved | inspection | `docs/03-workflow.md`<br>`examples/README.md` | `custom_components/nh/__init__.py`<br>`vite.config.ts` | — | — | — |
 | HST-007 | HA test in both hosts | must | approved | device-test | `CLAUDE.md` | — | — | — | #1 |
-| HST-008 | Installable from the Home Assistant Marketplace | must | approved | inspection | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/05-github.md` | `.github/workflows/hassfest.yml`<br>`.github/workflows/validate.yml`<br>`scripts/gen-brand.mjs` | — | `548129f` `196a3eb` `264babc` `e6340c5` `d689863` | — |
+| HST-008 | Installable from the Home Assistant Marketplace | must | approved | inspection | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/05-github.md` | `.github/workflows/hassfest.yml`<br>`.github/workflows/validate.yml`<br>`scripts/gen-brand.mjs` | — | `548129f` `196a3eb` `264babc` `e6340c5` `d689863` `fe6a8b6` | — |
 
 ## LAY
 
@@ -282,8 +282,8 @@ Requirement → documents that state it → code that implements it → tests th
 | PERF-008 | Visual difference from the approved mockup | must | approved | test | `CLAUDE.md` | — | — | — | #1 |
 | PERF-009 | Backdrop image budget | must | approved | device-test | `CLAUDE.md` | — | — | — | #4 |
 | PERF-010 | Animations use only transform and opacity | must | approved | device-test | `CLAUDE.md` | — | — | — | #1 |
-| PERF-011 | GlassHome benchmark | must | approved | benchmark | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/benchmarks.md` | — | — | — | #1 |
-| PERF-012 | Stop and fix when NH trails GlassHome | must | approved | inspection | `CLAUDE.md`<br>`docs/04-procedure.md` | — | — | — | #1 |
+| PERF-011 | GlassHome benchmark | must | approved | benchmark | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md`<br>`docs/benchmarks.md` | — | — | — | #1 |
+| PERF-012 | Stop and fix when NH trails GlassHome | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #1 |
 | PERF-013 | Images resized to the slot | must | approved | device-test | `CLAUDE.md`<br>`docs/benchmarks.md` | `src/core/backdrop.ts` | `test/core/backdrop.test.ts` | — | #4 |
 | PERF-014 | Images lazy-loaded and released | must | approved | test | `CLAUDE.md` | `src/core/backdrop.ts` | `test/core/backdrop.test.ts` | — | #4 |
 | PERF-015 | No blur on or over images | must | approved | device-test | `CLAUDE.md`<br>`docs/02-styles.md`<br>`docs/04-procedure.md` | — | — | — | #4 |
