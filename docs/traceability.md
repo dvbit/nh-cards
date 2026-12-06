@@ -87,7 +87,7 @@ Requirement → documents that state it → code that implements it → tests th
 | GH-011 | Repository is the source of truth; chats need write access | must | approved | inspection | `docs/05-github.md` | — | — | — | — |
 | GH-012 | Mockups reach the repository as showcase pages and compositions | should | approved | inspection | `docs/05-github.md` | — | — | — | — |
 | GH-013 | Semver, changelog, HACS | should | approved | inspection | `CLAUDE.md`<br>`docs/05-github.md` | `.github/workflows/hassfest.yml`<br>`.github/workflows/validate.yml` | — | — | — |
-| GH-014 | Distribution checks on every pull request | must | approved | script | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/05-github.md` | — | — | `548129f` | — |
+| GH-014 | Distribution checks on every pull request | must | approved | script | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/05-github.md` | — | — | `548129f` `196a3eb` | — |
 
 ## DOC
 
@@ -114,7 +114,7 @@ Requirement → documents that state it → code that implements it → tests th
 | ARC-002 | No style conditionals in src/ | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | — | `test/rules.test.ts` | — | — |
 | ARC-003 | A composition uses only the view-model and its style's parts | must | approved | inspection | `CLAUDE.md`<br>`docs/02-styles.md` | — | — | — | — |
 | ARC-004 | Same YAML config in every style | must | approved | test | `CLAUDE.md`<br>`README.md` | — | — | — | #1 |
-| ARC-005 | Host independence | must | approved | script | `CLAUDE.md` | `src/core/types.ts` | `test/rules.test.ts` | — | #1 |
+| ARC-005 | Host independence | must | approved | script | `CLAUDE.md` | `src/core/types.ts` | `test/rules.test.ts` | `e790eb5` | #1 |
 | ARC-006 | Sources of truth | must | approved | inspection | `CLAUDE.md`<br>`docs/03-workflow.md` | — | — | — | #1 |
 | ARC-007 | Changes propagate to copies in the same change | must | approved | inspection | `CLAUDE.md`<br>`docs/03-workflow.md` | — | — | — | — |
 | ARC-008 | A card is one custom element that works on its own | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md` | `src/cards/dev-test/logic.ts`<br>`src/cards/index.ts`<br>`src/core/card-element.ts` | `test/core/card-element.test.ts` | `a0db42b` | #1 |
@@ -141,7 +141,7 @@ Requirement → documents that state it → code that implements it → tests th
 | HST-005 | BaseCard hides HA's own card chrome with frame: none | must | approved | device-test | `CLAUDE.md`<br>`docs/01-architecture.md` | `hosts/lovelace/base-card.ts` | `test/hosts.test.ts` | `a0db42b` | #4 |
 | HST-006 | Development and test dashboard | should | approved | inspection | `docs/03-workflow.md`<br>`examples/README.md` | `custom_components/nh/__init__.py`<br>`vite.config.ts` | — | — | — |
 | HST-007 | HA test in both hosts | must | approved | device-test | `CLAUDE.md` | — | — | — | #1 |
-| HST-008 | Installable from the Home Assistant Marketplace | must | approved | inspection | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/05-github.md` | `.github/workflows/hassfest.yml`<br>`.github/workflows/validate.yml`<br>`scripts/gen-brand.mjs` | — | `548129f` | — |
+| HST-008 | Installable from the Home Assistant Marketplace | must | approved | inspection | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/05-github.md` | `.github/workflows/hassfest.yml`<br>`.github/workflows/validate.yml`<br>`scripts/gen-brand.mjs` | — | `548129f` `196a3eb` | — |
 
 ## LAY
 
@@ -159,7 +159,7 @@ Requirement → documents that state it → code that implements it → tests th
 
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| PNL-001 | Panel elements follow the three layers | must | approved | inspection | `CLAUDE.md` | `hosts/panel/nh-panel.ts` | — | — | #1 |
+| PNL-001 | Panel elements follow the three layers | must | approved | inspection | `CLAUDE.md` | `hosts/panel/nh-panel.ts` | — | `e790eb5` | #1 |
 | PNL-002 | The panel layout is configuration, not code | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`README.md`<br>`docs/01-architecture.md` | — | — | — | #1, #4 |
 | PNL-003 | Room views default to the area's picture | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md` | — | — | — | #4 |
 | PNL-004 | Area without picture shows plain ground | must | approved | test | `docs/01-architecture.md` | — | — | — | #4 |
