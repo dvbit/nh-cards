@@ -10,19 +10,18 @@ At the start of a chat, read this file first, then only what "Read for this step
 | Path | B — Style setup (Neumorphic) |
 | Active element | style `neumorphic` |
 | Branch | `style/neumorphic` (from `main` at `d3bf1ed`) |
-| Step | B.3 done (G-B2 passed); next: B.4 (`parts.css`, `parts/`, `gallery.html`, `build-tokens`, `index.ts`, gallery screenshots) — proposal not started |
+| Step | B.4 done; next: B.5 (gallery and theme shown to the owner, G-B3) — proposal not started |
 | Active styles | `neumorphic` (`material: neumorphic`) — Design System "Neumorphism club": https://claude.ai/artifact/WaPSrkYDvZuPL5HkCYD6dD [MET-010] |
-| Waiting for | nothing: next I propose B.4 and wait for the owner's ok before writing |
+| Waiting for | nothing: next I propose B.5 and wait for the owner's ok |
 
 ## Next action
-**B.4** — propose, then write: `styles/neumorphic/parts.css` (one section per part of `controls.json`, plus `.nh-tile`, typography, the `[data-frame="none"]` rule, the five states, 44 px targets, focus, `prefers-reduced-motion`), `parts/` for `slider`, `dial` and `confirm-hold` (drag and hold behaviour), `index.ts` (entry point, STY-040), `gallery.html` (parts in the style's typical composition; `backdrop-frame` on the bright and dark fixtures, light and dark), then `node scripts/build-tokens.mjs neumorphic` green (full run, controls.json now exists) and the gallery screenshots with `npm run screenshots`. No owner gate at B.4 (script passes); G-B3 is at B.5. [MET-016, STY-014, STY-031, STY-039, STY-040]
+**B.5** — show the owner the gallery screenshots (light and dark, `styles/neumorphic/screenshots/`) and give `styles/neumorphic/theme.yaml` to try on a standard HA dashboard. Run the readability measurements first and report them: contrast of the caption on the `scrim` over the bright and dark fixtures, light and dark; `frame: none` on `ground`; text, icons and controls against 4.5:1 / 3:1 (A11Y-006, A11Y-007); the one shadow-over-photo risk; and whether `backdrop-filter`/blur is used (it is not). Gate **G-B3:** parts and theme approved, treatment (`framed`) and scrim approved on both fixtures, `frame: none` approved. [MET-016, A11Y-006, A11Y-007, PERF-015]
 
 ## Read for this step [MET-009, MET-049]
-- `docs/04-procedure.md` § 3 (Path B, B.4)
-- `docs/02-styles.md` § 2, § 5 (backdrops), § 6 (frame), § 7 (a11y in parts)
-- `styles/neumorphic/controls.json`, `tokens.json`, `SOURCE.md`; `styles/_template/parts.css`, `index.ts`
-- `requirements/STY.yaml`, `requirements/A11Y.yaml`, `requirements/CTL.yaml`
-- the Design System "Neumorphism club" (components are examples)
+- `docs/04-procedure.md` § 3 (Path B, B.5)
+- `docs/02-styles.md` § 5 (readability test), § 6 (frame)
+- `styles/neumorphic/tokens.json`, `parts.css`, `gallery.html`, `screenshots/`, `theme.yaml`
+- `requirements/A11Y.yaml` (A11Y-001, A11Y-006 to A11Y-010)
 
 ## Open decisions
 
@@ -38,6 +37,7 @@ At the start of a chat, read this file first, then only what "Read for this step
 |---|---|---|---|
 | 2026-12-06 | setup | A.3 / G-A | **G-A passed (owner ok):** NH panel in the sidebar and `custom:nh-dev-test` in the Lovelace test dashboard, both on HA 2026.12.0 (installed from the Marketplace); with one style the `material:` switch check does not apply; the GlassHome baseline is deferred to the first card's C.6 (PR #7); budgets fixed (100 kB gzip, 1280 px, 10 s) [MET-012, PERF-007, PERF-019, PERF-011] |
 | 2026-12-06 | setup | A.3 step 3 | Lovelace test dashboard `NH test` with two `custom:nh-dev-test` cards (a real light and an unknown entity): both render the explicit "no style available" state, the generated editor opens, no "custom element doesn't exist" error (owner screenshot); README install section now has the full `nh:` block [HST-002, HST-004, HST-008] |
+| 2026-12-07 | style/neumorphic | B.4 | `styles/neumorphic/parts.css` (15 parts, five states, 44 px targets, focus, reduced motion, `[data-frame="none"]`); `parts/` light-DOM elements `nh-neumorphic-{slider,dial,confirm-hold,keypad}` (local value, throttled `nh-change`, hold-to-confirm, PIN never stored); `index.ts` registers the style; `gallery.html` and light/dark screenshots; 23 tests; `build-tokens` green. **Changes against the approved B.3:** the ConfirmGate fills like a bar instead of a ring (a ring on a pill key needs more than transform and opacity, CLAUDE.md 14.2), and `keypad` has behaviour too (it holds the digits). `tsconfig` now includes `styles/` [CTL-003, STY-014, STY-039, STY-040, SEC-002, SEC-003, A11Y-002, A11Y-003, A11Y-004, A11Y-005, PERF-005] |
 | 2026-12-07 | style/neumorphic | B.3 / G-B2 | **G-B2 passed (owner ok):** 15 parts (`key`, `switch`, `slider`, `scale`, `dial`, `key-group`, `chip`, `well`, `swatch-row`, `sparkline`, `log`, `frame`, `backdrop-frame`, `keypad`, `confirm-hold`) and the map of all 16 controls / 21 cases in `styles/neumorphic/controls.json`; defaults confirmed: mode-select many = wrapping `key-group`, level discrete-many = `slider` with snapped steps, ConfirmGate = hold-to-confirm with PIN through `keypad`; framed backdrop with flat scrim; § E parts table added to CHECKLIST [CTL-003, CTL-004, STY-031, SEC-002] |
 | 2026-12-07 | style/neumorphic | B.2b | font loader: `src/core/fonts.ts` (one `<link>` per query, `display=swap`, only `family=…` queries), `-custom` overrides in `tokens.css`, layout `font:` and HA theme keys, `font: system` opt-out, hooked in `nh-card` and `nh-panel`; tests; README Fonts section [STY-041, STY-043, STY-044] |
 | 2026-12-07 | style/neumorphic | B.2 | `styles/neumorphic/tokens.json` + `SOURCE.md` (owner ok on the whole table); contract extended: `font.mono`, optional `font.google`, `elevation.on` (STY-041, STY-042); `build-tokens --tokens-only`; `tokens.css` and `theme.yaml` generated; contrast of the colour pairs checked (AA in light and dark); `test/tokens.test.ts` [MET-015, STY-001, STY-025, STY-041, STY-042] |

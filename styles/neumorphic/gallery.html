@@ -1,0 +1,231 @@
+<!doctype html>
+<!-- @req STY-039, STY-014, A11Y-006, A11Y-007 -->
+<!-- Neumorphic gallery: every part of controls.json in its states and cases, the framed backdrop on the bright and the dark
+     fixture, and frame: none. Static markup with the style's own classes (tokens.css + parts.css). ?mode=light|dark.
+     Screenshots: npm run screenshots (never by hand). Sample texts are English only: this page ships nowhere. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Neumorphic — parts gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" />
+<link rel="stylesheet" href="tokens.css" />
+<link rel="stylesheet" href="parts.css" />
+<style>
+  /* artboard layout only (CLAUDE.md 4.2): no colours, shadows or sizes of the style */
+  body { margin: 0; }
+  .nh-root { width: 720px; padding: 24px; display: grid; gap: 24px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .col { display: grid; gap: 16px; align-content: start; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .cap { margin: 0; }
+  [hidden] { display: none; }
+  .ph { height: 120px; }
+</style>
+</head>
+<body>
+<div class="nh-root" id="root" data-mode="light">
+
+  <header class="col">
+    <span class="nh-label">Neumorphic · parts gallery</span>
+    <span class="nh-hero">Out is off, in is on</span>
+    <span class="nh-title">Title 16 · <span class="nh-numeral">numeral 21.5</span> · <span class="nh-label">label</span></span>
+  </header>
+
+  <div class="grid">
+    <section class="nh-tile col" aria-label="key">
+      <span class="nh-label cap">key · action, transport</span>
+      <div class="row">
+        <button class="nh-key" type="button">Scene</button>
+        <button class="nh-key" type="button" data-variant="primary">Run</button>
+        <button class="nh-key" type="button" aria-pressed="true">On</button>
+      </div>
+      <div class="row">
+        <button class="nh-key" type="button" data-state="pending" aria-busy="true">Pending</button>
+        <button class="nh-key" type="button" data-state="unavailable" aria-disabled="true">Unavailable</button>
+        <button class="nh-key" type="button" data-state="error">Error</button>
+      </div>
+      <div class="row" role="group" aria-label="transport">
+        <button class="nh-key" type="button" aria-label="previous">⏮</button>
+        <button class="nh-key" type="button" aria-label="pause" aria-pressed="true">⏸</button>
+        <button class="nh-key" type="button" aria-label="next">⏭</button>
+      </div>
+    </section>
+
+    <section class="nh-tile col" aria-label="switch">
+      <span class="nh-label cap">switch · toggle</span>
+      <div class="row">
+        <button class="nh-switch" type="button" role="switch" aria-checked="false" aria-label="off"><span class="nh-switch-thumb"></span></button>
+        <button class="nh-switch" type="button" role="switch" aria-checked="true" aria-label="on"><span class="nh-switch-thumb"></span></button>
+      </div>
+      <div class="row">
+        <button class="nh-switch" type="button" role="switch" aria-checked="true" data-state="pending" aria-busy="true" aria-label="pending"><span class="nh-switch-thumb"></span></button>
+        <button class="nh-switch" type="button" role="switch" aria-checked="false" data-state="unavailable" aria-label="unavailable"><span class="nh-switch-thumb"></span></button>
+        <button class="nh-switch" type="button" role="switch" aria-checked="false" data-state="error" aria-label="error"><span class="nh-switch-thumb"></span></button>
+      </div>
+      <span class="nh-label cap">chip · summary</span>
+      <div class="row">
+        <button class="nh-chip" type="button" data-tone="on"><span class="nh-chip-body"><span class="nh-dot"></span>3 lights</span></button>
+        <button class="nh-chip" type="button" data-tone="off"><span class="nh-chip-body"><span class="nh-dot"></span>Doors</span></button>
+        <button class="nh-chip" type="button" data-tone="alarm"><span class="nh-chip-body"><span class="nh-dot"></span>1 window</span></button>
+        <button class="nh-chip" type="button" data-tone="unavailable"><span class="nh-chip-body"><span class="nh-dot"></span>Hub</span></button>
+      </div>
+    </section>
+  </div>
+
+  <div class="grid">
+    <section class="nh-tile col" aria-label="slider">
+      <span class="nh-label cap">slider · level continuous, duration</span>
+      <div class="nh-slider" style="--nh-value: 62" role="slider" tabindex="0" aria-label="Brightness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62">
+        <div class="nh-slider-track"><div class="nh-slider-fill"></div></div><div class="nh-slider-thumb"></div>
+      </div>
+      <span class="nh-label cap">discrete-many · 10 steps</span>
+      <div class="nh-slider" data-steps style="--nh-value: 33; --nh-steps: 10" role="slider" tabindex="0" aria-label="Speed" aria-valuemin="1" aria-valuemax="10" aria-valuenow="4">
+        <div class="nh-slider-track"><div class="nh-slider-fill"></div></div><div class="nh-slider-thumb"></div>
+      </div>
+      <span class="nh-label cap">pending · unavailable · error</span>
+      <div class="nh-slider" data-state="pending" style="--nh-value: 40" role="slider" aria-label="pending" aria-valuenow="40"><div class="nh-slider-track"><div class="nh-slider-fill"></div></div><div class="nh-slider-thumb"></div></div>
+      <div class="nh-slider" data-state="unavailable" style="--nh-value: 40" role="slider" aria-label="unavailable" aria-valuenow="40"><div class="nh-slider-track"><div class="nh-slider-fill"></div></div><div class="nh-slider-thumb"></div></div>
+      <div class="nh-slider" data-state="error" style="--nh-value: 40" role="slider" aria-label="error" aria-valuenow="40"><div class="nh-slider-track"><div class="nh-slider-fill"></div></div><div class="nh-slider-thumb"></div></div>
+    </section>
+
+    <section class="nh-tile col" aria-label="scale and dial">
+      <span class="nh-label cap">scale · level discrete-few (3 speeds)</span>
+      <div class="nh-scale" role="radiogroup" aria-label="Speed">
+        <button class="nh-scale-step" type="button" role="radio" aria-checked="false">1</button>
+        <button class="nh-scale-step" type="button" role="radio" aria-checked="true">2</button>
+        <button class="nh-scale-step" type="button" role="radio" aria-checked="false">3</button>
+      </div>
+      <span class="nh-label cap">dial · setpoint</span>
+      <div class="row">
+        <div class="nh-dial" style="--nh-value: 55" role="slider" tabindex="0" aria-label="Target" aria-valuemin="10" aria-valuemax="30" aria-valuenow="21" aria-valuetext="21 °C">
+          <div class="nh-dial-arc"></div><div class="nh-dial-knob"></div><div class="nh-dial-readout nh-numeral">21°</div>
+        </div>
+        <div class="nh-dial" data-state="unavailable" style="--nh-value: 30" role="slider" aria-label="unavailable" aria-valuenow="16">
+          <div class="nh-dial-arc"></div><div class="nh-dial-knob"></div><div class="nh-dial-readout nh-numeral">16°</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="grid">
+    <section class="nh-tile col" aria-label="key-group, well">
+      <span class="nh-label cap">key-group · mode-select few</span>
+      <div class="nh-key-group" role="radiogroup" aria-label="Mode">
+        <button class="nh-key" type="button" role="radio" aria-checked="true">Heat</button>
+        <button class="nh-key" type="button" role="radio" aria-checked="false">Cool</button>
+        <button class="nh-key" type="button" role="radio" aria-checked="false">Auto</button>
+      </div>
+      <span class="nh-label cap">key-group · mode-select many</span>
+      <div class="nh-key-group" data-case="many" role="radiogroup" aria-label="Scene">
+        <button class="nh-key" type="button" role="radio" aria-checked="false">Morning</button>
+        <button class="nh-key" type="button" role="radio" aria-checked="false">Day</button>
+        <button class="nh-key" type="button" role="radio" aria-checked="true">Evening</button>
+        <button class="nh-key" type="button" role="radio" aria-checked="false">Night</button>
+        <button class="nh-key" type="button" role="radio" aria-checked="false">Movie</button>
+        <button class="nh-key" type="button" role="radio" aria-checked="false">Dinner</button>
+        <button class="nh-key" type="button" role="radio" aria-checked="false">Away</button>
+      </div>
+      <span class="nh-label cap">well · state and reading</span>
+      <div class="nh-well" data-tone="on"><span class="nh-dot"></span><span class="nh-state-text">Heating</span></div>
+      <div class="nh-well" data-tone="alarm"><span class="nh-dot"></span><span class="nh-state-text">Triggered</span></div>
+      <div class="nh-well" data-tone="off"><span class="nh-dot"></span><span class="nh-state-text">Off</span></div>
+      <div class="nh-well" data-state="error"><span class="nh-state-text">Error</span></div>
+      <div class="nh-well"><span class="nh-hero">21.5</span><span class="nh-well-unit nh-numeral">°C</span></div>
+    </section>
+
+    <section class="nh-tile col" aria-label="swatch-row, sparkline, log">
+      <span class="nh-label cap">swatch-row · color</span>
+      <div class="nh-swatch-row" role="radiogroup" aria-label="Colour">
+        <button class="nh-swatch" type="button" role="radio" aria-checked="true" style="--nh-swatch: var(--nh-color-accent)" aria-label="accent"></button>
+        <button class="nh-swatch" type="button" role="radio" aria-checked="false" style="--nh-swatch: var(--nh-color-danger)" aria-label="danger"></button>
+        <button class="nh-swatch" type="button" role="radio" aria-checked="false" style="--nh-swatch: var(--nh-color-ink-muted)" aria-label="muted"></button>
+      </div>
+      <div class="nh-slider" style="--nh-value: 45" role="slider" aria-label="Temperature" aria-valuenow="45">
+        <div class="nh-slider-track nh-swatch-track" style="--nh-swatch-gradient: linear-gradient(to right, var(--nh-color-danger), var(--nh-color-ink-muted), var(--nh-color-accent))"></div><div class="nh-slider-thumb"></div>
+      </div>
+      <span class="nh-label cap">sparkline · trend</span>
+      <div class="nh-sparkline"><svg viewBox="0 0 120 40" preserveAspectRatio="none" role="img" aria-label="24 hours"><polyline class="nh-sparkline-line" points="0,30 15,26 30,28 45,18 60,22 75,12 90,16 105,8 120,10"/></svg></div>
+      <span class="nh-label cap">log · events</span>
+      <ul class="nh-log">
+        <li class="nh-log-item" data-tone="on"><span class="nh-numeral">08:12</span><span class="nh-dot"></span><span>Front door locked</span></li>
+        <li class="nh-log-item" data-tone="alarm"><span class="nh-numeral">07:40</span><span class="nh-dot"></span><span>Motion in garage</span></li>
+        <li class="nh-log-item" data-tone="off"><span class="nh-numeral">06:05</span><span class="nh-dot"></span><span>Lights off</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="grid">
+    <section class="nh-tile col" aria-label="keypad, confirm-hold">
+      <span class="nh-label cap">keypad</span>
+      <div class="nh-keypad">
+        <div class="nh-well nh-keypad-display" role="status">••&nbsp;</div>
+        <div class="nh-keypad-keys">
+          <button class="nh-key" type="button">1</button><button class="nh-key" type="button">2</button><button class="nh-key" type="button">3</button>
+          <button class="nh-key" type="button">4</button><button class="nh-key" type="button">5</button><button class="nh-key" type="button">6</button>
+          <button class="nh-key" type="button">7</button><button class="nh-key" type="button">8</button><button class="nh-key" type="button">9</button>
+          <button class="nh-key" type="button" aria-label="clear">⌫</button><button class="nh-key" type="button">0</button><button class="nh-key" data-variant="primary" type="button" aria-label="enter">↵</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="nh-tile col" aria-label="confirm-hold, frame">
+      <span class="nh-label cap">confirm-hold · ConfirmGate</span>
+      <div class="row">
+        <button class="nh-confirm-hold" type="button"><span class="nh-confirm-hold-fill"></span><span class="nh-confirm-hold-label">Unlock</span></button>
+        <button class="nh-confirm-hold" type="button" data-holding style="--nh-hold: 60"><span class="nh-confirm-hold-fill"></span><span class="nh-confirm-hold-label">Holding…</span></button>
+      </div>
+      <div class="row">
+        <button class="nh-confirm-hold" type="button" data-state="unavailable"><span class="nh-confirm-hold-fill"></span><span class="nh-confirm-hold-label">Unavailable</span></button>
+        <button class="nh-confirm-hold" type="button" data-state="error"><span class="nh-confirm-hold-fill"></span><span class="nh-confirm-hold-label">Error</span></button>
+      </div>
+      <span class="nh-label cap">frame · media-frame</span>
+      <div class="nh-frame" style="--nh-aspect: 16 / 9"><img src="../../test/fixtures/backdrop/dark.png" alt="" /></div>
+    </section>
+  </div>
+
+  <section class="nh-tile col" aria-label="backdrop-frame">
+    <span class="nh-label cap">backdrop-frame · framed, scrim under the caption · bright fixture, dark fixture, loading</span>
+    <div class="grid">
+      <div class="nh-backdrop-frame" data-status="ready" style="--nh-focus-x: 50%; --nh-focus-y: 30%">
+        <img class="nh-backdrop-image" src="../../test/fixtures/backdrop/bright.png" alt="" />
+        <div class="ph"></div>
+        <div class="nh-backdrop-caption"><span class="nh-dot"></span><span class="nh-state-text">Living room</span><span class="nh-numeral">21.5°</span></div>
+      </div>
+      <div class="nh-backdrop-frame" data-status="ready" style="--nh-focus-x: 50%; --nh-focus-y: 30%">
+        <img class="nh-backdrop-image" src="../../test/fixtures/backdrop/dark.png" alt="" />
+        <div class="ph"></div>
+        <div class="nh-backdrop-caption"><span class="nh-dot"></span><span class="nh-state-text">Garden</span><span class="nh-numeral">9.0°</span></div>
+      </div>
+    </div>
+    <div class="nh-backdrop-frame" data-status="loading">
+      <div class="nh-backdrop-inner"><span class="nh-state-text">Loading or missing: the frame stays a flat sunken area, the content is complete</span></div>
+    </div>
+  </section>
+
+  <section class="col" data-frame="none" aria-label="frame none">
+    <span class="nh-label cap">frame: none · no border, background or shadow on the tile; states live in the content</span>
+    <div class="nh-tile row">
+      <button class="nh-key" type="button">Off</button>
+      <button class="nh-key" type="button" aria-pressed="true">On</button>
+      <button class="nh-key" type="button" data-state="pending" aria-busy="true">Pending</button>
+      <button class="nh-key" type="button" data-state="unavailable">Unavailable</button>
+      <button class="nh-key" type="button" data-state="error">Error</button>
+    </div>
+    <div class="nh-tile row">
+      <button class="nh-switch" type="button" role="switch" aria-checked="false" aria-label="off"><span class="nh-switch-thumb"></span></button>
+      <button class="nh-switch" type="button" role="switch" aria-checked="true" aria-label="on"><span class="nh-switch-thumb"></span></button>
+      <span class="nh-state-text">Living room light</span>
+    </div>
+  </section>
+
+</div>
+<script>
+  // ?mode=light|dark picks the mode for the screenshot script; nothing else is scripted here
+  const mode = new URLSearchParams(location.search).get("mode") === "dark" ? "dark" : "light";
+  document.getElementById("root").dataset.mode = mode;
+</script>
+</body>
+</html>

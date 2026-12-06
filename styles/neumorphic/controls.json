@@ -17,7 +17,7 @@
     "frame": "Image set into a recessed frame (media-frame: cover art, camera).",
     "backdrop-frame": "The framed backdrop treatment: image in a recessed frame, flat color.scrim under the text, no blur (CLAUDE.md 15).",
     "keypad": "3x4 grid of keys plus a well display, for codes.",
-    "confirm-hold": "ConfirmGate: a key with a ring that fills while held; PIN variant opens the keypad (SEC-002)."
+    "confirm-hold": "ConfirmGate: a key that fills while held (transform only); the PIN variant uses the keypad part (SEC-002)."
   },
   "map": {
     "toggle": { "default": "switch" },
