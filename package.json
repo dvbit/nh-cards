@@ -14,7 +14,9 @@
     "screenshots": "node scripts/screenshots.mjs",
     "trace": "node scripts/trace.mjs",
     "check": "node scripts/build-tokens.mjs && node scripts/screenshots.mjs && node scripts/trace.mjs",
-    "fixtures": "node scripts/gen-backdrop-fixtures.mjs"
+    "fixtures": "node scripts/gen-backdrop-fixtures.mjs",
+    "brand": "node scripts/gen-brand.mjs",
+    "bundle-size": "node scripts/check-bundle.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

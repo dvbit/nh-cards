@@ -10,12 +10,12 @@ At the start of a chat, read this file first, then only what "Read for this step
 | Path | A — Project setup |
 | Active element | — (setup) |
 | Branch | `setup` (from `main` at `4dc004b`; PR #5 merged) |
-| Step | A.3 (proposed, not started; A.2 closed, gate: build and tests pass) |
+| Step | A.3 in progress: step 1 = Marketplace route (repository prepared; waiting for the owner to install) |
 | Active styles | `neumorphic` (`material: neumorphic`) — Design System "Neumorphism club": https://claude.ai/artifact/WaPSrkYDvZuPL5HkCYD6dD [MET-010] |
-| Waiting for | the owner's ok to start A.3 (needs your HA and the wall tablet) |
+| Waiting for | the owner: push `setup`, make the repo public, set description/topics (Claude does it once the push succeeds), then install from the Marketplace on HA 2026.12.0 and report; also the wall tablet model and browser |
 
 ## Next action
-A.3 — Claude guides the owner, step by step: (1) build the bundle (`npm run build`) or start `npm run dev`; (2) install the `nh` integration in HA (copy `custom_components/nh/` and `www/nh.js`, or `dev_url` to the dev server) and add `nh:` to `configuration.yaml`; (3) create the Lovelace test dashboard with `custom:nh-dev-test`; (4) install GlassHome temporarily as an add-on; (5) fix the bundle-size budget and the image budgets (decoded-size ceiling, refresh minimum). **G-A:** the NH panel appears in the sidebar showing a test card; the same card works in the Lovelace test dashboard; with two or more active styles both switch with `material:` (one style: not applicable); baseline benchmark against GlassHome on the wall tablet recorded in `docs/benchmarks.md`. [MET-012, PERF-007, PERF-019, PERF-011]
+A.3 — Claude guides the owner, step by step: (1) **install through the Marketplace**: Settings → Marketplace → Add from link → `https://github.com/dvbit/nh-cards` (Integration), download NH, restart, add `nh:` to `configuration.yaml`, restart (the bundle is committed, route A; no file copy); (2) check that the NH panel appears in the sidebar; (3) create the Lovelace test dashboard with `custom:nh-dev-test`; (4) install GlassHome temporarily as an App; (5) budgets are fixed (`docs/benchmarks.md`: 100 kB gzip, 1280 px, 10 s). **G-A:** the NH panel appears in the sidebar showing a test card; the same card works in the Lovelace test dashboard; with two or more active styles both switch with `material:` (one style: not applicable); baseline benchmark against GlassHome on the wall tablet recorded in `docs/benchmarks.md`. [MET-012, HST-008, PERF-007, PERF-019, PERF-011]
 
 Note for A.3: no style exists yet, so the test card shows its explicit error state "no style available" (the panel and Lovelace hosts are what is being proven). A visible test card needs the Neumorphic style (Path B, after A.4); the owner may prefer to run B.1–B.5 first. To decide at the start of A.3.
 
@@ -24,7 +24,7 @@ Note for A.3: no style exists yet, so the test card shows its explicit error sta
 - `docs/05-github.md`
 - `CHECKLIST.md` § A–B
 - `requirements/MET.yaml`, `requirements/GH.yaml`, `requirements/HST.yaml`, `requirements/PERF.yaml` (only the entries the step touches)
-- `README.md` § Commands; `custom_components/nh/__init__.py` (the configuration keys)
+- `README.md` § Install and § Commands; `custom_components/nh/__init__.py` (the configuration keys); `docs/benchmarks.md`
 
 ## Open decisions
 
@@ -37,6 +37,7 @@ Note for A.3: no style exists yet, so the test card shows its explicit error sta
 
 | Date | Element | Step | Outcome |
 |---|---|---|---|
+| 2026-12-06 | setup | A.3 step 1 | Marketplace/HACS-compliant repository (owner decisions: public repo, route A = committed bundle, generated "NH" icon): `custom_components/nh/brand/` (icon, logo, `npm run brand`), `www/nh.js` committed (maps ignored, `sourcemap: "hidden"`), manifest keys in hassfest order, workflows `validate.yml` (HACS) and `hassfest.yml`, `check.yml` gained the bundle-size budget and a freshness check; README install section; budgets fixed: 100 kB gzip, 1280 px, 10 s [HST-008, GH-014, GH-001, PERF-007, PERF-019]. Not yet validated by the HACS/hassfest actions (they run on GitHub) |
 | 2026-12-06 | setup | A.2 | repository and core: Vite + TS + Lit single bundle (39.9 kB, 13.2 kB gzip), Vitest (70 tests), ESLint, `mock-hass`; `src/core` (define, schema, i18n, style registry, conditions, actions with ConfirmGate, hass-subscriptions, backdrop resolver and loader, card element), `src/controls` (types and builders), `dev-test` card; fixtures `test/fixtures/backdrop/` bright and dark; `hosts/lovelace` (`BaseCard`, `nh-editor`), `hosts/panel` (`nh-panel`), `hosts/entry.ts`; `custom_components/nh` (panel, bundle, extra JS URL, layout from `nh-layout.yaml`; compiles, **not yet run in HA**); new requirement STY-040 (style entry point `styles/<style>/index.ts`, template added); CI runs lint, tests and build; **gate passed: build and tests pass** [MET-011, ARC-017, ARC-018, HST-003, HST-004, A11Y-009, STY-040] |
 | 2026-12-06 | setup | A.1 | one style to start: Neumorphic, `material: neumorphic`; Design System "Neumorphism club" received (link in "Now"); Neumorphic column added to `CHECKLIST.md` § D and its M · C · P columns to § F and § H; A1 ticked; PR #5 recorded as merged [MET-010] |
 | 2026-12-06 | method/traceability | method change | traceability: every rule is a requirement with a stable ID in `requirements/<AREA>.yaml` (208 retrofitted from CLAUDE.md, docs/, tokens, controls, catalog, i18n and scripts; `introduced_in` from the history of PR #1–#4); inline `[ID]` tags in CLAUDE.md and docs/; `@req` tags in scripts and JSON; `scripts/trace.mjs` (in `npm run check`) generates `docs/traceability.md`; PR template with Requirements table; GitHub Action; CLAUDE.md §16; procedure C.1/C.4/C.5/C.7 and the STATUS reading lists name registry files; PR #5 opened, comments with the IDs added to PR #1–#4 (history not rewritten) |

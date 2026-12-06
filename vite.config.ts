@@ -7,7 +7,7 @@ export default defineConfig({
   build: {
     outDir: "custom_components/nh/www",
     emptyOutDir: true,
-    sourcemap: true,
+    sourcemap: "hidden", // maps stay local (git-ignored); the committed bundle does not point to them
     lib: { entry: "hosts/entry.ts", formats: ["es"], fileName: () => "nh.js" },
     rollupOptions: { output: { codeSplitting: false } },
     target: "es2022",

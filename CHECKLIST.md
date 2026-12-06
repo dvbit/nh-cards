@@ -13,10 +13,11 @@ For a new style: add its column in D, its table in E and its three columns in F 
 | A2b | Integration `nh`: registers the panel, serves the bundle, registers the Lovelace resource (A.2) — written and compiles; not yet run in HA (A.3) | [~] | F1 |
 | A3 | Panel visible in HA + Lovelace test dashboard, dev bundle from the dev server (A.3, gate G-A) [MET-012] | [ ] | F1 |
 | A3b | GlassHome installed temporarily as an add-on (benchmark) | [ ] | F1 |
-| A3c | Bundle-size budget fixed [PERF-007] | [ ] | F1 |
+| A3c | Bundle-size budget fixed: 100 kB gzip, checked by `npm run bundle-size` [PERF-007] | [x] | F1 |
 | A3d | Benchmark baseline at G-A (`docs/benchmarks.md`) [PERF-011] | [ ] | F1 |
 | A3e | Benchmark after the first two cards [PERF-011] | [ ] | F1 |
-| A3f | Image budgets fixed: decoded-size ceiling, refresh minimum (CLAUDE.md §14.5) [PERF-019] | [ ] | F1 |
+| A3f | Image budgets fixed: decoded-size ceiling 1280 px, refresh minimum 10 s (CLAUDE.md §14.5) [PERF-019] | [x] | F1 |
+| A3g | Marketplace-compliant repository: public, brand images, committed bundle, HACS + hassfest workflows [HST-008, GH-014] | [~] | F1 |
 | A4 | Private GitHub repository, rules of `docs/05-github.md` applied | [ ] | F1 |
 | A4b | Screenshot script working (`npm run screenshots`) | [ ] | F1 |
 | A4c | Claude Project with instructions pointing to the repository | [ ] | F1 |
