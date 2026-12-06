@@ -1,0 +1,11 @@
+{
+  "domain": "nh",
+  "name": "NH",
+  "codeowners": ["@dvbit"],
+  "dependencies": ["http", "frontend", "panel_custom"],
+  "documentation": "https://github.com/dvbit/nh-cards",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/dvbit/nh-cards/issues",
+  "requirements": [],
+  "version": "0.0.1"
+}

@@ -49,16 +49,30 @@ nh-cards/
     └── trace.mjs           ← validates the requirements registry and the tags; generates docs/traceability.md
 ```
 
-`src/`, `hosts/`, `custom_components/nh/` and the `styles/<style>/cards|panel|parts|showcase/` folders are created during Paths A, B and C.
+`src/`, `hosts/`, `test/` and `custom_components/nh/` exist since step A.2; the `styles/<style>/cards|panel|parts|showcase/` folders are created during Paths B and C.
+
+## Install (Home Assistant 2026.11 or later)
+1. **Settings → Marketplace → ⋮ → Add from link**, paste `https://github.com/dvbit/nh-cards`, category **Integration**.
+2. Download **NH**, restart Home Assistant.
+3. Add `nh:` to `configuration.yaml` (options: `sidebar_title`, `sidebar_icon`, `require_admin`, `layout_file`), restart again.
+
+The NH panel appears in the sidebar and the cards are available as `custom:nh-<name>` on any dashboard.
 
 ## Commands
 
 ```bash
-npm install                 # once (playwright-core for the screenshots)
+npm install                 # once
+npm run dev                 # vite dev server on :5173: point `nh: dev_url:` at it (docs/05-github.md, step A.3)
+npm run build               # typecheck + the single bundle in custom_components/nh/www/nh.js (committed: it is what the Marketplace installs)
+npm test                    # vitest (logic, core, hosts)
+npm run lint                # eslint
+npm run fixtures            # regenerates test/fixtures/backdrop/ (bright, dark)
+npm run brand               # regenerates custom_components/nh/brand/ (icon, logo)
+npm run bundle-size         # gzip size of the built bundle against the budget (100 kB)
 npm run tokens              # validates all styles and generates styles/*/tokens.css
 npm run screenshots         # regenerates the showcase screenshots
 npm run trace               # validates the requirements registry and tags, regenerates docs/traceability.md
-npm run check               # all three: run before every pull request
+npm run check               # tokens + screenshots + trace: run before every pull request, together with npm test, npm run lint and npm run build
 ```
 
 Screenshots need Chrome/Chromium: `CHROME_PATH=/path/to/chrome npm run screenshots`, or once `npx playwright-core install chromium`.

@@ -5,5 +5,9 @@
   "state.unavailable": "no disponible",
   "error.card_not_available": "tarjeta no disponible para {style}",
   "error.composition_missing": "falta la composición para {style}",
-  "confirm.hold": "mantén pulsado para confirmar"
+  "confirm.hold": "mantén pulsado para confirmar",
+  "error.no_style": "ningún estilo disponible",
+  "error.invalid_config": "configuración no válida: {message}",
+  "error.render": "error de la tarjeta: {message}",
+  "panel.empty": "El diseño aún no tiene vistas"
 }

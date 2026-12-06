@@ -93,3 +93,18 @@ requirements:
       pr: 1
       commit: b8a671a
     history: []
+  - id: HST-008
+    title: Installable from the Home Assistant Marketplace
+    statement: The nh integration shall be installable from the Home Assistant Marketplace with "Add from
+      link" on the public repository, with no manual file copy - the repository root holds hacs.json,
+      custom_components/nh/ holds the manifest, the brand images (brand/icon.png and brand/logo.png) and
+      the built bundle www/nh.js, committed and up to date with the sources.
+    rationale: One install path for the owner and for users; the Marketplace is how Home Assistant 2026.11 and later distributes community integrations.
+    source: docs/05-github.md; owner decision at A.3
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: null
+    history: []

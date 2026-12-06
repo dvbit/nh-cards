@@ -5,5 +5,9 @@
   "state.unavailable": "unavailable",
   "error.card_not_available": "card not available for {style}",
   "error.composition_missing": "composition missing for {style}",
-  "confirm.hold": "hold to confirm"
+  "confirm.hold": "hold to confirm",
+  "error.no_style": "no style available",
+  "error.invalid_config": "invalid configuration: {message}",
+  "error.render": "card error: {message}",
+  "panel.empty": "The layout has no views yet"
 }

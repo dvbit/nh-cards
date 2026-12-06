@@ -1,5 +1,5 @@
-# @req MET-044, MET-042, MET-043
-# Runs on every pull request: npm run check (tokens, screenshots, trace) and the Requirements table of the PR description.
+# @req MET-044, MET-042, MET-043, GH-002, GH-007
+# Runs on every pull request: npm run check (tokens, screenshots, trace), lint, tests, the build, and the Requirements table of the PR description.
 name: check
 on:
   pull_request:
@@ -22,6 +22,17 @@ jobs:
         env:
           TRACE_BASE: ${{ github.event.pull_request.base.sha }}
         run: npm run check
+      - name: Lint, tests and build
+        run: |
+          npm run lint
+          npm test
+          npm run build
+      - name: Bundle budget (PERF-007)
+        run: npm run bundle-size
+      - name: Committed bundle is up to date (HST-008)
+        run: |
+          git diff --exit-code -- custom_components/nh/www/nh.js \
+            || (echo "custom_components/nh/www/nh.js is stale: run npm run build and commit it" && exit 1)
       - name: Requirements table of the PR description
         env:
           TRACE_BASE: ${{ github.event.pull_request.base.sha }}

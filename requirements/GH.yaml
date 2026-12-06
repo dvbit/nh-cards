@@ -13,7 +13,10 @@ requirements:
     introduced_in:
       pr: null
       commit: e6ade22
-    history: []
+    history:
+      - pr: null
+        commit: null
+        change: owner decided on 2026-12-06 to make the repository public for Marketplace distribution (HST-008)
   - id: GH-002
     title: main always works
     statement: "main shall always work: build-tokens green, tests green, screenshots up to date and
@@ -178,4 +181,29 @@ requirements:
     introduced_in:
       pr: null
       commit: e6ade22
+    history: []
+  - id: GH-014
+    title: Distribution checks on every pull request
+    statement: Every pull request shall run the HACS validation and hassfest, shall check that the
+      committed bundle custom_components/nh/www/nh.js equals a fresh build, and shall check the bundle-size budget.
+    rationale: What the Marketplace installs must be exactly what was tested.
+    source: docs/05-github.md
+    priority: must
+    verification: script
+    status: approved
+    introduced_in:
+      pr: null
+      commit: null
+    history: []
+  - id: GH-015
+    title: MIT licence
+    statement: The repository shall carry an MIT LICENSE file at its root, because HACS requires a licence for distribution.
+    rationale: Marketplace validation and clear terms of use.
+    source: docs/05-github.md; owner decision at A.3
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: null
     history: []

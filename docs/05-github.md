@@ -4,8 +4,16 @@ The repository is the project's **source of truth**: rules, status, code, styles
 Chats read and write here; files uploaded as knowledge to a Claude Project are only backup copies.
 
 ## Repository
-- Private on the owner's account; it becomes public only for HACS distribution, by explicit decision. [GH-001]
+- Private on the owner's account; it becomes public only for HACS distribution, by explicit decision. [GH-001] Decided on 2026-12-06: the repository is **public** so the Marketplace can install it. Description, topics and issues are set (HACS requires them).
+- Licence: MIT (`LICENSE`), required by HACS. [GH-015]
 - `main` always works: `build-tokens` green, tests green, screenshots up to date, bundle within budget (CLAUDE.md §14). [GH-002]
+
+## Distribution (Home Assistant Marketplace)
+The `nh` integration is installed from **Settings → Marketplace → Add from link** with the repository URL, category *Integration*, then *Download* and restart. [HST-008]
+- The repository root holds `hacs.json`; `custom_components/nh/` holds everything the integration needs: `manifest.json`, the Python files, `brand/icon.png` and `brand/logo.png` (`npm run brand`), and the built bundle `www/nh.js`. [HST-008]
+- **The built bundle is committed** (route A, no releases for now): HACS installs the default branch, so `www/nh.js` must be rebuilt (`npm run build`) and committed whenever `src/`, `styles/` or `hosts/` change. Source maps stay local. The pull-request check fails if the committed bundle differs from a fresh build. [HST-008, GH-014]
+- Moving to releases (a workflow that attaches a built zip to each release) is proposed with the first real release; tags and releases are approved by the owner. [GH-013]
+- Every pull request runs the HACS validation (`hacs/action`), hassfest, the bundle-size budget and the bundle freshness check. [GH-014]
 
 ## Who does what
 | Action | Who |

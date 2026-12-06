@@ -5,5 +5,9 @@
   "state.unavailable": "nicht verfügbar",
   "error.card_not_available": "Karte für {style} nicht verfügbar",
   "error.composition_missing": "Komposition für {style} fehlt",
-  "confirm.hold": "zum Bestätigen gedrückt halten"
+  "confirm.hold": "zum Bestätigen gedrückt halten",
+  "error.no_style": "kein Stil verfügbar",
+  "error.invalid_config": "ungültige Konfiguration: {message}",
+  "error.render": "Fehler der Karte: {message}",
+  "panel.empty": "Das Layout hat noch keine Ansichten"
 }
