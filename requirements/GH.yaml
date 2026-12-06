@@ -195,3 +195,15 @@ requirements:
       pr: null
       commit: null
     history: []
+  - id: GH-015
+    title: MIT licence
+    statement: The repository shall carry an MIT LICENSE file at its root, because HACS requires a licence for distribution.
+    rationale: Marketplace validation and clear terms of use.
+    source: docs/05-github.md; owner decision at A.3
+    priority: must
+    verification: inspection
+    status: approved
+    introduced_in:
+      pr: null
+      commit: null
+    history: []

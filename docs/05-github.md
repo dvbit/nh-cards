@@ -5,6 +5,7 @@ Chats read and write here; files uploaded as knowledge to a Claude Project are o
 
 ## Repository
 - Private on the owner's account; it becomes public only for HACS distribution, by explicit decision. [GH-001] Decided on 2026-12-06: the repository is **public** so the Marketplace can install it. Description, topics and issues are set (HACS requires them).
+- Licence: MIT (`LICENSE`), required by HACS. [GH-015]
 - `main` always works: `build-tokens` green, tests green, screenshots up to date, bundle within budget (CLAUDE.md §14). [GH-002]
 
 ## Distribution (Home Assistant Marketplace)

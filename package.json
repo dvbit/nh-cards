@@ -1,6 +1,7 @@
 {
   "name": "nh-cards",
   "version": "0.0.1",
+  "license": "MIT",
   "private": true,
   "description": "Multi-style Home Assistant panel and Lovelace cards",
   "type": "module",
