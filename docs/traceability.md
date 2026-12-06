@@ -74,7 +74,7 @@ Requirement → documents that state it → code that implements it → tests th
 
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| GH-001 | Repository is private | must | approved | inspection | `STATUS.md`<br>`docs/05-github.md` | — | — | — | — |
+| GH-001 | Repository is private | must | approved | inspection | `STATUS.md`<br>`docs/05-github.md` | — | — | `548129f` | — |
 | GH-002 | main always works | must | approved | script | `docs/05-github.md` | `.github/workflows/check.yml` | — | — | #1 |
 | GH-003 | Roles: Claude proposes and builds, the owner merges | must | approved | inspection | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/05-github.md` | — | — | — | — |
 | GH-004 | No push to main, no force, no history rewrite | must | approved | inspection | `docs/04-procedure.md`<br>`docs/05-github.md` | — | — | — | — |
@@ -87,7 +87,7 @@ Requirement → documents that state it → code that implements it → tests th
 | GH-011 | Repository is the source of truth; chats need write access | must | approved | inspection | `docs/05-github.md` | — | — | — | — |
 | GH-012 | Mockups reach the repository as showcase pages and compositions | should | approved | inspection | `docs/05-github.md` | — | — | — | — |
 | GH-013 | Semver, changelog, HACS | should | approved | inspection | `CLAUDE.md`<br>`docs/05-github.md` | `.github/workflows/hassfest.yml`<br>`.github/workflows/validate.yml` | — | — | — |
-| GH-014 | Distribution checks on every pull request | must | approved | script | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/05-github.md` | — | — | — | — |
+| GH-014 | Distribution checks on every pull request | must | approved | script | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/05-github.md` | — | — | `548129f` | — |
 
 ## DOC
 
@@ -141,7 +141,7 @@ Requirement → documents that state it → code that implements it → tests th
 | HST-005 | BaseCard hides HA's own card chrome with frame: none | must | approved | device-test | `CLAUDE.md`<br>`docs/01-architecture.md` | `hosts/lovelace/base-card.ts` | `test/hosts.test.ts` | `a0db42b` | #4 |
 | HST-006 | Development and test dashboard | should | approved | inspection | `docs/03-workflow.md`<br>`examples/README.md` | `custom_components/nh/__init__.py`<br>`vite.config.ts` | — | — | — |
 | HST-007 | HA test in both hosts | must | approved | device-test | `CLAUDE.md` | — | — | — | #1 |
-| HST-008 | Installable from the Home Assistant Marketplace | must | approved | inspection | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/05-github.md` | `.github/workflows/hassfest.yml`<br>`.github/workflows/validate.yml`<br>`scripts/gen-brand.mjs` | — | — | — |
+| HST-008 | Installable from the Home Assistant Marketplace | must | approved | inspection | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/05-github.md` | `.github/workflows/hassfest.yml`<br>`.github/workflows/validate.yml`<br>`scripts/gen-brand.mjs` | — | `548129f` | — |
 
 ## LAY
 
@@ -277,7 +277,7 @@ Requirement → documents that state it → code that implements it → tests th
 | PERF-004 | Tap feedback under 100 ms | must | approved | device-test | `CLAUDE.md` | — | — | — | #1 |
 | PERF-005 | Drag at 60 fps with local value | must | approved | device-test | `CLAUDE.md` | — | — | — | #1 |
 | PERF-006 | No re-render on unrelated state change | must | approved | test | `CLAUDE.md` | `src/core/card-element.ts` | `test/core/card-element.test.ts` | — | #1 |
-| PERF-007 | Bundle-size budget | must | approved | script | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md`<br>`docs/benchmarks.md` | `scripts/check-bundle.mjs` | — | — | #1 |
+| PERF-007 | Bundle-size budget | must | approved | script | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md`<br>`docs/benchmarks.md` | `scripts/check-bundle.mjs` | — | `548129f` | #1 |
 | PERF-008 | Visual difference from the approved mockup | must | approved | test | `CLAUDE.md` | — | — | — | #1 |
 | PERF-009 | Backdrop image budget | must | approved | device-test | `CLAUDE.md` | — | — | — | #4 |
 | PERF-010 | Animations use only transform and opacity | must | approved | device-test | `CLAUDE.md` | — | — | — | #1 |
@@ -289,5 +289,5 @@ Requirement → documents that state it → code that implements it → tests th
 | PERF-016 | Camera refresh only at the configured interval | must | approved | test | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/benchmarks.md` | `src/core/backdrop.ts` | `test/core/backdrop.test.ts` | — | #4 |
 | PERF-017 | Image timing proven with fake timers | must | approved | test | `CLAUDE.md` | — | `test/core/backdrop.test.ts` | — | #4 |
 | PERF-018 | Benchmark method | should | approved | benchmark | `docs/benchmarks.md` | — | — | — | #1, #4 |
-| PERF-019 | Image budgets are starting values | should | approved | benchmark | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/01-architecture.md`<br>`docs/04-procedure.md`<br>`docs/benchmarks.md` | — | — | — | #4 |
+| PERF-019 | Image budgets are starting values | should | approved | benchmark | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/01-architecture.md`<br>`docs/04-procedure.md`<br>`docs/benchmarks.md` | — | — | `548129f` | #4 |
 
