@@ -88,7 +88,7 @@ Requirement → documents that state it → code that implements it → tests th
 | GH-012 | Mockups reach the repository as showcase pages and compositions | should | approved | inspection | `docs/05-github.md` | — | — | — | — |
 | GH-013 | Semver, changelog, HACS | should | approved | inspection | `CLAUDE.md`<br>`docs/05-github.md` | `.github/workflows/hassfest.yml`<br>`.github/workflows/validate.yml` | — | — | — |
 | GH-014 | Distribution checks on every pull request | must | approved | script | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/05-github.md` | — | — | `548129f` `196a3eb` | — |
-| GH-015 | MIT licence | must | approved | inspection | `docs/05-github.md` | — | — | — | — |
+| GH-015 | MIT licence | must | approved | inspection | `docs/05-github.md` | — | — | `e6340c5` | — |
 
 ## DOC
 
@@ -142,7 +142,7 @@ Requirement → documents that state it → code that implements it → tests th
 | HST-005 | BaseCard hides HA's own card chrome with frame: none | must | approved | device-test | `CLAUDE.md`<br>`docs/01-architecture.md` | `hosts/lovelace/base-card.ts` | `test/hosts.test.ts` | `a0db42b` | #4 |
 | HST-006 | Development and test dashboard | should | approved | inspection | `docs/03-workflow.md`<br>`examples/README.md` | `custom_components/nh/__init__.py`<br>`vite.config.ts` | — | — | — |
 | HST-007 | HA test in both hosts | must | approved | device-test | `CLAUDE.md` | — | — | — | #1 |
-| HST-008 | Installable from the Home Assistant Marketplace | must | approved | inspection | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/05-github.md` | `.github/workflows/hassfest.yml`<br>`.github/workflows/validate.yml`<br>`scripts/gen-brand.mjs` | — | `548129f` `196a3eb` `264babc` | — |
+| HST-008 | Installable from the Home Assistant Marketplace | must | approved | inspection | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/05-github.md` | `.github/workflows/hassfest.yml`<br>`.github/workflows/validate.yml`<br>`scripts/gen-brand.mjs` | — | `548129f` `196a3eb` `264babc` `e6340c5` | — |
 
 ## LAY
 
@@ -282,8 +282,8 @@ Requirement → documents that state it → code that implements it → tests th
 | PERF-008 | Visual difference from the approved mockup | must | approved | test | `CLAUDE.md` | — | — | — | #1 |
 | PERF-009 | Backdrop image budget | must | approved | device-test | `CLAUDE.md` | — | — | — | #4 |
 | PERF-010 | Animations use only transform and opacity | must | approved | device-test | `CLAUDE.md` | — | — | — | #1 |
-| PERF-011 | GlassHome benchmark | must | approved | benchmark | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/benchmarks.md` | — | — | — | #1 |
-| PERF-012 | Stop and fix when NH trails GlassHome | must | approved | inspection | `CLAUDE.md`<br>`docs/04-procedure.md` | — | — | — | #1 |
+| PERF-011 | GlassHome benchmark | must | approved | benchmark | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md`<br>`docs/benchmarks.md` | — | — | — | #1 |
+| PERF-012 | Stop and fix when NH trails GlassHome | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #1 |
 | PERF-013 | Images resized to the slot | must | approved | device-test | `CLAUDE.md`<br>`docs/benchmarks.md` | `src/core/backdrop.ts` | `test/core/backdrop.test.ts` | — | #4 |
 | PERF-014 | Images lazy-loaded and released | must | approved | test | `CLAUDE.md` | `src/core/backdrop.ts` | `test/core/backdrop.test.ts` | — | #4 |
 | PERF-015 | No blur on or over images | must | approved | device-test | `CLAUDE.md`<br>`docs/02-styles.md`<br>`docs/04-procedure.md` | — | — | — | #4 |
