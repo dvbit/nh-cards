@@ -88,7 +88,7 @@ Requirement → documents that state it → code that implements it → tests th
 | GH-012 | Mockups reach the repository as showcase pages and compositions | should | approved | inspection | `docs/05-github.md` | — | — | — | — |
 | GH-013 | Semver, changelog, HACS | should | approved | inspection | `CLAUDE.md`<br>`docs/05-github.md` | `.github/workflows/hassfest.yml`<br>`.github/workflows/validate.yml` | — | — | — |
 | GH-014 | Distribution checks on every pull request | must | approved | script | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/05-github.md` | — | — | `548129f` `196a3eb` | — |
-| GH-015 | MIT licence | must | approved | inspection | `docs/05-github.md` | — | — | — | — |
+| GH-015 | MIT licence | must | approved | inspection | `docs/05-github.md` | — | — | `e6340c5` | — |
 
 ## DOC
 
@@ -142,7 +142,7 @@ Requirement → documents that state it → code that implements it → tests th
 | HST-005 | BaseCard hides HA's own card chrome with frame: none | must | approved | device-test | `CLAUDE.md`<br>`docs/01-architecture.md` | `hosts/lovelace/base-card.ts` | `test/hosts.test.ts` | `a0db42b` | #4 |
 | HST-006 | Development and test dashboard | should | approved | inspection | `docs/03-workflow.md`<br>`examples/README.md` | `custom_components/nh/__init__.py`<br>`vite.config.ts` | — | — | — |
 | HST-007 | HA test in both hosts | must | approved | device-test | `CLAUDE.md` | — | — | — | #1 |
-| HST-008 | Installable from the Home Assistant Marketplace | must | approved | inspection | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/05-github.md` | `.github/workflows/hassfest.yml`<br>`.github/workflows/validate.yml`<br>`scripts/gen-brand.mjs` | — | `548129f` `196a3eb` `264babc` | — |
+| HST-008 | Installable from the Home Assistant Marketplace | must | approved | inspection | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/05-github.md` | `.github/workflows/hassfest.yml`<br>`.github/workflows/validate.yml`<br>`scripts/gen-brand.mjs` | — | `548129f` `196a3eb` `264babc` `e6340c5` | — |
 
 ## LAY
 
