@@ -236,4 +236,4 @@ views:
 - [x] G2 mockups approved — neumorphic [x] (boards published 2026-12-07; owner's ok 2026-12-07, with the swatch ring) (also with `frame: none`; with no image, bright and dark fixture) [MET-020]
 - [x] G3 logic tests green (each test named `[ID] …`) [MET-022]
 - [x] G4 visual tests green (each test named `[ID] …`) — neumorphic [x] (`frame: none` readable; both fixtures; real tiles match the approved mockup under 5%; owner's ok 2026-12-07) [MET-023]
-- [ ] G5 HA test passed — neumorphic [ ] (NH budgets only until the GlassHome run, PERF-011) [MET-024]
+- [x] G5 HA test passed — neumorphic [x] (NH budgets only until the GlassHome run, PERF-011) [MET-024] — owner's ok 2026-12-07 (answer "Ok" to the test pack; which devices and hosts he covered was not stated)
