@@ -29,5 +29,15 @@
   "keypad.clear": "effacer",
   "keypad.enter": "valider",
   "keypad.display": "code saisi",
-  "keypad.cancel": "annuler"
+  "keypad.cancel": "annuler",
+  "card.light.name": "Lumière",
+  "light.unsupported": "type d'entité non pris en charge : {domain}",
+  "light.no_response": "pas de réponse de {name}",
+  "light.failed": "échec de la commande : {message}",
+  "light.on_percent": "allumé · {percent} %",
+  "light.brightness": "luminosité",
+  "light.temperature": "température de couleur",
+  "light.hue": "couleur",
+  "light.kelvin": "{kelvin} K",
+  "light.hue_degrees": "teinte {degrees}°"
 }

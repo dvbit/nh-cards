@@ -1513,7 +1513,17 @@ var qt = {
 	"keypad.clear": "clear",
 	"keypad.enter": "enter",
 	"keypad.display": "code entered",
-	"keypad.cancel": "cancel"
+	"keypad.cancel": "cancel",
+	"card.light.name": "Light",
+	"light.unsupported": "unsupported entity type: {domain}",
+	"light.no_response": "no response from {name}",
+	"light.failed": "command failed: {message}",
+	"light.on_percent": "on · {percent} %",
+	"light.brightness": "brightness",
+	"light.temperature": "colour temperature",
+	"light.hue": "colour",
+	"light.kelvin": "{kelvin} K",
+	"light.hue_degrees": "hue {degrees}°"
 }, Jt = {
 	"state.on": "acceso",
 	"state.off": "spento",
@@ -1545,7 +1555,17 @@ var qt = {
 	"keypad.clear": "cancella",
 	"keypad.enter": "invia",
 	"keypad.display": "codice inserito",
-	"keypad.cancel": "annulla"
+	"keypad.cancel": "annulla",
+	"card.light.name": "Luce",
+	"light.unsupported": "tipo di entità non supportato: {domain}",
+	"light.no_response": "nessuna risposta da {name}",
+	"light.failed": "comando non riuscito: {message}",
+	"light.on_percent": "acceso · {percent} %",
+	"light.brightness": "luminosità",
+	"light.temperature": "temperatura colore",
+	"light.hue": "colore",
+	"light.kelvin": "{kelvin} K",
+	"light.hue_degrees": "tonalità {degrees}°"
 }, Yt = {
 	"state.on": "encendido",
 	"state.off": "apagado",
@@ -1577,7 +1597,17 @@ var qt = {
 	"keypad.clear": "borrar",
 	"keypad.enter": "enviar",
 	"keypad.display": "código introducido",
-	"keypad.cancel": "cancelar"
+	"keypad.cancel": "cancelar",
+	"card.light.name": "Luz",
+	"light.unsupported": "tipo de entidad no compatible: {domain}",
+	"light.no_response": "sin respuesta de {name}",
+	"light.failed": "el comando falló: {message}",
+	"light.on_percent": "encendido · {percent} %",
+	"light.brightness": "brillo",
+	"light.temperature": "temperatura de color",
+	"light.hue": "color",
+	"light.kelvin": "{kelvin} K",
+	"light.hue_degrees": "tono {degrees}°"
 }, Xt = {
 	"state.on": "an",
 	"state.off": "aus",
@@ -1609,7 +1639,17 @@ var qt = {
 	"keypad.clear": "löschen",
 	"keypad.enter": "bestätigen",
 	"keypad.display": "eingegebener Code",
-	"keypad.cancel": "abbrechen"
+	"keypad.cancel": "abbrechen",
+	"card.light.name": "Licht",
+	"light.unsupported": "nicht unterstützter Entitätstyp: {domain}",
+	"light.no_response": "keine Antwort von {name}",
+	"light.failed": "Befehl fehlgeschlagen: {message}",
+	"light.on_percent": "an · {percent} %",
+	"light.brightness": "Helligkeit",
+	"light.temperature": "Farbtemperatur",
+	"light.hue": "Farbe",
+	"light.kelvin": "{kelvin} K",
+	"light.hue_degrees": "Farbton {degrees}°"
 }, Zt = {
 	"state.on": "allumé",
 	"state.off": "éteint",
@@ -1641,7 +1681,17 @@ var qt = {
 	"keypad.clear": "effacer",
 	"keypad.enter": "valider",
 	"keypad.display": "code saisi",
-	"keypad.cancel": "annuler"
+	"keypad.cancel": "annuler",
+	"card.light.name": "Lumière",
+	"light.unsupported": "type d'entité non pris en charge : {domain}",
+	"light.no_response": "pas de réponse de {name}",
+	"light.failed": "échec de la commande : {message}",
+	"light.on_percent": "allumé · {percent} %",
+	"light.brightness": "luminosité",
+	"light.temperature": "température de couleur",
+	"light.hue": "couleur",
+	"light.kelvin": "{kelvin} K",
+	"light.hue_degrees": "teinte {degrees}°"
 }, Qt = [
 	"en",
 	"it",
