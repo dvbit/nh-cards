@@ -207,7 +207,7 @@ describe("parts.css", () => {
     }
   });
   it("[A11Y-001] every well and track has a color.line boundary, because shadow alone is not 3:1", () => {
-    for (const sel of [".nh-switch::before", ".nh-slider-track", ".nh-scale", ".nh-dial", ".nh-well", ".nh-sparkline", ".nh-log", ".nh-frame", ".nh-backdrop-frame"]) {
+    for (const sel of [".nh-switch::before", ".nh-swatch::before", ".nh-slider-track", ".nh-scale", ".nh-dial", ".nh-well", ".nh-sparkline", ".nh-log", ".nh-frame", ".nh-backdrop-frame"]) {
       const start = css.indexOf(`\n${sel} {`);
       expect(start, sel).toBeGreaterThan(-1);
       expect(css.slice(start, css.indexOf("}", start)), sel).toMatch(/border: 1px solid var\(--nh-color-line\)/);

@@ -82,8 +82,8 @@ Drawn on the style's canvas «NH Neumorphic mockups» (boards "Light, light" and
 - **Inactive controls (D2) are drawn with the part's own `unavailable` look** (reduced opacity, no pointer events, `aria-disabled`), also in the error state; the error "!" badge stays on the switch only, as in the Entity Tile.
 - **No exception to the map.** The swatch's colour is passed to the part as `--nh-swatch` (and `--nh-swatch-gradient` for a track, not used here); the Neumorphic `swatch-row` already exists in `parts.css` (B.4). Every other part is the style's default.
 
-### Finding at C.2 — swatch contrast (for G2) [A11Y-001, CRD-LIGHT-007]
-Measured on the drawn swatches against the tile `surface`: in **light** mode the pale ones are far below 3:1 (temperature 4500 K 1.05, 5750 K 1.13, 6500 K 1.24; hue 90° 1.03, 135° 1.09, 180° 1.00, 45° 1.32); in **dark** mode the blue and violet hues are 2.27 and 2.39. The accessible name carries the meaning, but the swatch is hard to see, and the selected swatch (an inset ring) is subtle on pale colours. **Proposal (a part change, C.3):** `swatch-row` draws a 1 px `color.line` ring around its colour disc (3.9:1 on the surface in light mode), so every swatch has a visible boundary whatever its colour. If you accept it at G2, C.3 adds it to `parts.css`, the gallery and the Design System, and the boards are regenerated. The other option is to leave the part as it is.
+### Finding at C.2 — swatch contrast (decided at G2) [A11Y-001, CRD-LIGHT-007]
+Measured on the drawn swatches against the tile `surface`: in **light** mode the pale ones are far below 3:1 (temperature 4500 K 1.05, 5750 K 1.13, 6500 K 1.24; hue 90° 1.03, 135° 1.09, 180° 1.00, 45° 1.32); in **dark** mode the blue and violet hues are 2.27 and 2.39. The accessible name carries the meaning, but the swatch is hard to see, and the selected swatch (an inset ring) is subtle on pale colours. **Proposal (a part change, C.3):** `swatch-row` draws a 1 px `color.line` ring around its colour disc (3.9:1 on the surface in light mode), so every swatch has a visible boundary whatever its colour. **Accepted at G2 (owner, 2026-12-07) and done at C.3:** `parts.css`, `controls.json`, the gallery, the Design System (`nh/parts.css`, Mapping to Lovelace) and the canvas copy carry the ring; the boards show it.
 
 ## Frame and backdrop [STY-015, STY-033]
 - **`frame: none`:** the switch, the slider's fill and the checked swatch carry their own on/off look, and the icon and state text carry the accent, so off, on, pending, unavailable and error stay distinguishable with no border, surface or shadow; focus is the part's outline. [CRD-LIGHT-011]
@@ -158,7 +158,7 @@ Defined at C.1 in `requirements/cards/light.yaml` (IDs `CRD-LIGHT-NNN`, CLAUDE.m
 
 ## Gates
 - [x] G1 spec and requirements approved (by ID) [MET-019] — owner's ok 2026-12-07, D1–D5 as written
-- [ ] G2 mockups approved — neumorphic [ ] (boards published 2026-12-07) (also with `frame: none`; with no image, bright and dark fixture) [MET-020]
+- [x] G2 mockups approved — neumorphic [x] (boards published 2026-12-07; owner's ok 2026-12-07, with the swatch ring) (also with `frame: none`; with no image, bright and dark fixture) [MET-020]
 - [ ] G3 logic tests green (each test named `[ID] …`) [MET-022]
 - [ ] G4 visual tests green (each test named `[ID] …`) — neumorphic [ ] (`frame: none` readable; both fixtures) [MET-023]
 - [ ] G5 HA test passed — neumorphic [ ] (NH budgets only until the GlassHome run, PERF-011) [MET-024]

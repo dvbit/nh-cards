@@ -37,10 +37,10 @@ Requirement → documents that state it → code that implements it → tests th
 | MET-016 | Path B, B.4 and B.5: parts, theme and gate G-B3 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | `56a6461` `6c05e68` | #1, #4 |
 | MET-017 | Path B, B.6 and B.7: Design System alignment, style PR, closed cards | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | `6c05e68` | — |
 | MET-018 | Path C applies to every card and panel element in checklist order | must | approved | inspection | `docs/04-procedure.md` | — | — | — | #1 |
-| MET-019 | Path C, C.1: spec and gate G1 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | `41efaab` `8b0a5ef` `ad18a40` | #1, #4 |
-| MET-020 | Path C, C.2: mockups and gate G2 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | `8b0a5ef` `eafc557` | #4 |
+| MET-019 | Path C, C.1: spec and gate G1 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | `41efaab` `8b0a5ef` `ad18a40` `61b0e73` | #1, #4 |
+| MET-020 | Path C, C.2: mockups and gate G2 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | `8b0a5ef` `eafc557` `61b0e73` | #4 |
 | MET-021 | Path C, C.3: new parts only when a mockup needs them | must | approved | script | `STATUS.md`<br>`docs/04-procedure.md` | — | — | `eafc557` | — |
-| MET-022 | Path C, C.4: logic, texts, tests and gate G3 | must | approved | test | `docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | — | #1, #4 |
+| MET-022 | Path C, C.4: logic, texts, tests and gate G3 | must | approved | test | `STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | — | #1, #4 |
 | MET-023 | Path C, C.5: compositions, showcase and gate G4 | must | approved | test | `STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | `66d7920` | #4 |
 | MET-024 | Path C, C.6: HA test on the wall tablet and gate G5 | must | approved | device-test | `docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | `66d7920` `c9d1187` | #1, #4 |
 | MET-025 | Path C, C.7: closing and pull request | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
@@ -64,7 +64,7 @@ Requirement → documents that state it → code that implements it → tests th
 | MET-043 | Trace script and generated traceability matrix | must | verified | script | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/06-traceability.md` | `.github/workflows/check.yml`<br>`scripts/trace.mjs` | — | `805b5e3` `9d1d80a` `42b6450` `2b529ba` `0e7e02a` `cebf35c` | #5 |
 | MET-044 | GitHub Action on pull requests | must | implemented | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/05-github.md` | `.github/workflows/check.yml` | — | `5181768` | #5 |
 | MET-045 | C.1 defines the card's requirements, G1 approves them by ID | must | approved | inspection | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | `41efaab` `ad18a40` `cebf35c` | #5 |
-| MET-046 | C.4 and C.5 tests name requirement IDs | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | — | — | — | #5 |
+| MET-046 | C.4 and C.5 tests name requirement IDs | must | approved | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #5 |
 | MET-047 | C.7 pull request lists every ID touched with evidence | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | `scripts/trace.mjs` | — | `1cbbbcb` `f9cb218` `0e7e02a` | #5 |
 | MET-048 | Method changes edit requirements the same way | must | approved | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `e029bb8` `fd67f9d` `eb83b0f` `a86380e` | #5 |
 | MET-049 | STATUS.md lists only the relevant registry files | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #5 |
@@ -325,11 +325,11 @@ Requirement → documents that state it → code that implements it → tests th
 | CRD-LIGHT-004 | View-model | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
 | CRD-LIGHT-005 | States and timeout | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
 | CRD-LIGHT-006 | Brightness | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
-| CRD-LIGHT-007 | Colour presets | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | — | — | `ad18a40` | — |
-| CRD-LIGHT-008 | Inactive controls | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | — | — | `ad18a40` | — |
+| CRD-LIGHT-007 | Colour presets | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | — | — | `ad18a40` `61b0e73` | — |
+| CRD-LIGHT-008 | Inactive controls | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | — | — | `ad18a40` `61b0e73` | — |
 | CRD-LIGHT-009 | Default gestures | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
-| CRD-LIGHT-010 | Backdrop | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | — | — | `ad18a40` | — |
-| CRD-LIGHT-011 | Frame none | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | — | — | `ad18a40` | — |
+| CRD-LIGHT-010 | Backdrop | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | — | — | `ad18a40` `61b0e73` | — |
+| CRD-LIGHT-011 | Frame none | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | — | — | `ad18a40` `61b0e73` | — |
 | CRD-LIGHT-012 | Sizes and targets | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
 | CRD-LIGHT-013 | Watched entities | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
 | CRD-LIGHT-014 | Name and icon | should | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
