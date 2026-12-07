@@ -14,6 +14,13 @@ views:
           - { type: custom:nh-entity-tile, entity: light.hall, size: m, material: neumorphic }
           - { type: custom:nh-entity-tile, entity: lock.front_door, size: m, material: neumorphic }
           - { type: custom:nh-entity-tile, entity: light.hall, size: m, material: neumorphic, frame: none }
+      # Light — the same config in every style (one style so far)
+      - type: grid
+        cards:
+          - { type: heading, heading: Light }
+          - { type: custom:nh-light, entity: light.living_room, size: m, material: neumorphic }
+          - { type: custom:nh-light, entity: light.living_room, size: l, material: neumorphic }
+          - { type: custom:nh-light, entity: light.living_room, size: m, material: neumorphic, frame: none }
     # Example section for one card:
     # - type: grid
     #   cards:

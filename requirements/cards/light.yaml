@@ -8,7 +8,7 @@ requirements:
     source: docs/specs/light.md
     priority: must
     verification: test
-    status: approved
+    status: verified
     introduced_in:
       pr: null
       commit: null
@@ -20,7 +20,7 @@ requirements:
     source: docs/specs/light.md
     priority: must
     verification: test
-    status: approved
+    status: verified
     introduced_in:
       pr: null
       commit: null
@@ -32,7 +32,7 @@ requirements:
     source: docs/specs/light.md
     priority: must
     verification: test
-    status: approved
+    status: verified
     introduced_in:
       pr: null
       commit: null
@@ -44,7 +44,7 @@ requirements:
     source: docs/specs/light.md
     priority: must
     verification: test
-    status: approved
+    status: verified
     introduced_in:
       pr: null
       commit: null
@@ -56,7 +56,7 @@ requirements:
     source: docs/specs/light.md
     priority: must
     verification: test
-    status: approved
+    status: verified
     introduced_in:
       pr: null
       commit: null
@@ -68,7 +68,7 @@ requirements:
     source: docs/specs/light.md
     priority: must
     verification: test
-    status: approved
+    status: verified
     introduced_in:
       pr: null
       commit: null
@@ -80,7 +80,7 @@ requirements:
     source: docs/specs/light.md
     priority: must
     verification: test
-    status: approved
+    status: verified
     introduced_in:
       pr: null
       commit: null
@@ -92,7 +92,7 @@ requirements:
     source: docs/specs/light.md
     priority: must
     verification: test
-    status: approved
+    status: verified
     introduced_in:
       pr: null
       commit: null
@@ -104,7 +104,7 @@ requirements:
     source: docs/specs/light.md
     priority: must
     verification: test
-    status: approved
+    status: verified
     introduced_in:
       pr: null
       commit: null
@@ -116,7 +116,7 @@ requirements:
     source: docs/specs/light.md
     priority: must
     verification: test
-    status: approved
+    status: verified
     introduced_in:
       pr: null
       commit: null
@@ -128,7 +128,7 @@ requirements:
     source: docs/specs/light.md
     priority: must
     verification: test
-    status: approved
+    status: verified
     introduced_in:
       pr: null
       commit: null
@@ -140,7 +140,7 @@ requirements:
     source: docs/specs/light.md
     priority: must
     verification: test
-    status: approved
+    status: verified
     introduced_in:
       pr: null
       commit: null
@@ -152,7 +152,7 @@ requirements:
     source: docs/specs/light.md
     priority: must
     verification: test
-    status: approved
+    status: verified
     introduced_in:
       pr: null
       commit: null
@@ -164,7 +164,7 @@ requirements:
     source: docs/specs/light.md
     priority: should
     verification: test
-    status: approved
+    status: verified
     introduced_in:
       pr: null
       commit: null
@@ -176,7 +176,7 @@ requirements:
     source: docs/specs/light.md
     priority: must
     verification: test
-    status: approved
+    status: verified
     introduced_in:
       pr: null
       commit: null

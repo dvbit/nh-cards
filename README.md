@@ -132,6 +132,7 @@ Same information, different language and layout.
 | Card | Neumorphic | Example |
 |---|---|---|
 | Entity Tile | ![Entity Tile, Neumorphic, light](styles/neumorphic/screenshots/cards/entity-tile-light.png) | [`examples/entity-tile.yaml`](examples/entity-tile.yaml) |
+| Light | ![Light, Neumorphic, light](styles/neumorphic/screenshots/cards/light-light.png) | [`examples/light.yaml`](examples/light.yaml) |
 
 ## Getting started
 

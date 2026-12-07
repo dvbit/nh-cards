@@ -1,0 +1,45 @@
+# Light — example configuration. Identical in every style: to change style, only change `material:`.
+# Home Assistant 2026.12 or later with the `nh` integration installed (see the README).
+# The card draws only what the light can do: brightness, colour temperature and colour appear from the entity's
+# `supported_color_modes`; an on/off light gets the switch alone.
+
+# ---- Lovelace host: a card on any dashboard -------------------------------------------------------------------------------------
+# Size S: one row (icon, name, switch). Size M: adds the state and the brightness slider.
+type: custom:nh-light
+entity: light.living_room
+name: Living room            # optional; default: the entity's friendly name
+icon: mdi:lightbulb          # optional; default: a bulb
+size: m                      # s | m | l
+# material: neumorphic       # optional; default: the panel's, the HA theme's, then the first style
+# frame: none                # no border, background or shadow: the card sits directly on the dashboard
+---
+# Size L adds the colour temperature (five presets, warm to cool) and the colour (eight hues) when the light supports them.
+# One tap on a swatch sets the colour; there is no saturation choice and no effect or scene picker.
+type: custom:nh-light
+entity: light.living_room
+size: l
+---
+# With a background from the user's Home Assistant: an image, an entity's picture (a camera snapshot) or an area's picture.
+# Name and state sit on the image; the switch and the controls stay on the card. No image (loading, missing): a plain frame, nothing lost.
+type: custom:nh-light
+entity: light.garden
+size: l
+background:
+  entity: camera.garden
+  refresh: 30                # seconds between snapshots, never below 10
+  focus: { x: 50, y: 35 }
+---
+# Gestures on the card body: tap = toggle, hold = more-info, double tap = none. A tap or a hold that starts on the slider or a
+# swatch belongs to that control.
+type: custom:nh-light
+entity: light.desk
+tap_action: { action: toggle }
+hold_action: { action: more-info }
+---
+# ---- Panel host: a slot of a view in nh-layout.yaml ----------------------------------------------------------------------------
+# views:
+#   - id: living-room
+#     slots:
+#       - { card: nh-light, entity: light.living_room, size: l }
+#       - { card: nh-light, entity: light.desk, size: m, frame: none }
+#       - { card: nh-light, entity: light.garden, size: l, background: { area: garden } }
