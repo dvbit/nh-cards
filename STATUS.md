@@ -10,18 +10,18 @@ At the start of a chat, read this file first, then only what "Read for this step
 | Path | B — Style setup (Neumorphic) |
 | Active element | style `neumorphic` |
 | Branch | `style/neumorphic` (from `main` at `d3bf1ed`) |
-| Step | B.5: measurements and screenshots shown; waiting for G-B3 |
+| Step | B.6 done: Design System aligned, mockup canvas, showcase README; `style/neumorphic` pull request open, waiting for the owner's merge |
 | Active styles | `neumorphic` (`material: neumorphic`) — Design System "Neumorphism club": https://claude.ai/artifact/WaPSrkYDvZuPL5HkCYD6dD [MET-010] |
-| Waiting for | owner's G-B3 answer: parts and theme, `framed` + `scrim`, `frame: none`, and the open question on key boundaries (SOURCE.md) |
+| Waiting for | owner's merge of the `style/neumorphic` pull request (then B.7) |
 
 ## Next action
-**G-B3** — the owner decides on: the parts and the theme (`styles/neumorphic/theme.yaml`, tried on a standard HA dashboard), the `framed` treatment and the `scrim` (measured on both fixtures, light and dark: worst 6.44:1), `frame: none`, and whether raised keys also get the 1px `line` border (shadow-only boundary is 1.2–1.3:1; labels carry the identification). Then **B.6**: align the Design System (CSS, components, "Mapping to Lovelace"), create the mockup canvas, write the style's showcase README and open the `style/neumorphic` pull request (the owner merges). [MET-016, MET-017, A11Y-006, A11Y-007]
+**Owner:** review and merge the `style/neumorphic` pull request (B.6 closing). Then **B.7**: open Path C from C.2 for every card already closed (none yet), so the style is ready for the first card; the first card's C.6 runs the GlassHome baseline (PERF-011). Still open from G-B3, to settle with the owner: the visual-difference threshold for the style and the tablet measurement of shadows (no blur is used). Optional follow-up: add the NH-derived tokens (`scrim`, `rest-sm`, `size.icon`, `range-height`, `compact-below`) to the Design System's `tokens.json`; today they are only listed in its mapping page. [MET-016, MET-017, PERF-008]
 
 ## Read for this step [MET-009, MET-049]
-- `docs/04-procedure.md` § 3 (Path B, B.5)
-- `docs/02-styles.md` § 5 (readability test), § 6 (frame)
-- `styles/neumorphic/tokens.json`, `parts.css`, `gallery.html`, `screenshots/`, `theme.yaml`
-- `requirements/A11Y.yaml` (A11Y-001, A11Y-006 to A11Y-010)
+- `docs/04-procedure.md` § 3 (Path B, B.7) and § 4 (Path C, C.1)
+- `styles/neumorphic/README.md`, `controls.json`, `SOURCE.md`
+- `catalog.json`
+- `requirements/MET.yaml`, `requirements/STY.yaml` (only the IDs the next card touches)
 
 ## Open decisions
 
@@ -37,6 +37,7 @@ At the start of a chat, read this file first, then only what "Read for this step
 |---|---|---|---|
 | 2026-12-06 | setup | A.3 / G-A | **G-A passed (owner ok):** NH panel in the sidebar and `custom:nh-dev-test` in the Lovelace test dashboard, both on HA 2026.12.0 (installed from the Marketplace); with one style the `material:` switch check does not apply; the GlassHome baseline is deferred to the first card's C.6 (PR #7); budgets fixed (100 kB gzip, 1280 px, 10 s) [MET-012, PERF-007, PERF-019, PERF-011] |
 | 2026-12-06 | setup | A.3 step 3 | Lovelace test dashboard `NH test` with two `custom:nh-dev-test` cards (a real light and an unknown entity): both render the explicit "no style available" state, the generated editor opens, no "custom element doesn't exist" error (owner screenshot); README install section now has the full `nh:` block [HST-002, HST-004, HST-008] |
+| 2026-12-07 | style/neumorphic | B.6 / G-B3 | **G-B3 passed (owner ok):** parts and theme, `framed` + `scrim`, `frame: none`, raised keys stay shadow-only. Design System «Neumorphism club» aligned additively (`nh/tokens.css`, `nh/parts.css`, component `NhParts`, "Mapping to Lovelace" page); mockup canvas «NH Neumorphic mockups»: https://claude.ai/artifact/PUi8tzbF4mV43aBtMhTw55; `styles/neumorphic/README.md`, main README Styles and Comparison rows; SOURCE.md links; CHECKLIST B.5/B.6 and § E ticked; pull request `style/neumorphic` opened. **Open:** visual-difference threshold and tablet shadow measurement [MET-016, MET-017, STY-002, STY-008, STY-009, CTL-007, DOC-005, A11Y-006, A11Y-007] |
 | 2026-12-07 | style/neumorphic | B.5 | readability measured on the rendered gallery (table in `styles/neumorphic/SOURCE.md`): captions on the `scrim` pass on both fixtures, light and dark (worst 6.44:1); tokens pass on `ground`; **failure found and fixed in the style:** wells and tracks had a shadow-only boundary (1.1–1.35:1), now a 1px `color.line` border (3.8–4.0:1, as SOURCE.md already said); raised keys and the tile stay shadow-only (open question for G-B3); screenshots regenerated [A11Y-001, A11Y-006, A11Y-007, A11Y-010] |
 | 2026-12-07 | style/neumorphic | B.4 | `styles/neumorphic/parts.css` (15 parts, five states, 44 px targets, focus, reduced motion, `[data-frame="none"]`); `parts/` light-DOM elements `nh-neumorphic-{slider,dial,confirm-hold,keypad}` (local value, throttled `nh-change`, hold-to-confirm, PIN never stored); `index.ts` registers the style; `gallery.html` and light/dark screenshots; 23 tests; `build-tokens` green. **Changes against the approved B.3:** the ConfirmGate fills like a bar instead of a ring (a ring on a pill key needs more than transform and opacity, CLAUDE.md 14.2), and `keypad` has behaviour too (it holds the digits). `tsconfig` now includes `styles/` [CTL-003, STY-014, STY-039, STY-040, SEC-002, SEC-003, A11Y-002, A11Y-003, A11Y-004, A11Y-005, PERF-005] |
 | 2026-12-07 | style/neumorphic | B.3 / G-B2 | **G-B2 passed (owner ok):** 15 parts (`key`, `switch`, `slider`, `scale`, `dial`, `key-group`, `chip`, `well`, `swatch-row`, `sparkline`, `log`, `frame`, `backdrop-frame`, `keypad`, `confirm-hold`) and the map of all 16 controls / 21 cases in `styles/neumorphic/controls.json`; defaults confirmed: mode-select many = wrapping `key-group`, level discrete-many = `slider` with snapped steps, ConfirmGate = hold-to-confirm with PIN through `keypad`; framed backdrop with flat scrim; § E parts table added to CHECKLIST [CTL-003, CTL-004, STY-031, SEC-002] |

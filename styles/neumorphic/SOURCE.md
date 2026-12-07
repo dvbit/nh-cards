@@ -1,8 +1,11 @@
 # Neumorphic — origin
 
 - **Design System:** «Neumorphism club» — https://claude.ai/artifact/WaPSrkYDvZuPL5HkCYD6dD
-- **Mockup canvas:** to be created at B.6
+- **Mockup canvas:** «NH Neumorphic mockups» — https://claude.ai/artifact/PUi8tzbF4mV43aBtMhTw55 (created at B.6: the 15 parts, light and dark; cards are added in Path C)
 - **Principle:** one monochrome ground, every shape extruded from it by a highlight (top-left) and a shade (bottom-right); out means off, in means on; monospaced type; colour only as a signal. The Design System's components are examples of the language, not NH's parts (parts: B.3). [STY-002]
+
+## Alignment of the Design System (B.6, 2026-12-07)
+Added to «Neumorphism club», nothing existing changed: `project/nh/tokens.css` and `project/nh/parts.css` (copies of this style's generated `tokens.css` and `parts.css`), the component `NhParts` (guidelines and a live preview of the 15 parts), and the section `project/mapping-to-lovelace.md` ("Mapping to Lovelace": contract, vocabulary, this style's parts and map, and the decisions that differ from the examples). Its `tokens.json` was not touched: the values NH derived (`color.scrim`, `elevation.rest-sm`, `size.icon`, `size.range-height`, `size.compact-below`) are listed in the mapping section. The repository wins on any difference; update both in the same change (ARC-007).
 
 ## Design System names → semantic tokens
 | Design System | Contract | Notes |
