@@ -10,18 +10,19 @@ At the start of a chat, read this file first, then only what "Read for this step
 | Path | C — Card |
 | Active element | F1 Entity Tile (`entity-tile`) |
 | Branch | `card/entity-tile` (from `main` at `446f5ac`) |
-| Step | C.2 closed (G2 passed); C.3 not needed; C.4 proposed |
+| Step | C.4 done (logic written, 31 logic tests + 3 core tests green, card not registered yet); G3 proposed |
 | Active styles | `neumorphic` (`material: neumorphic`) — Design System "Neumorphism club": https://claude.ai/artifact/WaPSrkYDvZuPL5HkCYD6dD; mockup canvas: https://claude.ai/artifact/PUi8tzbF4mV43aBtMhTw55 [MET-010] |
-| Waiting for | owner's ok to start C.4 (logic) |
+| Waiting for | owner's ok at G3 (logic), and on the CRD-ENTITYTILE-003 amendment |
 
 ## Next action
-**C.4 — logic** (owner's ok needed): `src/cards/entity-tile/logic.ts`, schema, registration in `src/cards/index.ts`, the texts in en/it/es/de/fr (spec table, plus `confirm.unlock_short` / `confirm.lock_short`), and view-model tests on every state and case, each named `[CRD-ENTITYTILE-NNN] …`. Gate **G3**: tests green. [MET-022, MET-046]
+**G3 (owner):** review the logic (`src/cards/entity-tile/logic.ts`, `logic.test.ts`) and the amendment of CRD-ENTITYTILE-003 (view-model: `keypad` for pin locks; backdrop through the composition context). With the ok, **C.5** — `styles/neumorphic/cards/entity-tile.ts` faithful to the approved canvas (boards at x=1600 and x=3192), **registration of the card in `src/cards/index.ts`** (from then `build-tokens` requires the composition, STY-019), rebuild and commit the bundle (`npm run build`), visual tests on states × sizes × modes, `frame: none` and both backdrop fixtures; still open for C.5: capitalisation of the `confirm` labels and the mdi icon names → SVG mapping. C.6 follows with the HA test on the wall tablet and the GlassHome baseline (PERF-011). [MET-003, STY-019, CRD-ENTITYTILE-003]
 
 ## Read for this step [MET-009, MET-049]
-- `docs/specs/entity-tile.md`
-- `docs/01-architecture.md` § "Core" and "Semantic controls"
-- `src/core/card-element.ts`, `src/core/actions.ts`, `src/controls/`, `src/cards/dev-test/logic.ts`
-- `requirements/ARC.yaml`, `requirements/CTL.yaml`, `requirements/SEC.yaml`, `requirements/I18N.yaml`, `requirements/PERF.yaml`, `requirements/cards/entity-tile.yaml`
+- `docs/specs/entity-tile.md` (Compositions per style, Frame and backdrop, Accessibility and texts)
+- `docs/02-styles.md` § 5 (readability fixtures)
+- `styles/neumorphic/README.md`, `controls.json`, `parts.css`; the canvas boards (artifact `b6077bbd-7c3a-4a68-ad6e-0c173941d254`, mockup generator outside the repo)
+- `src/cards/entity-tile/logic.ts`, `src/core/card-element.ts`, `src/core/style.ts`, `src/cards/index.ts`
+- `requirements/STY.yaml`, `requirements/A11Y.yaml`, `requirements/cards/entity-tile.yaml`
 
 ## Open decisions
 
@@ -39,6 +40,7 @@ At the start of a chat, read this file first, then only what "Read for this step
 | 2026-12-06 | setup | A.3 / G-A | **G-A passed (owner ok):** NH panel in the sidebar and `custom:nh-dev-test` in the Lovelace test dashboard, both on HA 2026.12.0 (installed from the Marketplace); with one style the `material:` switch check does not apply; the GlassHome baseline is deferred to the first card's C.6 (PR #7); budgets fixed (100 kB gzip, 1280 px, 10 s) [MET-012, PERF-007, PERF-019, PERF-011] |
 | 2026-12-06 | setup | A.3 step 3 | Lovelace test dashboard `NH test` with two `custom:nh-dev-test` cards (a real light and an unknown entity): both render the explicit "no style available" state, the generated editor opens, no "custom element doesn't exist" error (owner screenshot); README install section now has the full `nh:` block [HST-002, HST-004, HST-008] |
 | 2026-12-07 | method/one-shot-command-timers | method change | **owner's ok (answer to a question raised at C.4 of the Entity Tile):** PERF-002 now allows a second timer, a **one-shot command timeout** (started by a user command, cancelled by a state change or by removing the card, never repeating); PERF-016 and CLAUDE.md §9.3 and §14.5 follow; no behaviour changes. PR #10. The Entity Tile's C.4 resumes after the merge [PERF-002, PERF-016, PERF-001, MET-048] |
+| 2026-12-07 | card/entity-tile | C.4 | logic and schema written (`src/cards/entity-tile/`); core gained `LogicContext` (per-instance local state, rerender, dispose, `t`, `now`) and `resolveConfig` so pending and the one-shot 15 s timeout live per card; texts in the five languages; 31 logic tests named by ID (safety ones mutation-checked) + 3 core tests; **card not registered yet** (C.5, STY-019). Found: CRD-ENTITYTILE-003 said the view-model has only power/status/backdrop/title/icon; the code adds `keypad` for pin locks and takes the backdrop from the context: amendment proposed at G3, pending the owner's ok [CRD-ENTITYTILE-001…014, ARC-008, PERF-002, STY-019] |
 | 2026-12-07 | card/entity-tile | C.2 / G2 | **G2 passed (owner: "go with your recommendations"):** Neumorphic mockups approved with the four points as proposed — S about 300 px, keypad inside a tall L tile, one "!" badge only on the control (the state well shows the alarm tone), short labels "Unlock"/"Lock" at S (two new i18n keys); boards republished. **C.3 not needed:** every part used already exists [MET-020, MET-021, CRD-ENTITYTILE-004, CRD-ENTITYTILE-006, CRD-ENTITYTILE-011] |
 | 2026-12-07 | card/entity-tile | C.2 | **G1 passed (owner ok):** spec and CRD-ENTITYTILE-001…014 approved, D1–D4 as proposed (requirements now `approved`; F1 Spec ticked). Mockups on the style's canvas, boards "Entity Tile, light" and "Entity Tile, dark": switch S/M/L × five states; L without image; background (loading, bright, dark fixture); lock S/M (locked, unlocked, locking, unavailable, error, jammed) and with a background; keypad (empty, 2 digits, wrong code); `frame: none` M. Spec section "Compositions" updated to the drawing [MET-020, STY-009, STY-010, CRD-ENTITYTILE-004, CRD-ENTITYTILE-006, CRD-ENTITYTILE-009, CRD-ENTITYTILE-010] |
 | 2026-12-07 | card/entity-tile | C.1 | spec `docs/specs/entity-tile.md` (switch, input_boolean, light on/off, lock; `background` supported and lock in scope, as the owner answered; controls `toggle`, `state`, `backdrop`; Neumorphic composition proposed) and 14 requirements `CRD-ENTITYTILE-001…014` (status `proposed`); `catalog.json` already lists the card for every style; B.6 recorded as merged (PR #9). Open decisions D1–D4 in the spec [MET-019, MET-045, MET-007, SEC-002, SEC-003, STY-017] |

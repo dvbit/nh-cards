@@ -9,5 +9,21 @@
   "error.no_style": "kein Stil verfügbar",
   "error.invalid_config": "ungültige Konfiguration: {message}",
   "error.render": "Fehler der Karte: {message}",
-  "panel.empty": "Das Layout hat noch keine Ansichten"
+  "panel.empty": "Das Layout hat noch keine Ansichten",
+  "card.entity-tile.name": "Entitätskachel",
+  "entity-tile.unsupported": "nicht unterstützter Entitätstyp: {domain}",
+  "entity-tile.no_response": "keine Antwort von {name}",
+  "entity-tile.failed": "Befehl fehlgeschlagen: {message}",
+  "state.locked": "verriegelt",
+  "state.unlocked": "entriegelt",
+  "state.jammed": "klemmt",
+  "state.locking": "verriegelt gerade…",
+  "state.unlocking": "entriegelt gerade…",
+  "state.open": "offen",
+  "state.opening": "öffnet…",
+  "confirm.lock": "zum Verriegeln halten",
+  "confirm.unlock": "zum Entriegeln halten",
+  "confirm.enter_code": "Code eingeben",
+  "confirm.unlock_short": "Entriegeln",
+  "confirm.lock_short": "Verriegeln"
 }

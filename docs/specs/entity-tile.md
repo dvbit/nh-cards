@@ -53,9 +53,9 @@ Lock `jammed` is **not** a sixth state: the card keeps `off`/`on` from the last 
 |---|---|---|---|---|
 | power | toggle | default | `state` / `<domain>.toggle`, `lock.lock`, `lock.unlock` | none; lock: `hold`, or `pin` when the entity has `code_format` |
 | status | state | default | `state`, `friendly` text, tone `on` / `off` / `alarm` / `unavailable` | none |
-| backdrop | backdrop | — | `background` config | none |
+| keypad | keypad | lock that asks for a code (`code_format` or `confirm: pin`) only | `code_format` / `lock.lock`, `lock.unlock` with `code` | the code goes straight to the service, never stored (SEC-003) |
 
-Plus the non-control fields `title` and `icon`. No other control: the card stays small. [CRD-ENTITYTILE-003]
+Plus the non-control fields `title` and `icon`. The `backdrop` control is not part of this view-model: the common `background` field resolves it and the composition receives it through its context (ARC-015). No other control: the card stays small. [CRD-ENTITYTILE-003]
 
 ## Compositions per style [CTL-005]
 Proposed here, drawn and approved at C.2. One subsection per style of the card; bold = differs from the style's default map.
@@ -107,12 +107,14 @@ Switch: `role="switch"` and `aria-checked`; `confirm-hold`: role and instruction
 | `card.entity-tile.name` | Entity Tile |
 | `entity-tile.unsupported` | unsupported entity type: {domain} |
 | `entity-tile.no_response` | no response from {name} |
+| `entity-tile.failed` | command failed: {message} |
 | `state.locked` | locked |
 | `state.unlocked` | unlocked |
 | `state.jammed` | jammed |
 | `state.locking` | locking… |
 | `state.unlocking` | unlocking… |
 | `state.open` | open |
+| `state.opening` | opening… |
 | `confirm.lock` | hold to lock |
 | `confirm.unlock` | hold to unlock |
 | `confirm.enter_code` | enter the code |
@@ -132,7 +134,7 @@ Defined in `requirements/cards/entity-tile.yaml` and approved **by ID** at G1; t
 |---|---|---|---|
 | [CRD-ENTITYTILE-001] | support `switch`, `input_boolean`, `light` (on/off) and `lock`; any other domain → error state | must | test |
 | [CRD-ENTITYTILE-002] | read `on` from `on` (lock: `locked`) and call `<domain>.toggle`, `lock.lock`, `lock.unlock` | must | test |
-| [CRD-ENTITYTILE-003] | expose only `power` (toggle), `status` (state), `backdrop`, `title`, `icon` | must | test |
+| [CRD-ENTITYTILE-003] | expose only `power` (toggle), `status` (state), `title`, `icon` and, for a pin lock, `keypad`; backdrop through the context | must | test |
 | [CRD-ENTITYTILE-004] | derive off / on / pending / unavailable / error as in the States table, incl. the 15 s no-response | must | test |
 | [CRD-ENTITYTILE-005] | map lock `locking`, `unlocking`, `opening` to pending and `jammed` to tone `alarm` | must | test |
 | [CRD-ENTITYTILE-006] | confirm every lock command: `hold`, or `pin` with `code_format`; config `confirm` can raise but never lower it | must | test |

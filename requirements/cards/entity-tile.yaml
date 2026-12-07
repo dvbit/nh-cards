@@ -27,8 +27,8 @@ requirements:
     history: []
   - id: CRD-ENTITYTILE-003
     title: View-model
-    statement: "The card's view-model shall expose only `power` (toggle), `status` (state), `backdrop` (when `background` is set), `title` and `icon`."
-    rationale: "Keeps the card simple and every style complete (CTL-001)."
+    statement: "The card's view-model shall expose only `power` (toggle), `status` (state), `title`, `icon` and, for a lock that asks for a code, `keypad`; the `backdrop` control is resolved by the common `background` field and reaches the composition through its context (ARC-015)."
+    rationale: "Keeps the card simple and every style complete (CTL-001); the code is asked at runtime (SEC-003), so the pin lock needs its keypad control."
     source: docs/specs/entity-tile.md
     priority: must
     verification: test
@@ -36,7 +36,10 @@ requirements:
     introduced_in:
       pr: null
       commit: null
-    history: []
+    history:
+      - pr: null
+        commit: null
+        change: "amended at C.4 to match the implementation (keypad for pin locks; backdrop through the composition context); proposed to the owner at G3, pending his ok"
   - id: CRD-ENTITYTILE-004
     title: States
     statement: "The card shall derive off, on, pending, unavailable and error as in the spec's States table, shall show pending locally on a command and shall show error when the state has not changed 15 seconds after it."

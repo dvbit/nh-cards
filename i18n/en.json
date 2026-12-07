@@ -9,5 +9,21 @@
   "error.no_style": "no style available",
   "error.invalid_config": "invalid configuration: {message}",
   "error.render": "card error: {message}",
-  "panel.empty": "The layout has no views yet"
+  "panel.empty": "The layout has no views yet",
+  "card.entity-tile.name": "Entity Tile",
+  "entity-tile.unsupported": "unsupported entity type: {domain}",
+  "entity-tile.no_response": "no response from {name}",
+  "entity-tile.failed": "command failed: {message}",
+  "state.locked": "locked",
+  "state.unlocked": "unlocked",
+  "state.jammed": "jammed",
+  "state.locking": "locking…",
+  "state.unlocking": "unlocking…",
+  "state.open": "open",
+  "state.opening": "opening…",
+  "confirm.lock": "hold to lock",
+  "confirm.unlock": "hold to unlock",
+  "confirm.enter_code": "enter the code",
+  "confirm.unlock_short": "Unlock",
+  "confirm.lock_short": "Lock"
 }

@@ -9,5 +9,21 @@
   "error.no_style": "aucun style disponible",
   "error.invalid_config": "configuration invalide : {message}",
   "error.render": "erreur de la carte : {message}",
-  "panel.empty": "La mise en page n'a pas encore de vues"
+  "panel.empty": "La mise en page n'a pas encore de vues",
+  "card.entity-tile.name": "Tuile d'entité",
+  "entity-tile.unsupported": "type d'entité non pris en charge : {domain}",
+  "entity-tile.no_response": "pas de réponse de {name}",
+  "entity-tile.failed": "échec de la commande : {message}",
+  "state.locked": "verrouillée",
+  "state.unlocked": "déverrouillée",
+  "state.jammed": "bloquée",
+  "state.locking": "verrouillage…",
+  "state.unlocking": "déverrouillage…",
+  "state.open": "ouverte",
+  "state.opening": "ouverture…",
+  "confirm.lock": "maintenir pour verrouiller",
+  "confirm.unlock": "maintenir pour déverrouiller",
+  "confirm.enter_code": "saisir le code",
+  "confirm.unlock_short": "Déverrouiller",
+  "confirm.lock_short": "Verrouiller"
 }

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { html } from "lit";
-import { createCardElement, type CardDefinition, type NhCardElement, type ViewModel } from "../../src/core/card-element";
+import { createCardElement, type CardDefinition, type LogicContext, type NhCardElement, type ViewModel } from "../../src/core/card-element";
 import { getStyle, registerStyle, resetStyles } from "../../src/core/style";
 import type { CommonConfig } from "../../src/core/types";
 import { entity, mockHass, withStates } from "../mock-hass";
@@ -174,5 +174,50 @@ describe("card element", () => {
     el.hass = { ...hass, themes: { ...hass.themes, theme: "other" } } as typeof hass;
     await el.updateComplete;
     expect(links()).toBe(2);
+  });
+});
+
+describe("card element: what logic gets besides hass and the config", () => {
+  beforeEach(() => {
+    resetStyles();
+    document.body.innerHTML = "";
+  });
+
+  it("[ARC-008, PERF-004] logic gets state of its own that survives renders, and can ask for a new render at once", async () => {
+    let ctxSeen: LogicContext | undefined;
+    const logic = vi.fn((_hass, _config, ctx: LogicContext) => {
+      ctxSeen = ctx;
+      ctx.local.count = ((ctx.local.count as number | undefined) ?? 0) + 1;
+      return { state: "on" as const };
+    });
+    const { el } = setup({ logic });
+    await show(el, { entity: "light.a" });
+    const first = logic.mock.calls.length;
+    ctxSeen!.rerender();
+    await el.updateComplete;
+    expect(logic.mock.calls.length).toBe(first + 1); // a local change renders again even though hass did not change
+    expect(ctxSeen!.local.count).toBe(first + 1);
+    expect(typeof ctxSeen!.t).toBe("function");
+  });
+
+  it("[ARC-008] resolveConfig fills in the card's defaults: logic and the composition see the resolved config, the user's object is untouched", async () => {
+    const seen: CommonConfig[] = [];
+    const { el } = setup({
+      resolveConfig: (c) => ({ ...c, confirm: "hold" }),
+      logic: vi.fn((_h, config: CommonConfig) => { seen.push(config); return { state: "on" as const }; }),
+    });
+    const user = { entity: "light.a" };
+    await show(el, user);
+    expect(seen.at(-1)).toMatchObject({ entity: "light.a", confirm: "hold" });
+    expect(user).toEqual({ entity: "light.a" });
+  });
+
+  it("[PERF-002] removing the element runs the cleanup logic registered (one-shot timers end with the card)", async () => {
+    const cleanup = vi.fn();
+    const { el } = setup({ logic: vi.fn((_h, _c, ctx: LogicContext) => { ctx.onDispose(cleanup); return { state: "on" as const }; }) });
+    await show(el, { entity: "light.a" });
+    expect(cleanup).not.toHaveBeenCalled();
+    el.remove();
+    expect(cleanup).toHaveBeenCalledTimes(1);
   });
 });
