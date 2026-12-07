@@ -39,7 +39,7 @@ Requirement → documents that state it → code that implements it → tests th
 | MET-018 | Path C applies to every card and panel element in checklist order | must | approved | inspection | `docs/04-procedure.md` | — | — | — | #1 |
 | MET-019 | Path C, C.1: spec and gate G1 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | `41efaab` `8b0a5ef` `ad18a40` `61b0e73` | #1, #4 |
 | MET-020 | Path C, C.2: mockups and gate G2 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | `8b0a5ef` `eafc557` `61b0e73` | #4 |
-| MET-021 | Path C, C.3: new parts only when a mockup needs them | must | approved | script | `STATUS.md`<br>`docs/04-procedure.md` | — | — | `eafc557` | — |
+| MET-021 | Path C, C.3: new parts only when a mockup needs them | must | approved | script | `STATUS.md`<br>`docs/04-procedure.md` | — | — | `eafc557` `e69427a` | — |
 | MET-022 | Path C, C.4: logic, texts, tests and gate G3 | must | approved | test | `STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | — | #1, #4 |
 | MET-023 | Path C, C.5: compositions, showcase and gate G4 | must | approved | test | `STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | `66d7920` | #4 |
 | MET-024 | Path C, C.6: HA test on the wall tablet and gate G5 | must | approved | device-test | `docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | `66d7920` `c9d1187` | #1, #4 |
@@ -226,7 +226,7 @@ Requirement → documents that state it → code that implements it → tests th
 | CTL-004 | Completeness of the map | must | implemented | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/02-styles.md` | `scripts/build-tokens.mjs`<br>`styles/neumorphic/controls.json`<br>`styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/slider.ts` | — | `3a53a44` | — |
 | CTL-005 | The map is a default; exceptions are in the spec | must | approved | inspection | `CLAUDE.md`<br>`docs/02-styles.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | `styles/neumorphic/cards/entity-tile.ts` | — | — | — |
 | CTL-006 | A new control comes with its mapping in every style | must | implemented | script | `CLAUDE.md`<br>`docs/03-workflow.md`<br>`docs/04-procedure.md` | `scripts/build-tokens.mjs` | — | — | — |
-| CTL-007 | A new part goes in controls.json, parts.css and the Design System together | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/03-workflow.md` | — | `test/styles/neumorphic-parts.test.ts` | `6c05e68` | — |
+| CTL-007 | A new part goes in controls.json, parts.css and the Design System together | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/03-workflow.md` | — | `test/styles/neumorphic-parts.test.ts` | `6c05e68` `e69427a` | — |
 | CTL-008 | Cases a part cannot handle are covered by another case | must | approved | inspection | `docs/02-styles.md` | — | — | — | — |
 | CTL-009 | Vocabulary of controls | must | implemented | inspection | `docs/01-architecture.md` | `controls/vocabulary.json`<br>`src/controls/index.ts` | `test/controls.test.ts` | — | #4 |
 | CTL-010 | Case rules of level and mode-select | must | approved | test | `docs/01-architecture.md` | `src/controls/index.ts` | `test/controls.test.ts` | — | — |
@@ -249,7 +249,7 @@ Requirement → documents that state it → code that implements it → tests th
 
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| A11Y-001 | Contrast | must | approved | test | `CLAUDE.md`<br>`STATUS.md`<br>`docs/specs/light.md`<br>`styles/neumorphic/SOURCE.md` | — | `test/styles/neumorphic-entity-tile.visual.test.ts`<br>`test/styles/neumorphic-parts.test.ts` | `56a6461` | — |
+| A11Y-001 | Contrast | must | approved | test | `CLAUDE.md`<br>`STATUS.md`<br>`docs/specs/light.md`<br>`styles/neumorphic/SOURCE.md` | — | `test/styles/neumorphic-entity-tile.visual.test.ts`<br>`test/styles/neumorphic-parts.test.ts` | `56a6461` `e69427a` | — |
 | A11Y-002 | Touch targets of at least 44px | must | approved | test | `CLAUDE.md`<br>`STATUS.md`<br>`docs/02-styles.md` | `styles/neumorphic/cards/entity-tile.ts`<br>`styles/neumorphic/parts.css`<br>`styles/neumorphic/parts/confirm-hold.ts`<br>`styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/keypad.ts`<br>`styles/neumorphic/parts/slider.ts` | `test/styles/neumorphic-entity-tile.visual.test.ts`<br>`test/styles/neumorphic-parts.test.ts` | `571ce6a` | — |
 | A11Y-003 | Visible focus | must | approved | test | `CLAUDE.md`<br>`STATUS.md` | `styles/neumorphic/parts.css`<br>`styles/neumorphic/parts/confirm-hold.ts`<br>`styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/keypad.ts`<br>`styles/neumorphic/parts/slider.ts` | `test/styles/neumorphic-parts.test.ts` | `571ce6a` | — |
 | A11Y-004 | ARIA consistent with the control | must | approved | test | `CLAUDE.md`<br>`STATUS.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | `styles/neumorphic/cards/entity-tile.ts`<br>`styles/neumorphic/cards/icons.ts`<br>`styles/neumorphic/parts/confirm-hold.ts`<br>`styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/keypad.ts`<br>`styles/neumorphic/parts/range.ts`<br>`styles/neumorphic/parts/slider.ts` | `test/styles/neumorphic-parts.test.ts` | `571ce6a` | — |
@@ -325,7 +325,7 @@ Requirement → documents that state it → code that implements it → tests th
 | CRD-LIGHT-004 | View-model | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
 | CRD-LIGHT-005 | States and timeout | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
 | CRD-LIGHT-006 | Brightness | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
-| CRD-LIGHT-007 | Colour presets | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | — | — | `ad18a40` `61b0e73` | — |
+| CRD-LIGHT-007 | Colour presets | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | — | — | `ad18a40` `61b0e73` `e69427a` | — |
 | CRD-LIGHT-008 | Inactive controls | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | — | — | `ad18a40` `61b0e73` | — |
 | CRD-LIGHT-009 | Default gestures | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
 | CRD-LIGHT-010 | Backdrop | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | — | — | `ad18a40` `61b0e73` | — |
