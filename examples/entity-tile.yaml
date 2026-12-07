@@ -1,0 +1,43 @@
+# Entity Tile — example configuration. Identical in every style: to change style, only change `material:`.
+# Home Assistant 2026.12 or later with the `nh` integration installed (see the README).
+
+# ---- Lovelace host: a card on any dashboard -------------------------------------------------------------------------------------
+# A switch, an input_boolean or a light (on/off only):
+type: custom:nh-entity-tile
+entity: light.hall
+name: Hall light            # optional; default: the entity's friendly name
+icon: mdi:lightbulb         # optional; default: the entity's icon, then the domain's
+size: m                     # s | m | l
+# material: neumorphic      # optional; default: the panel's, the HA theme's, then the first style
+# frame: none               # no border, background or shadow: the tile sits directly on the dashboard
+---
+# A lock: always behind the ConfirmGate (hold to lock / unlock). With a `code_format` the key opens a keypad on size l.
+# The code is asked at runtime and goes straight to the service: it is never in this file.
+type: custom:nh-entity-tile
+entity: lock.front_door
+size: m
+---
+# With a background from the user's Home Assistant: an image, an entity's picture (a camera snapshot) or an area's picture.
+# Name and state sit on the image; the control stays on the tile. No image (loading, missing): a plain frame, nothing lost.
+type: custom:nh-entity-tile
+entity: switch.garden_lights
+size: l
+background:
+  entity: camera.garden
+  refresh: 30               # seconds between snapshots, never below 10
+  focus: { x: 50, y: 35 }
+---
+# Gestures on the tile body. A switch: tap = toggle, hold = more-info. A lock: tap = more-info, and the hold on the control
+# is the ConfirmGate; the confirmation can be raised (hold → pin) but never lowered.
+type: custom:nh-entity-tile
+entity: switch.hall_fan
+tap_action: { action: toggle }
+hold_action: { action: more-info }
+---
+# ---- Panel host: a slot of a view in nh-layout.yaml ----------------------------------------------------------------------------
+# views:
+#   - id: home
+#     slots:
+#       - { card: nh-entity-tile, entity: light.hall, size: m }
+#       - { card: nh-entity-tile, entity: lock.front_door, size: m, frame: none }
+#       - { card: nh-entity-tile, entity: switch.garden_lights, size: l, background: { area: garden } }

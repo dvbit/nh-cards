@@ -21,4 +21,4 @@ Starting values, to be revisited with tablet measurements. [PERF-019]
 
 | Date | Run [DOC-010] | Device | NH panel | NH Lovelace | GlassHome | Notes |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| 2026-12-07 | Entity Tile C.6 (NH alone, budgets of §14.1) | wall tablet | owner: tap feedback and all checks ok, no numbers recorded | owner: all ok, no numbers recorded | deferred (one run after two cards) | G5 passed on the owner's word; the numbers (tap to feedback in ms, first render) are still to be measured with a screen recording at the GlassHome run |

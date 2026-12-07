@@ -1,0 +1,26 @@
+/* @req CRD-ENTITYTILE-009, CRD-ENTITYTILE-010, CRD-ENTITYTILE-011, STY-012 */
+/* Composition of the Entity Tile in Neumorphic: structural layout only, every value from var(--nh-*) (CLAUDE.md 1.3).
+   The tile chrome, parts and states are in parts.css; nothing here draws a border, a background or a shadow. */
+.et { display: grid; gap: var(--nh-space-3); align-content: space-between; box-sizing: border-box; }
+.et[data-size="l"] { min-height: 208px; }
+.et[data-size="l"][data-keypad] { min-height: 340px; }
+.et-main { display: contents; }
+.et[data-keypad] .et-main { display: none; }
+.et-keypad { display: none; }
+.et[data-keypad] .et-keypad { display: grid; gap: var(--nh-space-3); }
+.et-head { display: flex; align-items: center; gap: var(--nh-space-2); min-width: 0; }
+.et-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.et-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--nh-space-3); }
+.et-wide > .nh-confirm-hold, .et-wide > nh-neumorphic-confirm-hold, .et-wide > .nh-key { flex: 1; }
+.et-wide nh-neumorphic-confirm-hold .nh-confirm-hold { width: 100%; }
+.et-foot .nh-confirm-hold { white-space: nowrap; }
+/* the state lives in the content, not in the tile, so it reads the same with frame: none (CRD-ENTITYTILE-010) */
+.et-icon { color: var(--nh-color-ink-muted); }
+.et[data-state="on"] .et-icon { color: var(--nh-color-accent-text); }
+.et[data-state="error"] .et-icon { color: var(--nh-color-danger); }
+.et[data-state="unavailable"] .et-head, .et[data-state="unavailable"] .et-icon, .et[data-state="unavailable"] .et-hero { opacity: var(--nh-behavior-unavailable-opacity); }
+.et-hero { display: flex; align-items: center; }
+.et-cap { padding: var(--nh-space-2); display: grid; gap: var(--nh-space-1); }
+.et[data-size="m"] .nh-backdrop-frame { min-height: 96px; }
+.et[data-size="l"] .nh-backdrop-frame { min-height: 150px; }
+.nh-backdrop-caption .et-name { flex: 1; }

@@ -88,7 +88,7 @@ For every control: TypeScript type, builder helper, case computation, tests. [CT
 | B.6 Design System aligned + "Mapping to Lovelace" | [x] |
 | B.6 The style's mockup canvas | [x] |
 | B.6 Showcase README + gallery screenshots | [x] |
-| B.6 Pull request merged | [ ] |
+| B.6 Pull request merged | [x] *(PR #9, 2026-12-07)* |
 
 
 ## E. Parts per style
@@ -122,7 +122,7 @@ Exclusive cards (`catalog.json`): `—` in the columns of excluded styles. Colum
 
 | # | Card | Spec (G1) | Logic (G3) | Neumorphic M | Neumorphic C | Neumorphic P | V | PR | Phase |
 |---|---|---|---|---|---|---|---|---|---|
-| F1 | Entity Tile | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F1 |
+| F1 | Entity Tile | [x] | [x] | [x] | [x] | [x] | [x] | [ ] | F1 |
 | F2 | Light | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F1 |
 | F3 | Action Button | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |
 | F4 | Metric | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |

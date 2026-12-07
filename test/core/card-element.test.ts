@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { html } from "lit";
-import { createCardElement, type CardDefinition, type NhCardElement, type ViewModel } from "../../src/core/card-element";
+import { createCardElement, type CardDefinition, type LogicContext, type NhCardElement, type ViewModel } from "../../src/core/card-element";
 import { getStyle, registerStyle, resetStyles } from "../../src/core/style";
 import type { CommonConfig } from "../../src/core/types";
 import { entity, mockHass, withStates } from "../mock-hass";
@@ -156,9 +156,27 @@ describe("card element", () => {
     const events: Event[] = [];
     el.addEventListener("hass-action", (e) => events.push(e));
     await show(el, { background: { image: "/local/a.jpg" }, tap_action: { action: "toggle" } });
-    expect(seen.backdrop).toMatchObject({ kind: "backdrop", src: "/local/a.jpg" });
+    expect(seen.backdrop).toMatchObject({ kind: "backdrop", source: "image" }); // the picture is requested lazily and reaches the control only once decoded
     expect(seen.act!()).toBe("fired");
     expect(events).toHaveLength(1);
+  });
+
+  it("[ARC-015, PERF-014] the element loads the background once it is connected and visible, then renders the decoded frame; removed, it stops", async () => {
+    const loaded: string[] = [];
+    vi.stubGlobal("Image", class { decoding = ""; set src(v: string) { loaded.push(v); } decode = () => Promise.resolve(); });
+    const seen: unknown[] = [];
+    const name = `t${counter++}`;
+    createCardElement({ name, internal: true, watched: () => [], logic: () => ({ state: "on" }) });
+    registerStyle({ id: "alpha", compositions: { [name]: (_vm: ViewModel, ctx) => { seen.push(ctx.backdrop); return html`x`; } } });
+    const el = document.createElement(`nh-${name}`) as NhCardElement;
+    document.body.append(el);
+    await show(el, { background: { image: "/local/a.jpg" } });
+    await new Promise((r) => setTimeout(r, 0));
+    await el.updateComplete;
+    expect(loaded).toEqual(["/local/a.jpg"]);
+    expect(seen.at(-1)).toMatchObject({ status: "ready", src: "/local/a.jpg" });
+    el.remove();
+    vi.unstubAllGlobals();
   });
   it("[STY-043] after rendering, the card adds the Google Fonts stylesheet once, and again only when the theme changes", async () => {
     document.head.querySelectorAll("link[data-nh-fonts]").forEach((l) => l.remove());
@@ -174,5 +192,50 @@ describe("card element", () => {
     el.hass = { ...hass, themes: { ...hass.themes, theme: "other" } } as typeof hass;
     await el.updateComplete;
     expect(links()).toBe(2);
+  });
+});
+
+describe("card element: what logic gets besides hass and the config", () => {
+  beforeEach(() => {
+    resetStyles();
+    document.body.innerHTML = "";
+  });
+
+  it("[ARC-008, PERF-004] logic gets state of its own that survives renders, and can ask for a new render at once", async () => {
+    let ctxSeen: LogicContext | undefined;
+    const logic = vi.fn((_hass, _config, ctx: LogicContext) => {
+      ctxSeen = ctx;
+      ctx.local.count = ((ctx.local.count as number | undefined) ?? 0) + 1;
+      return { state: "on" as const };
+    });
+    const { el } = setup({ logic });
+    await show(el, { entity: "light.a" });
+    const first = logic.mock.calls.length;
+    ctxSeen!.rerender();
+    await el.updateComplete;
+    expect(logic.mock.calls.length).toBe(first + 1); // a local change renders again even though hass did not change
+    expect(ctxSeen!.local.count).toBe(first + 1);
+    expect(typeof ctxSeen!.t).toBe("function");
+  });
+
+  it("[ARC-008] resolveConfig fills in the card's defaults: logic and the composition see the resolved config, the user's object is untouched", async () => {
+    const seen: CommonConfig[] = [];
+    const { el } = setup({
+      resolveConfig: (c) => ({ ...c, confirm: "hold" }),
+      logic: vi.fn((_h, config: CommonConfig) => { seen.push(config); return { state: "on" as const }; }),
+    });
+    const user = { entity: "light.a" };
+    await show(el, user);
+    expect(seen.at(-1)).toMatchObject({ entity: "light.a", confirm: "hold" });
+    expect(user).toEqual({ entity: "light.a" });
+  });
+
+  it("[PERF-002] removing the element runs the cleanup logic registered (one-shot timers end with the card)", async () => {
+    const cleanup = vi.fn();
+    const { el } = setup({ logic: vi.fn((_h, _c, ctx: LogicContext) => { ctx.onDispose(cleanup); return { state: "on" as const }; }) });
+    await show(el, { entity: "light.a" });
+    expect(cleanup).not.toHaveBeenCalled();
+    el.remove();
+    expect(cleanup).toHaveBeenCalledTimes(1);
   });
 });
