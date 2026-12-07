@@ -63,6 +63,8 @@ Plus the non-control fields `title` and `icon`. The `backdrop` control is not pa
 Proposed here, drawn and approved at C.2. One subsection per style of the card; bold = differs from the style's default map.
 
 ### neumorphic
+Drawn on the style's canvas «NH Neumorphic mockups» (boards "Light, light" and "Light, dark", C.2); this section follows the drawing.
+
 | Control | Part | Sizes where it appears |
 |---|---|---|
 | power | `switch` | S, M, L |
@@ -72,12 +74,16 @@ Proposed here, drawn and approved at C.2. One subsection per style of the card; 
 | hue | `swatch-row` | L |
 | backdrop | `backdrop-frame` | M, L |
 
-- **S:** one row — icon, name, switch. About **300 px** wide, as the Entity Tile; every target is at least 44 px and the card gives S, M and L through `getGridOptions`. [CRD-LIGHT-012]
-- **M:** switch — icon and name on top; state well (for example "on · 60 %") and switch below; the brightness slider under them.
-- **L:** as M, plus a row of temperature swatches and a row of hue swatches, each only when the light supports it. A light that only dims is M plus nothing; the L tile for an on/off light is the Entity Tile's L.
+- **S:** one row — icon, name, switch. About **300 px** wide; every target is at least 44 px and the card gives S, M and L through `getGridOptions`. [CRD-LIGHT-012]
+- **M:** about **300 px** wide. Icon and name on top; state well (for example "on · 60 %") and switch below; the brightness slider under them. An on/off light has no slider and its well says only "on".
+- **L:** about **320 px** wide, as M plus the colour rows, each only when the light supports it: the 5 temperature swatches in one row, the 8 hue swatches in two rows of four (so every swatch keeps its 44 px target). No "hero" state at L: the well stays as at M.
 - **With a background at M and L:** name and state move into the scrim caption; no image (loading, missing, failed) leaves a flat sunken frame with the name and the state, never an empty tile. Switch, slider and swatches stay on the tile's surface. [CRD-LIGHT-010]
 - **Gestures on the tile body:** tap, hold and double tap run the configured actions (`src/core/gestures.ts`); a gesture that starts on a control belongs to the control. [CRD-LIGHT-009]
+- **Inactive controls (D2) are drawn with the part's own `unavailable` look** (reduced opacity, no pointer events, `aria-disabled`), also in the error state; the error "!" badge stays on the switch only, as in the Entity Tile.
 - **No exception to the map.** The swatch's colour is passed to the part as `--nh-swatch` (and `--nh-swatch-gradient` for a track, not used here); the Neumorphic `swatch-row` already exists in `parts.css` (B.4). Every other part is the style's default.
+
+### Finding at C.2 — swatch contrast (for G2) [A11Y-001, CRD-LIGHT-007]
+Measured on the drawn swatches against the tile `surface`: in **light** mode the pale ones are far below 3:1 (temperature 4500 K 1.05, 5750 K 1.13, 6500 K 1.24; hue 90° 1.03, 135° 1.09, 180° 1.00, 45° 1.32); in **dark** mode the blue and violet hues are 2.27 and 2.39. The accessible name carries the meaning, but the swatch is hard to see, and the selected swatch (an inset ring) is subtle on pale colours. **Proposal (a part change, C.3):** `swatch-row` draws a 1 px `color.line` ring around its colour disc (3.9:1 on the surface in light mode), so every swatch has a visible boundary whatever its colour. If you accept it at G2, C.3 adds it to `parts.css`, the gallery and the Design System, and the boards are regenerated. The other option is to leave the part as it is.
 
 ## Frame and backdrop [STY-015, STY-033]
 - **`frame: none`:** the switch, the slider's fill and the checked swatch carry their own on/off look, and the icon and state text carry the accent, so off, on, pending, unavailable and error stay distinguishable with no border, surface or shadow; focus is the part's outline. [CRD-LIGHT-011]
@@ -151,8 +157,8 @@ Defined at C.1 in `requirements/cards/light.yaml` (IDs `CRD-LIGHT-NNN`, CLAUDE.m
 - **D5 — no effects, scenes, white-channel or xy picking** in this version. A colour light that reports `rgb`, `rgbw`, `rgbww` or `xy` is driven only through `hs_color`.
 
 ## Gates
-- [ ] G1 spec and requirements approved (by ID) [MET-019]
-- [ ] G2 mockups approved — neumorphic [ ] (also with `frame: none`; with no image, bright and dark fixture) [MET-020]
+- [x] G1 spec and requirements approved (by ID) [MET-019] — owner's ok 2026-12-07, D1–D5 as written
+- [ ] G2 mockups approved — neumorphic [ ] (boards published 2026-12-07) (also with `frame: none`; with no image, bright and dark fixture) [MET-020]
 - [ ] G3 logic tests green (each test named `[ID] …`) [MET-022]
 - [ ] G4 visual tests green (each test named `[ID] …`) — neumorphic [ ] (`frame: none` readable; both fixtures) [MET-023]
 - [ ] G5 HA test passed — neumorphic [ ] (NH budgets only until the GlassHome run, PERF-011) [MET-024]

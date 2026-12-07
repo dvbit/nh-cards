@@ -8,8 +8,8 @@ Requirement → documents that state it → code that implements it → tests th
 
 | Status | Requirements |
 |---|---|
-| proposed | 15 |
-| approved | 180 |
+| proposed | 0 |
+| approved | 195 |
 | implemented | 26 |
 | verified | 24 |
 | retired | 0 |
@@ -61,9 +61,9 @@ Requirement → documents that state it → code that implements it → tests th
 | MET-040 | Requirement tags in code and tests | must | implemented | script | `CLAUDE.md`<br>`docs/06-traceability.md` | `scripts/trace.mjs` | — | — | #5 |
 | MET-041 | Commit trailer Refs | must | verified | script | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/05-github.md` | `scripts/trace.mjs` | — | — | #5 |
 | MET-042 | Pull request template with a Requirements table | must | implemented | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/05-github.md` | `.github/workflows/check.yml`<br>`scripts/trace.mjs` | — | — | #5 |
-| MET-043 | Trace script and generated traceability matrix | must | verified | script | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/06-traceability.md` | `.github/workflows/check.yml`<br>`scripts/trace.mjs` | — | `805b5e3` `9d1d80a` `42b6450` `2b529ba` `0e7e02a` | #5 |
+| MET-043 | Trace script and generated traceability matrix | must | verified | script | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/06-traceability.md` | `.github/workflows/check.yml`<br>`scripts/trace.mjs` | — | `805b5e3` `9d1d80a` `42b6450` `2b529ba` `0e7e02a` `cebf35c` | #5 |
 | MET-044 | GitHub Action on pull requests | must | implemented | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/05-github.md` | `.github/workflows/check.yml` | — | `5181768` | #5 |
-| MET-045 | C.1 defines the card's requirements, G1 approves them by ID | must | approved | inspection | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | `41efaab` `ad18a40` | #5 |
+| MET-045 | C.1 defines the card's requirements, G1 approves them by ID | must | approved | inspection | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | `41efaab` `ad18a40` `cebf35c` | #5 |
 | MET-046 | C.4 and C.5 tests name requirement IDs | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | — | — | — | #5 |
 | MET-047 | C.7 pull request lists every ID touched with evidence | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | `scripts/trace.mjs` | — | `1cbbbcb` `f9cb218` `0e7e02a` | #5 |
 | MET-048 | Method changes edit requirements the same way | must | approved | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `e029bb8` `fd67f9d` `eb83b0f` `a86380e` | #5 |
@@ -249,7 +249,7 @@ Requirement → documents that state it → code that implements it → tests th
 
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| A11Y-001 | Contrast | must | approved | test | `CLAUDE.md`<br>`STATUS.md`<br>`styles/neumorphic/SOURCE.md` | — | `test/styles/neumorphic-entity-tile.visual.test.ts`<br>`test/styles/neumorphic-parts.test.ts` | `56a6461` | — |
+| A11Y-001 | Contrast | must | approved | test | `CLAUDE.md`<br>`STATUS.md`<br>`docs/specs/light.md`<br>`styles/neumorphic/SOURCE.md` | — | `test/styles/neumorphic-entity-tile.visual.test.ts`<br>`test/styles/neumorphic-parts.test.ts` | `56a6461` | — |
 | A11Y-002 | Touch targets of at least 44px | must | approved | test | `CLAUDE.md`<br>`STATUS.md`<br>`docs/02-styles.md` | `styles/neumorphic/cards/entity-tile.ts`<br>`styles/neumorphic/parts.css`<br>`styles/neumorphic/parts/confirm-hold.ts`<br>`styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/keypad.ts`<br>`styles/neumorphic/parts/slider.ts` | `test/styles/neumorphic-entity-tile.visual.test.ts`<br>`test/styles/neumorphic-parts.test.ts` | `571ce6a` | — |
 | A11Y-003 | Visible focus | must | approved | test | `CLAUDE.md`<br>`STATUS.md` | `styles/neumorphic/parts.css`<br>`styles/neumorphic/parts/confirm-hold.ts`<br>`styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/keypad.ts`<br>`styles/neumorphic/parts/slider.ts` | `test/styles/neumorphic-parts.test.ts` | `571ce6a` | — |
 | A11Y-004 | ARIA consistent with the control | must | approved | test | `CLAUDE.md`<br>`STATUS.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | `styles/neumorphic/cards/entity-tile.ts`<br>`styles/neumorphic/cards/icons.ts`<br>`styles/neumorphic/parts/confirm-hold.ts`<br>`styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/keypad.ts`<br>`styles/neumorphic/parts/range.ts`<br>`styles/neumorphic/parts/slider.ts` | `test/styles/neumorphic-parts.test.ts` | `571ce6a` | — |
@@ -319,19 +319,19 @@ Requirement → documents that state it → code that implements it → tests th
 
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| CRD-LIGHT-001 | Supported domain | must | proposed | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
-| CRD-LIGHT-002 | State reading and commands | must | proposed | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
-| CRD-LIGHT-003 | Capability detection | must | proposed | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
-| CRD-LIGHT-004 | View-model | must | proposed | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
-| CRD-LIGHT-005 | States and timeout | must | proposed | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
-| CRD-LIGHT-006 | Brightness | must | proposed | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
-| CRD-LIGHT-007 | Colour presets | must | proposed | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
-| CRD-LIGHT-008 | Inactive controls | must | proposed | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
-| CRD-LIGHT-009 | Default gestures | must | proposed | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
-| CRD-LIGHT-010 | Backdrop | must | proposed | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
-| CRD-LIGHT-011 | Frame none | must | proposed | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
-| CRD-LIGHT-012 | Sizes and targets | must | proposed | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
-| CRD-LIGHT-013 | Watched entities | must | proposed | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
-| CRD-LIGHT-014 | Name and icon | should | proposed | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
-| CRD-LIGHT-015 | Accessibility | must | proposed | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
+| CRD-LIGHT-001 | Supported domain | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
+| CRD-LIGHT-002 | State reading and commands | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
+| CRD-LIGHT-003 | Capability detection | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
+| CRD-LIGHT-004 | View-model | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
+| CRD-LIGHT-005 | States and timeout | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
+| CRD-LIGHT-006 | Brightness | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
+| CRD-LIGHT-007 | Colour presets | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | — | — | `ad18a40` | — |
+| CRD-LIGHT-008 | Inactive controls | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | — | — | `ad18a40` | — |
+| CRD-LIGHT-009 | Default gestures | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
+| CRD-LIGHT-010 | Backdrop | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | — | — | `ad18a40` | — |
+| CRD-LIGHT-011 | Frame none | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | — | — | `ad18a40` | — |
+| CRD-LIGHT-012 | Sizes and targets | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
+| CRD-LIGHT-013 | Watched entities | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
+| CRD-LIGHT-014 | Name and icon | should | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
+| CRD-LIGHT-015 | Accessibility | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
 
