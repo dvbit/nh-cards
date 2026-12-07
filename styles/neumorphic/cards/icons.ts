@@ -8,6 +8,8 @@ const svg = (body: SVGTemplateResult): TemplateResult => html`<svg class="nh-key
 
 const GLYPHS: Record<string, () => TemplateResult> = {
   "mdi:lightbulb": () => svg(svgTag`<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>`),
+  // the same drawing off and on: the state colour (muted or accent) tells them apart, the way the tile does for every glyph
+  "mdi:lightbulb-outline": () => GLYPHS["mdi:lightbulb"]!(),
   "mdi:lock": () => svg(svgTag`<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>`),
   "mdi:lock-open-variant": () => svg(svgTag`<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/>`),
   "mdi:toggle-switch": () => svg(svgTag`<rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.5"/>`),

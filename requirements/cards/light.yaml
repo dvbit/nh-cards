@@ -1,0 +1,183 @@
+card: light
+title: "Light: one light, with brightness, colour temperature and hue"
+requirements:
+  - id: CRD-LIGHT-001
+    title: Supported domain
+    statement: "The card shall support the domain light, shall show the error state \"unsupported entity type\" for any other domain, and shall show unavailable for a missing, unavailable or unknown entity."
+    rationale: "One card, one domain; the Entity Tile covers on/off for the others."
+    source: docs/specs/light.md
+    priority: must
+    verification: test
+    status: verified
+    introduced_in:
+      pr: 14
+      commit: 0bf27f2
+    history: []
+  - id: CRD-LIGHT-002
+    title: State reading and commands
+    statement: "The card shall read on and off from the entity state and the brightness from its brightness attribute, and shall command through light.toggle for power and through light.turn_on with brightness_pct, color_temp_kelvin or hs_color for brightness, temperature and hue."
+    rationale: "The services HA offers for each setting."
+    source: docs/specs/light.md
+    priority: must
+    verification: test
+    status: verified
+    introduced_in:
+      pr: 14
+      commit: 0bf27f2
+    history: []
+  - id: CRD-LIGHT-003
+    title: Capability detection
+    statement: "The card shall expose brightness, temperature and hue only when supported_color_modes allows them: brightness for any mode other than onoff, temperature for color_temp, hue for hs, rgb, rgbw, rgbww or xy; a control the light cannot do shall be absent from the view-model."
+    rationale: "An absent control is clearer than a dead one."
+    source: docs/specs/light.md
+    priority: must
+    verification: test
+    status: verified
+    introduced_in:
+      pr: 14
+      commit: 0bf27f2
+    history: []
+  - id: CRD-LIGHT-004
+    title: View-model
+    statement: "The card's view-model shall expose only power (toggle), status (state), title, icon and, when supported, brightness (level), temperature (color, mode temp) and hue (color, mode hs); the backdrop control is resolved by the common background field and reaches the composition through its context (ARC-015)."
+    rationale: "CTL-001, ARC-015."
+    source: docs/specs/light.md
+    priority: must
+    verification: test
+    status: verified
+    introduced_in:
+      pr: 14
+      commit: 0bf27f2
+    history: []
+  - id: CRD-LIGHT-005
+    title: States and timeout
+    statement: "The card shall show off, on, pending, unavailable and error, shall show the local result of a command within 100 ms, and shall go to error when the entity has not reached the commanded value 15 s after the command; the timeout is one-shot, started by the command and cancelled by a state change or by removing the card."
+    rationale: "PERF-004, PERF-002."
+    source: docs/specs/light.md
+    priority: must
+    verification: test
+    status: verified
+    introduced_in:
+      pr: 14
+      commit: 0bf27f2
+    history: []
+  - id: CRD-LIGHT-006
+    title: Brightness
+    statement: "The brightness control shall be a continuous level from 1 to 100 percent, mapped to the entity's 0 to 255 with rounding; while dragging the value shall follow the finger locally, service calls shall be throttled, and the last value shall be sent on release; it shall never send 0."
+    rationale: "PERF-005; off is the switch's job."
+    source: docs/specs/light.md
+    priority: must
+    verification: test
+    status: verified
+    introduced_in:
+      pr: 14
+      commit: 0bf27f2
+    history: []
+  - id: CRD-LIGHT-007
+    title: Colour presets
+    statement: "The temperature control shall offer five presets evenly spaced between the light's minimum and maximum kelvin (2000 to 6500 when unknown) rounded to 100 K, and the hue control eight presets every 45 degrees at saturation 100; the active preset shall be the nearest one and only while color_mode is of the matching kind; the swatch colour shall be passed to the part as data."
+    rationale: "Decisions D1 and D3 of the spec."
+    source: docs/specs/light.md
+    priority: must
+    verification: test
+    status: verified
+    introduced_in:
+      pr: 14
+      commit: 0bf27f2
+    history: []
+  - id: CRD-LIGHT-008
+    title: Inactive controls
+    statement: "While the light is off, unavailable or in error, the brightness and colour controls shall stay drawn in place but shall not operate."
+    rationale: "Decision D2 of the spec; no layout jump."
+    source: docs/specs/light.md
+    priority: must
+    verification: test
+    status: verified
+    introduced_in:
+      pr: 14
+      commit: 0bf27f2
+    history: []
+  - id: CRD-LIGHT-009
+    title: Default gestures
+    statement: "The card shall run tap as toggle, hold as more-info and double tap as none by default, configurable through the common action fields, and a gesture that starts on a control shall belong to the control."
+    rationale: "The Entity Tile's gesture rules."
+    source: docs/specs/light.md
+    priority: must
+    verification: test
+    status: verified
+    introduced_in:
+      pr: 14
+      commit: 0bf27f2
+    history: []
+  - id: CRD-LIGHT-010
+    title: Backdrop
+    statement: "The card shall support the common background field; only the name and the state shall be drawn over the image, on the style's scrim, and the card shall stay complete and readable while the image is loading, missing or failed."
+    rationale: "CLAUDE.md §15."
+    source: docs/specs/light.md
+    priority: must
+    verification: test
+    status: verified
+    introduced_in:
+      pr: 14
+      commit: 0bf27f2
+    history: []
+  - id: CRD-LIGHT-011
+    title: Frame none
+    statement: "With frame none every state shall remain distinguishable and focus visible without border, background or shadow, and the text and icons shall stay readable on the ground and, over a backdrop, through the scrim."
+    rationale: "CLAUDE.md §6.4, §15.3."
+    source: docs/specs/light.md
+    priority: must
+    verification: test
+    status: verified
+    introduced_in:
+      pr: 14
+      commit: 0bf27f2
+    history: []
+  - id: CRD-LIGHT-012
+    title: Sizes and targets
+    statement: "The card shall provide sizes S, M and L through getGridOptions, S with power only, M with brightness and L with the colour controls, and every touch target shall be at least 44 px."
+    rationale: "CLAUDE.md §6.1, §9.1."
+    source: docs/specs/light.md
+    priority: must
+    verification: test
+    status: verified
+    introduced_in:
+      pr: 14
+      commit: 0bf27f2
+    history: []
+  - id: CRD-LIGHT-013
+    title: Watched entities
+    statement: "The card shall watch only its light entity and, for an entity background, that entity; a change of any other entity shall not re-render the card."
+    rationale: "PERF-006."
+    source: docs/specs/light.md
+    priority: must
+    verification: test
+    status: verified
+    introduced_in:
+      pr: 14
+      commit: 0bf27f2
+    history: []
+  - id: CRD-LIGHT-014
+    title: Name and icon
+    statement: "The card shall use name, then friendly_name, then the entity id as its title, and icon, then the entity's icon, then mdi:lightbulb (mdi:lightbulb-outline when off) as its icon, falling back to a plain glyph when an icon does not exist."
+    rationale: "Same rule as the Entity Tile."
+    source: docs/specs/light.md
+    priority: should
+    verification: test
+    status: verified
+    introduced_in:
+      pr: 14
+      commit: 0bf27f2
+    history: []
+  - id: CRD-LIGHT-015
+    title: Accessibility
+    statement: "The card shall give its switch role switch with aria-checked, its slider role slider with aria-valuemin, aria-valuemax, aria-valuenow and aria-valuetext and arrow-key control, its swatch rows a radiogroup with a label and each swatch a radio with aria-checked and an accessible name, and an accessible name for the card that includes the state."
+    rationale: "A11Y-004."
+    source: docs/specs/light.md
+    priority: must
+    verification: test
+    status: verified
+    introduced_in:
+      pr: 14
+      commit: 0bf27f2
+    history: []

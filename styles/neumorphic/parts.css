@@ -379,6 +379,7 @@ nh-neumorphic-confirm-hold { display: inline-block; }
   position: absolute;
   inset: 8px;
   border-radius: var(--nh-radius-round);
+  border: 1px solid var(--nh-color-line);
   background: var(--nh-swatch, var(--nh-color-accent));
   box-shadow: var(--nh-elevation-pressed);
 }

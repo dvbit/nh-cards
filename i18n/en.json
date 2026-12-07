@@ -29,5 +29,15 @@
   "keypad.clear": "clear",
   "keypad.enter": "enter",
   "keypad.display": "code entered",
-  "keypad.cancel": "cancel"
+  "keypad.cancel": "cancel",
+  "card.light.name": "Light",
+  "light.unsupported": "unsupported entity type: {domain}",
+  "light.no_response": "no response from {name}",
+  "light.failed": "command failed: {message}",
+  "light.on_percent": "on · {percent} %",
+  "light.brightness": "brightness",
+  "light.temperature": "colour temperature",
+  "light.hue": "colour",
+  "light.kelvin": "{kelvin} K",
+  "light.hue_degrees": "hue {degrees}°"
 }

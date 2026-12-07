@@ -29,5 +29,15 @@
   "keypad.clear": "cancella",
   "keypad.enter": "invia",
   "keypad.display": "codice inserito",
-  "keypad.cancel": "annulla"
+  "keypad.cancel": "annulla",
+  "card.light.name": "Luce",
+  "light.unsupported": "tipo di entità non supportato: {domain}",
+  "light.no_response": "nessuna risposta da {name}",
+  "light.failed": "comando non riuscito: {message}",
+  "light.on_percent": "acceso · {percent} %",
+  "light.brightness": "luminosità",
+  "light.temperature": "temperatura colore",
+  "light.hue": "colore",
+  "light.kelvin": "{kelvin} K",
+  "light.hue_degrees": "tonalità {degrees}°"
 }

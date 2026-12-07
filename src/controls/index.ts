@@ -32,7 +32,9 @@ export interface ModeOption { id: string; label: string; icon?: string }
 export interface ModeSelect extends Base { kind: "mode-select"; case: "few" | "many"; options: ModeOption[]; active: string; select: (id: string) => void }
 export interface Action extends Base { kind: "action"; case: "default" | "primary"; label: string; icon: string; primary: boolean; run: () => void }
 export interface Duration extends Base { kind: "duration"; case: "default"; seconds: number; running: boolean; set: (s: number) => void }
-export interface Color extends Base { kind: "color"; case: "default"; mode: "hs" | "temp"; value: [number, number] | number; presets?: unknown[]; set: (v: [number, number] | number) => void }
+/** One choice of a `color` control: a kelvin value or a [hue, saturation], whether the light is on it now, and its accessible name. */
+export interface ColorPreset { value: [number, number] | number; active: boolean; label: string }
+export interface Color extends Base { kind: "color"; case: "default"; mode: "hs" | "temp"; value: [number, number] | number; presets?: ColorPreset[]; set: (v: [number, number] | number) => void }
 export interface Trend extends Base { kind: "trend"; case: "default"; points: { t: number; v: number }[]; unit: string }
 export interface SummaryItem { text: string; tone: Tone; icon?: string; action?: () => void }
 export interface Summary extends Base { kind: "summary"; case: "default"; items: SummaryItem[] }

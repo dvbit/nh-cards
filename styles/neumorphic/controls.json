@@ -11,7 +11,7 @@
     "key-group": "Row of keys, one active; wraps into a grid when there are many options (role=radiogroup).",
     "chip": "Compact 36 px indicator with a 44 px hit area, tone shown by colour and glyph.",
     "well": "Sunken read-only area for text, state and numbers.",
-    "swatch-row": "Round colour swatches plus a hue or temperature track.",
+    "swatch-row": "Round colour swatches, each disc ringed by a 1px color.line so a pale or dark colour keeps a visible boundary, plus a hue or temperature track.",
     "sparkline": "Accent line inside a well, no fill.",
     "log": "Chronological list in a well, tone dot per entry.",
     "frame": "Image set into a recessed frame (media-frame: cover art, camera).",

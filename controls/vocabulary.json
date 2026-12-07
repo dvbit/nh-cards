@@ -116,7 +116,7 @@
       "fields": {
         "mode": "hs | temp",
         "value": "[h, s] | kelvin",
-        "presets": "array?",
+        "presets": "{ value: number | [h, s], active: boolean, label: string }[]? \u2014 the choices; active = the one the light is on now",
         "set": "(v) => void"
       },
       "cases": [
