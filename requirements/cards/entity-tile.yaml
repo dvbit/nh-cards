@@ -10,8 +10,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 13
+      commit: 1cbbbcb
     history: []
   - id: CRD-ENTITYTILE-002
     title: State reading and commands
@@ -22,8 +22,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 13
+      commit: 1cbbbcb
     history: []
   - id: CRD-ENTITYTILE-003
     title: View-model
@@ -34,8 +34,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 13
+      commit: 1cbbbcb
     history:
       - pr: null
         commit: null
@@ -49,8 +49,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 13
+      commit: 1cbbbcb
     history: []
   - id: CRD-ENTITYTILE-005
     title: Lock transitional states
@@ -61,8 +61,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 13
+      commit: 1cbbbcb
     history: []
   - id: CRD-ENTITYTILE-006
     title: Lock confirmation
@@ -73,8 +73,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 13
+      commit: 1cbbbcb
     history: []
   - id: CRD-ENTITYTILE-007
     title: Lock code never kept
@@ -85,8 +85,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 13
+      commit: 1cbbbcb
     history: []
   - id: CRD-ENTITYTILE-008
     title: Default gestures
@@ -97,8 +97,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 13
+      commit: 1cbbbcb
     history: []
   - id: CRD-ENTITYTILE-009
     title: Backdrop
@@ -109,8 +109,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 13
+      commit: 1cbbbcb
     history: []
   - id: CRD-ENTITYTILE-010
     title: Frame none
@@ -121,8 +121,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 13
+      commit: 1cbbbcb
     history: []
   - id: CRD-ENTITYTILE-011
     title: Sizes and targets
@@ -133,8 +133,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 13
+      commit: 1cbbbcb
     history: []
   - id: CRD-ENTITYTILE-012
     title: Watched entities
@@ -145,8 +145,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 13
+      commit: 1cbbbcb
     history: []
   - id: CRD-ENTITYTILE-013
     title: Name and icon
@@ -157,8 +157,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 13
+      commit: 1cbbbcb
     history: []
   - id: CRD-ENTITYTILE-014
     title: Accessibility
@@ -169,6 +169,6 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 13
+      commit: 1cbbbcb
     history: []
