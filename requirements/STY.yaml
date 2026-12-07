@@ -348,6 +348,9 @@ requirements:
       - pr: 4
         commit: bee24bb
         change: color.scrim, size.tile-border, behavior.backdrop-treatment
+      - pr: null
+        commit: null
+        change: contract extended with font.mono, optional font.google and elevation.on (STY-041, STY-042), owner ok 2026-12-06
   - id: STY-026
     title: No tokens outside the contract
     statement: A style shall not define tokens that are not in the contract; build-tokens shall fail and
@@ -552,6 +555,61 @@ requirements:
       the bundle registers at load; folders starting with "_" shall not be registered.
     rationale: The core finds a style's skin, parts and compositions through one file, so the registry needs no list kept by hand.
     source: docs/02-styles.md §0; hosts/entry.ts
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: null
+    history: []
+  - id: STY-041
+    title: Fonts - sans, mono and an optional Google source
+    statement: The token contract shall require font.sans and font.mono in every style and allow an optional
+      font.google (the Google Fonts css2 query of the style's families), exposed as --nh-font-google; the
+      owner shall be able to choose other families (HA theme variable, then font in nh-layout.yaml, then
+      the style default).
+    rationale: The owner wants to choose and change fonts, including Google Fonts; text must never wait for a font.
+    source: docs/02-styles.md §1; owner decision at B.1 and B.2 (2026-12-06)
+    priority: must
+    verification: script
+    status: approved
+    introduced_in:
+      pr: null
+      commit: null
+    history: []
+  - id: STY-042
+    title: Elevation token for the on state
+    statement: The token contract shall require elevation.on, the shadow of a part that is on, in light and dark.
+    rationale: Some styles sink an active part deeper than a pressed one; the contract needs a name for it.
+    source: docs/02-styles.md §1; owner decision at B.2 (2026-12-06)
+    priority: must
+    verification: script
+    status: approved
+    introduced_in:
+      pr: null
+      commit: null
+    history: []
+  - id: STY-043
+    title: Font loader
+    statement: The font loader shall add at most one Google Fonts stylesheet link per distinct query to the page,
+      with display=swap, only for a family=... query and never for none, so text is shown in the fallback
+      at once and never waits for a font; it shall not use timers or polling.
+    rationale: Fonts may come from Google, but never delay a card or load arbitrary URLs.
+    source: src/core/fonts.ts; docs/02-styles.md §1
+    priority: must
+    verification: test
+    status: approved
+    introduced_in:
+      pr: null
+      commit: null
+    history: []
+  - id: STY-044
+    title: Choosing and changing fonts
+    statement: The owner shall be able to replace a style's fonts through the HA theme keys nh-font-sans-custom,
+      nh-font-mono-custom and nh-font-google-custom or through font in nh-layout.yaml, in the order HA theme,
+      panel layout, style default, and to switch off external font requests with font system.
+    rationale: The owner wants to choose and change the fonts, and EU users may not want requests to Google.
+    source: docs/02-styles.md §1; docs/01-architecture.md; owner decision at B.2 (2026-12-06)
     priority: must
     verification: test
     status: approved

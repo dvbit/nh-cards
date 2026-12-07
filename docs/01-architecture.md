@@ -218,10 +218,14 @@ The styles each card exists in are listed in `catalog.json` (`"*"` = all; a list
 
 ### Panel host [LAY-002, PNL-002, PNL-006]
 
-`nh-layout.yaml` (YAML first, UI editor later):
+`nh-layout.yaml` (YAML first, UI editor later). The optional `font:` key replaces the style's fonts, after the HA theme keys and before the style default; `font: system` asks for no external request. [STY-043, STY-044]
 
 ```yaml
 material: rams                 # default style of the panel
+font:                          # optional: replaces the style's fonts [STY-044]
+  sans: Inter                  # a family name or a full CSS stack
+  mono: Fira Code
+  google: [Inter:wght@400;700, Fira Code]   # Google families to load; false = none; or `font: system` for no external request
 views:
   - id: home
     title: { en: Home, it: Casa }

@@ -71,6 +71,27 @@ For development only, `dev_url: http://<your-pc-ip>:5173/hosts/entry.ts` loads t
 
 The NH panel appears in the sidebar, and the cards are available as `custom:nh-<name>` on any dashboard, with no Lovelace resource to add by hand.
 
+## Fonts
+Neumorphic uses Space Mono and JetBrains Mono, loaded from Google Fonts with `display=swap` (text shows in a system monospace font at once and never waits). You can change or switch off the fonts:
+
+```yaml
+# nh-layout.yaml (panel)
+font:
+  sans: Inter
+  mono: Fira Code
+  google: [Inter:wght@400;700, Fira Code]
+# font: system        # no request to Google, the style's own stack
+```
+
+```yaml
+# an HA theme (Lovelace cards and the panel)
+my-theme:
+  nh-font-sans-custom: '"Inter", sans-serif'
+  nh-font-google-custom: "family=Inter:wght@400;700"   # "none" = no external request
+```
+
+Order: HA theme, then the panel layout, then the style default.
+
 ## Commands
 
 ```bash
@@ -94,7 +115,7 @@ Screenshots need Chrome/Chromium: `CHROME_PATH=/path/to/chrome npm run screensho
 
 | Style | Design System (Claude Design) [DOC-009] | Showcase |
 |---|---|---|
-| *(none yet)* | | |
+| Neumorphic | [Neumorphism club](https://claude.ai/artifact/WaPSrkYDvZuPL5HkCYD6dD) | [`styles/neumorphic`](styles/neumorphic/README.md) |
 
 Styles are defined from scratch: the owner creates each style's Design System in Claude Design (A.1), then the style goes through Path B. A row is added here when its Path B pull request is merged. [MET-010]
 
@@ -102,7 +123,9 @@ Styles are defined from scratch: the owner creates each style's Design System in
 
 Same information, different language and layout.
 
-*(one gallery screenshot per style, added at step B.6)*
+| Neumorphic |
+|---|
+| ![Neumorphic parts, light](styles/neumorphic/screenshots/gallery-light.png) |
 
 ### Cards
 

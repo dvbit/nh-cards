@@ -21,6 +21,7 @@ jobs:
       - name: npm run check
         env:
           TRACE_BASE: ${{ github.event.pull_request.base.sha }}
+          CHROME_PATH: /usr/bin/google-chrome   # screenshots use the runner's Chrome, no browser download
         run: npm run check
       - name: Lint, tests and build
         run: |

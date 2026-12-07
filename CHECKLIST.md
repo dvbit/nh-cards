@@ -73,26 +73,47 @@ For every control: TypeScript type, builder helper, case computation, tests. [CT
 
 | Step | Neumorphic |
 |---|---|
-| B.1 Language summarised and approved (G-B1) | [ ] |
-| B.2 `tokens.json` + `SOURCE.md` | [ ] |
-| B.3 Parts and `controls.json` map approved (G-B2) | [ ] |
-| B.4 `build-tokens` green, `parts.css`, `parts/`, `gallery.html` | [ ] |
-| B.4 HA theme `theme.yaml` generated (incl. `ha-card-border-width`) | [ ] |
-| B.4 `parts.css` handles `frame: none` (`[data-frame="none"]`) | [ ] |
-| B.5 Gallery approved (G-B3) | [ ] |
-| B.5 HA theme tried in HA, light and dark (G-B3) | [ ] |
-| B.5 Visual-difference threshold fixed; blur/shadows measured on the tablet (G-B3) | [ ] |
-| B.5 Backdrop treatment and scrim approved on the bright and dark fixtures, light and dark (G-B3) | [ ] |
-| B.5 `frame: none` approved: states distinguishable, readable on `ground` and on the fixtures (G-B3) | [ ] |
-| B.6 Design System aligned + "Mapping to Lovelace" | [ ] |
-| B.6 The style's mockup canvas | [ ] |
-| B.6 Showcase README + gallery screenshots | [ ] |
+| B.1 Language summarised and approved (G-B1) | [x] |
+| B.2 `tokens.json` + `SOURCE.md` | [x] |
+| B.2b Font loader: `src/core/fonts.ts`, `-custom` overrides, layout `font:`, tests [STY-043, STY-044] | [x] |
+| B.3 Parts and `controls.json` map approved (G-B2) | [x] |
+| B.4 `build-tokens` green, `parts.css`, `parts/`, `gallery.html` | [x] |
+| B.4 HA theme `theme.yaml` generated (incl. `ha-card-border-width`) | [x] |
+| B.4 `parts.css` handles `frame: none` (`[data-frame="none"]`) | [x] |
+| B.5 Gallery approved (G-B3) | [x] |
+| B.5 HA theme tried in HA, light and dark (G-B3) | [x] |
+| B.5 Visual-difference threshold fixed; blur/shadows measured on the tablet (G-B3) | [ ] *(open: no blur or backdrop-filter is used; the threshold is proposed in the PR, to be fixed by the owner)* |
+| B.5 Backdrop treatment and scrim approved on the bright and dark fixtures, light and dark (G-B3) | [x] |
+| B.5 `frame: none` approved: states distinguishable, readable on `ground` and on the fixtures (G-B3) | [x] |
+| B.6 Design System aligned + "Mapping to Lovelace" | [x] |
+| B.6 The style's mockup canvas | [x] |
+| B.6 Showcase README + gallery screenshots | [x] |
 | B.6 Pull request merged | [ ] |
 
 
 ## E. Parts per style
 
 One table per active style, added at step B.3 when its parts map is approved (G-B2). Columns: Part · Description · CSS · Behaviour (`parts/`) · Gallery · Design System.
+
+**Neumorphic** (map approved at G-B2, 2026-12-07; behaviour confirmed at B.4: `keypad` also has behaviour, and the ConfirmGate fills instead of a ring)
+
+| Part | Description | CSS | Behaviour (`parts/`) | Gallery | Design System |
+|---|---|---|---|---|---|
+| `key` | raised 44 px key (also action and transport) | [x] | — | [x] | [x] |
+| `switch` | sunken pill track, raised thumb | [x] | — | [x] | [x] |
+| `slider` | track, fill, thumb; snapped steps | [x] | parts/ [x] | [x] | [x] |
+| `scale` | notched steps, one inset | [x] | — | [x] | [x] |
+| `dial` | knob in an arc well | [x] | parts/ [x] | [x] | [x] |
+| `key-group` | keys, one active; grid when many | [x] | — | [x] | [x] |
+| `chip` | 36 px indicator, 44 px hit area | [x] | — | [x] | [x] |
+| `well` | sunken read-only area | [x] | — | [x] | [x] |
+| `swatch-row` | colour swatches and hue/temperature track | [x] | — | [x] | [x] |
+| `sparkline` | accent line in a well | [x] | — | [x] | [x] |
+| `log` | event list in a well | [x] | — | [x] | [x] |
+| `frame` | image in a recessed frame | [x] | — | [x] | [x] |
+| `backdrop-frame` | framed backdrop with flat scrim | [x] | — | [x] | [x] |
+| `keypad` | 3×4 keys and display | [x] | — | [x] | [x] |
+| `confirm-hold` | ConfirmGate: fill sweep while held, PIN variant via `keypad` | [x] | parts/ [x] | [x] | [x] |
 
 ## F. Cards (Path C)
 

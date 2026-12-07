@@ -1,0 +1,513 @@
+/* Neumorphic — skin of the style's parts. @req STY-014, STY-031, A11Y-002, A11Y-003, A11Y-005, STY-013, STY-015
+   One section per part of controls.json, plus .nh-tile and typography. Classes: .nh-<part>; states via data-state
+   (off | on | pending | unavailable | error); a part's 0..100 value arrives as --nh-value. Only var(--nh-*).
+   Language: out = off, in = on; three depths (rest, pressed, well/on); colour only as a signal.
+   Wells and tracks also carry a 1px color.line boundary: shadow alone reaches only 1.1-1.35:1 against ground (3:1 needed, A11Y-001).
+   Animations: transform and opacity only (CLAUDE.md 14.2). Shadows change instantly, so tap feedback is < 100 ms. */
+
+/* ---------- root, typography -------------------------------------------------------------------------- */
+.nh-root {
+  background: var(--nh-color-ground);
+  color: var(--nh-color-ink);
+  font-family: var(--nh-font-sans);
+  font-size: var(--nh-type-body-size);
+  line-height: var(--nh-type-body-line-height);
+  box-sizing: border-box;
+}
+.nh-root *, .nh-root *::before, .nh-root *::after { box-sizing: border-box; }
+.nh-label {
+  font-family: var(--nh-font-mono);
+  font-size: var(--nh-type-label-size);
+  line-height: var(--nh-type-label-line-height);
+  font-weight: var(--nh-type-label-weight);
+  letter-spacing: var(--nh-type-label-letter-spacing);
+  text-transform: uppercase;
+  color: var(--nh-color-ink-muted);
+}
+.nh-title {
+  font-size: var(--nh-type-title-size);
+  line-height: var(--nh-type-title-line-height);
+  font-weight: var(--nh-type-title-weight);
+  letter-spacing: var(--nh-type-title-letter-spacing);
+}
+.nh-hero {
+  font-size: var(--nh-type-hero-size);
+  line-height: var(--nh-type-hero-line-height);
+  font-weight: var(--nh-type-hero-weight);
+  letter-spacing: var(--nh-type-hero-letter-spacing);
+}
+.nh-numeral {
+  font-family: var(--nh-font-mono);
+  font-size: var(--nh-type-numeral-size);
+  line-height: var(--nh-type-numeral-line-height);
+  font-weight: var(--nh-type-numeral-weight);
+  font-variant-numeric: tabular-nums;
+}
+.nh-state-text {
+  font-size: var(--nh-type-state-size);
+  line-height: var(--nh-type-state-line-height);
+  font-weight: var(--nh-type-state-weight);
+}
+
+/* ---------- tile + frame ------------------------------------------------------------------------------ */
+.nh-tile {
+  position: relative;
+  padding: var(--nh-space-4);
+  border: var(--nh-size-tile-border) solid var(--nh-color-line);
+  border-radius: var(--nh-radius-tile);
+  background: var(--nh-color-surface);
+  box-shadow: var(--nh-elevation-tile);
+}
+/* frame: none (CLAUDE.md 6.4): no border, background or shadow; size, targets and state looks are unchanged,
+   because every state lives in the content (parts below), never in the tile. */
+[data-frame="none"] .nh-tile { border: 0; background: transparent; box-shadow: none; }
+
+/* parts with behaviour are light-DOM custom elements: they only need a box */
+nh-neumorphic-slider, nh-neumorphic-dial, nh-neumorphic-confirm-hold, nh-neumorphic-keypad { display: block; }
+nh-neumorphic-confirm-hold { display: inline-block; }
+
+/* ---------- shared: focus, states, reduced motion ----------------------------------------------------- */
+.nh-key, .nh-switch, .nh-slider, .nh-scale-step, .nh-dial, .nh-chip, .nh-swatch, .nh-confirm-hold {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  font: inherit;
+  color: inherit;
+}
+.nh-key:focus-visible, .nh-switch:focus-visible, .nh-slider:focus-visible, .nh-scale-step:focus-visible,
+.nh-dial:focus-visible, .nh-chip:focus-visible, .nh-swatch:focus-visible, .nh-confirm-hold:focus-visible {
+  outline: 2px solid var(--nh-color-accent);
+  outline-offset: 3px;
+}
+/* pending: the content pulses (opacity only) and says aria-busy; no movement */
+@keyframes nh-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+[data-state="pending"] { animation: nh-pulse 1.2s ease-in-out infinite; cursor: progress; }
+/* unavailable: dimmed, not pressable */
+[data-state="unavailable"] { opacity: var(--nh-behavior-unavailable-opacity); pointer-events: none; cursor: not-allowed; }
+/* error: danger ink plus a glyph, so it is not colour alone */
+[data-state="error"] { color: var(--nh-color-danger); }
+.nh-key[data-state="error"]::after, .nh-switch[data-state="error"]::after, .nh-well[data-state="error"]::after,
+.nh-confirm-hold[data-state="error"]::after {
+  content: "!";
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--nh-radius-round);
+  background: var(--nh-color-danger);
+  color: var(--nh-color-surface);
+  font-family: var(--nh-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-state="pending"] { animation: none; opacity: 0.7; }
+  .nh-switch-thumb, .nh-key, .nh-backdrop-image, .nh-slider-thumb { transition: none; }
+}
+
+/* ---------- key (action, transport, key-group, keypad) ------------------------------------------------ */
+.nh-key {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nh-space-2);
+  min-width: var(--nh-size-key);
+  min-height: var(--nh-size-key);
+  padding: 0 var(--nh-space-4);
+  border: 0;
+  border-radius: var(--nh-radius-sm);
+  background: var(--nh-color-key-face);
+  box-shadow: var(--nh-elevation-rest);
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 80ms ease-out;
+}
+.nh-key:active, .nh-key[data-pressed] { box-shadow: var(--nh-elevation-pressed); transform: scale(0.98); }
+.nh-key[aria-pressed="true"], .nh-key[aria-checked="true"], .nh-key[data-state="on"] {
+  box-shadow: var(--nh-elevation-on);
+  color: var(--nh-color-accent-text);
+}
+.nh-key[data-variant="primary"] { background: var(--nh-color-primary-action); color: var(--nh-color-on-accent); }
+.nh-key-icon { width: var(--nh-size-icon); height: var(--nh-size-icon); flex: none; }
+
+/* ---------- switch (toggle) --------------------------------------------------------------------------- */
+.nh-switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: var(--nh-size-key);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.nh-switch::before {
+  content: "";
+  position: absolute;
+  inset: 8px 0;
+  border: 1px solid var(--nh-color-line);
+  border-radius: var(--nh-radius-pill);
+  background: var(--nh-color-surface-sunk);
+  box-shadow: var(--nh-elevation-well);
+}
+.nh-switch-thumb {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--nh-radius-round);
+  background: var(--nh-color-key-face);
+  box-shadow: var(--nh-elevation-rest-sm);
+  transition: transform 140ms ease-out;
+}
+.nh-switch[aria-checked="true"]::before, .nh-switch[data-state="on"]::before {
+  background: var(--nh-color-accent-soft);
+  box-shadow: var(--nh-elevation-on);
+}
+.nh-switch[aria-checked="true"] .nh-switch-thumb, .nh-switch[data-state="on"] .nh-switch-thumb {
+  transform: translateX(32px);
+  background: var(--nh-color-primary-action);
+  box-shadow: var(--nh-elevation-rest-sm);
+}
+
+/* ---------- slider (level continuous / discrete-many, duration) --------------------------------------- */
+.nh-slider {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: var(--nh-size-key);
+  cursor: pointer;
+  touch-action: none;
+}
+.nh-slider-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - var(--nh-size-range-height) / 2);
+  height: var(--nh-size-range-height);
+  border: 1px solid var(--nh-color-line);
+  border-radius: var(--nh-radius-pill);
+  background: var(--nh-color-surface-sunk);
+  box-shadow: var(--nh-elevation-well);
+  overflow: hidden;
+}
+.nh-slider-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(14px + (100% - 28px) * var(--nh-value) / 100);
+  border-radius: var(--nh-radius-pill);
+  background: var(--nh-color-accent);
+}
+.nh-slider[data-steps] .nh-slider-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to right, transparent 0, transparent calc(100% / var(--nh-steps) - 1px), var(--nh-color-line) calc(100% / var(--nh-steps) - 1px), var(--nh-color-line) calc(100% / var(--nh-steps)));
+  opacity: 0.6;
+}
+.nh-slider-thumb {
+  position: absolute;
+  top: calc(50% - 14px);
+  left: calc((100% - 28px) * var(--nh-value) / 100);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--nh-radius-round);
+  background: var(--nh-color-key-face);
+  box-shadow: var(--nh-elevation-rest);
+}
+.nh-slider[data-dragging] .nh-slider-thumb { box-shadow: var(--nh-elevation-pressed); }
+.nh-slider[data-state="error"] .nh-slider-fill { background: var(--nh-color-danger); }
+
+/* ---------- scale (level discrete-few) ---------------------------------------------------------------- */
+.nh-scale {
+  display: flex;
+  gap: var(--nh-space-1);
+  padding: var(--nh-space-1);
+  border: 1px solid var(--nh-color-line);
+  border-radius: var(--nh-radius-sm);
+  background: var(--nh-color-surface-sunk);
+  box-shadow: var(--nh-elevation-well);
+}
+.nh-scale-step {
+  flex: 1 1 0;
+  min-width: var(--nh-size-key);
+  min-height: var(--nh-size-key);
+  padding: 0 var(--nh-space-2);
+  border: 0;
+  border-radius: var(--nh-radius-sm);
+  background: var(--nh-color-key-face);
+  box-shadow: var(--nh-elevation-rest-sm);
+  cursor: pointer;
+  font-family: var(--nh-font-mono);
+  font-weight: 700;
+}
+.nh-scale-step:active { box-shadow: var(--nh-elevation-pressed); }
+.nh-scale-step[aria-checked="true"], .nh-scale-step[data-state="on"] {
+  box-shadow: var(--nh-elevation-on);
+  color: var(--nh-color-accent-text);
+}
+
+/* ---------- dial (setpoint) --------------------------------------------------------------------------- */
+.nh-dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 128px;
+  height: 128px;
+  border: 1px solid var(--nh-color-line);
+  border-radius: var(--nh-radius-round);
+  background: var(--nh-color-surface-sunk);
+  box-shadow: var(--nh-elevation-well);
+  cursor: pointer;
+  touch-action: none;
+}
+/* the arc: a 270-degree ring from 7:30 to 4:30, filled to --nh-value; only its width is drawn from tokens */
+.nh-dial-arc {
+  position: absolute;
+  inset: 6px;
+  border-radius: var(--nh-radius-round);
+  background: conic-gradient(from 225deg, var(--nh-color-accent) calc(var(--nh-value) * 2.7deg), transparent 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), var(--nh-color-ink) calc(100% - 8px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 8px), var(--nh-color-ink) calc(100% - 8px));
+}
+.nh-dial-knob {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: var(--nh-radius-round);
+  background: var(--nh-color-key-face);
+  box-shadow: var(--nh-elevation-rest);
+  transform: rotate(calc(-135deg + var(--nh-value) * 2.7deg));
+}
+.nh-dial-knob::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 14px;
+  border-radius: var(--nh-radius-pill);
+  background: var(--nh-color-accent);
+}
+.nh-dial-readout {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font-family: var(--nh-font-mono);
+  font-weight: 700;
+}
+.nh-dial[data-dragging] .nh-dial-knob { box-shadow: var(--nh-elevation-pressed); }
+
+/* ---------- key-group (mode-select few / many) -------------------------------------------------------- */
+.nh-key-group { display: flex; flex-wrap: wrap; gap: var(--nh-space-2); }
+.nh-key-group > .nh-key { flex: 1 1 0; }
+.nh-key-group[data-case="many"] { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
+
+/* ---------- chip (summary) ---------------------------------------------------------------------------- */
+.nh-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--nh-size-key);
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.nh-chip-body {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nh-space-2);
+  height: var(--nh-size-key-compact);
+  padding: 0 var(--nh-space-3);
+  border-radius: var(--nh-radius-pill);
+  background: var(--nh-color-key-face);
+  box-shadow: var(--nh-elevation-rest-sm);
+  font-size: var(--nh-type-state-size);
+  font-weight: 700;
+}
+.nh-chip:active .nh-chip-body { box-shadow: var(--nh-elevation-pressed); }
+.nh-chip[data-tone="on"] { color: var(--nh-color-accent-text); }
+.nh-chip[data-tone="alarm"] { color: var(--nh-color-danger); }
+.nh-chip[data-tone="off"], .nh-chip[data-tone="unavailable"] { color: var(--nh-color-ink-muted); }
+
+/* tone dot: the shape differs per tone, so the tone is never colour alone */
+.nh-dot { display: inline-block; width: 10px; height: 10px; flex: none; background: currentColor; border-radius: var(--nh-radius-round); }
+[data-tone="off"] > .nh-dot, [data-tone="off"] .nh-dot { background: transparent; box-shadow: inset 0 0 0 2px currentColor; }
+[data-tone="alarm"] > .nh-dot, [data-tone="alarm"] .nh-dot { border-radius: 2px; transform: rotate(45deg); }
+[data-tone="unavailable"] > .nh-dot, [data-tone="unavailable"] .nh-dot { height: 2px; border-radius: 0; }
+
+/* ---------- well (state, reading) --------------------------------------------------------------------- */
+.nh-well {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--nh-space-2);
+  min-height: var(--nh-size-key);
+  padding: var(--nh-space-2) var(--nh-space-3);
+  border: 1px solid var(--nh-color-line);
+  border-radius: var(--nh-radius-sm);
+  background: var(--nh-color-surface-sunk);
+  box-shadow: var(--nh-elevation-well);
+}
+.nh-well[data-tone="on"] { color: var(--nh-color-accent-text); }
+.nh-well[data-tone="alarm"] { color: var(--nh-color-danger); }
+.nh-well[data-tone="off"], .nh-well[data-tone="unavailable"] { color: var(--nh-color-ink-muted); }
+.nh-well-unit { color: var(--nh-color-ink-muted); margin-left: var(--nh-space-1); }
+
+/* ---------- swatch-row (color) ------------------------------------------------------------------------ */
+.nh-swatch-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nh-space-2); }
+.nh-swatch {
+  position: relative;
+  width: var(--nh-size-key);
+  height: var(--nh-size-key);
+  padding: 0;
+  border: 0;
+  border-radius: var(--nh-radius-round);
+  background: var(--nh-color-key-face);
+  box-shadow: var(--nh-elevation-rest);
+  cursor: pointer;
+}
+.nh-swatch::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: var(--nh-radius-round);
+  background: var(--nh-swatch, var(--nh-color-accent));
+  box-shadow: var(--nh-elevation-pressed);
+}
+.nh-swatch[aria-checked="true"], .nh-swatch[data-state="on"] { box-shadow: var(--nh-elevation-on); }
+.nh-swatch-track { background: var(--nh-swatch-gradient, var(--nh-color-accent-soft)); }
+
+/* ---------- sparkline (trend) ------------------------------------------------------------------------- */
+.nh-sparkline {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  padding: var(--nh-space-2);
+  border: 1px solid var(--nh-color-line);
+  border-radius: var(--nh-radius-sm);
+  background: var(--nh-color-surface-sunk);
+  box-shadow: var(--nh-elevation-well);
+}
+.nh-sparkline svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.nh-sparkline-line { fill: none; stroke: var(--nh-color-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.nh-sparkline-end { fill: var(--nh-color-accent); }
+
+/* ---------- log (events) ------------------------------------------------------------------------------ */
+.nh-log {
+  display: grid;
+  gap: var(--nh-space-1);
+  margin: 0;
+  padding: var(--nh-space-2) var(--nh-space-3);
+  list-style: none;
+  border: 1px solid var(--nh-color-line);
+  border-radius: var(--nh-radius-sm);
+  background: var(--nh-color-surface-sunk);
+  box-shadow: var(--nh-elevation-well);
+}
+.nh-log-item { display: grid; grid-template-columns: 52px 14px 1fr; align-items: center; gap: var(--nh-space-2); min-height: 28px; }
+.nh-log-item[data-tone="on"] .nh-dot { color: var(--nh-color-accent); }
+.nh-log-item[data-tone="alarm"] { color: var(--nh-color-danger); }
+.nh-log-item[data-tone="off"], .nh-log-item[data-tone="unavailable"] { color: var(--nh-color-ink-muted); }
+
+/* ---------- frame (media-frame) ----------------------------------------------------------------------- */
+.nh-frame {
+  display: block;
+  padding: var(--nh-space-1);
+  border: 1px solid var(--nh-color-line);
+  border-radius: var(--nh-radius-sm);
+  background: var(--nh-color-surface-sunk);
+  box-shadow: var(--nh-elevation-well);
+}
+.nh-frame > img, .nh-frame > video {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--nh-aspect, 16 / 9);
+  object-fit: cover;
+  border-radius: calc(var(--nh-radius-sm) - 4px);
+}
+
+/* ---------- backdrop-frame (backdrop, treatment framed) ------------------------------------------------ */
+.nh-backdrop-frame {
+  position: relative;
+  overflow: hidden;
+  min-height: 96px;
+  border: 1px solid var(--nh-color-line);
+  border-radius: var(--nh-radius-sm);
+  background: var(--nh-color-surface-sunk);
+  box-shadow: var(--nh-elevation-well);
+}
+/* the picture is content: it fades in with opacity only; loading or missing, the frame stays a flat sunken area */
+.nh-backdrop-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--nh-focus-x, 50%) var(--nh-focus-y, 50%);
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+.nh-backdrop-frame[data-status="ready"] .nh-backdrop-image { opacity: 1; }
+/* anything drawn over the image sits on the flat scrim token: no blur, no overlay of its own */
+.nh-backdrop-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: center;
+  gap: var(--nh-space-2);
+  padding: var(--nh-space-2) var(--nh-space-3);
+  background: var(--nh-color-scrim);
+  color: var(--nh-color-ink);
+}
+.nh-backdrop-inner { position: relative; padding: var(--nh-space-3); }
+
+/* ---------- keypad ------------------------------------------------------------------------------------ */
+.nh-keypad { display: grid; gap: var(--nh-space-2); max-width: 240px; }
+.nh-keypad-display { justify-content: center; letter-spacing: 0.4em; font-family: var(--nh-font-mono); font-weight: 700; }
+.nh-keypad-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--nh-space-2); }
+
+/* ---------- confirm-hold (ConfirmGate) ---------------------------------------------------------------- */
+/* a key that fills while held: the fill is scaled with transform only (CLAUDE.md 14.2); --nh-hold (0..100) is the progress.
+   While held the part sets --nh-hold to 100 and the transition runs for --nh-hold-ms; released early, it snaps back. */
+.nh-confirm-hold {
+  --nh-hold: 0;
+  --nh-hold-ms: 800ms;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nh-space-2);
+  min-width: var(--nh-size-key);
+  min-height: var(--nh-size-key);
+  padding: 0 var(--nh-space-4);
+  border: 0;
+  border-radius: var(--nh-radius-sm);
+  background: var(--nh-color-key-face);
+  box-shadow: var(--nh-elevation-rest);
+  cursor: pointer;
+  font-weight: 700;
+  overflow: hidden;
+  user-select: none;
+}
+.nh-confirm-hold:active, .nh-confirm-hold[data-holding] { box-shadow: var(--nh-elevation-pressed); }
+.nh-confirm-hold-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--nh-color-accent-soft);
+  border-right: 3px solid var(--nh-color-accent);
+  transform-origin: left center;
+  transform: scaleX(calc(var(--nh-hold) / 100));
+  pointer-events: none;
+}
+.nh-confirm-hold[data-holding] .nh-confirm-hold-fill { transition: transform var(--nh-hold-ms) linear; }
+.nh-confirm-hold-label { position: relative; }
+.nh-confirm-hold[data-state="error"] { overflow: visible; }
+@media (prefers-reduced-motion: reduce) { .nh-confirm-hold[data-holding] .nh-confirm-hold-fill { transition: none; } }

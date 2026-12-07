@@ -5,7 +5,8 @@
 //   - parts.css handles frame: none (a [data-frame="none"] rule)
 //   - catalog.json (styles of each card exist; a card with logic has a composition in each of its styles)
 //   - i18n/<lang>.json (en, it, es, de, fr complete)
-// Usage: node scripts/build-tokens.mjs [style ...]   (no args = all styles; folders starting with "_" are skipped)
+// Usage: node scripts/build-tokens.mjs [--tokens-only] [style ...]   (no styles = all; folders starting with "_" are skipped)
+//   --tokens-only: validate and write tokens.css + theme.yaml only, for a style still being set up (Path B.2, before controls.json and parts.css exist)
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,14 +18,16 @@ const stylesDir = join(root, "styles");
 
 // @req STY-038, STY-024
 // Folders starting with "_" (styles/_template) are not styles; with none left the style checks are skipped (see below).
-const requested = process.argv.slice(2);
+const args = process.argv.slice(2);
+const tokensOnly = args.includes("--tokens-only");
+const requested = args.filter((a) => !a.startsWith("--"));
 const styles = requested.length
   ? requested
   : readdirSync(stylesDir).filter((d) => !d.startsWith("_") && statSync(join(stylesDir, d)).isDirectory());
 
 const varName = (group, key, field) => `--nh-${group}-${key}${field ? "-" + field : ""}`;
 
-// @req STY-001, STY-006, STY-007, STY-026
+// @req STY-001, STY-006, STY-007, STY-026, STY-041, STY-042
 // Tokens against tokens/contract.json: every key present (light and dark where required), none outside the contract.
 function validate(style, t) {
   const errors = [];
@@ -48,7 +51,7 @@ function validate(style, t) {
       }
     }
     for (const key of Object.keys(values)) {
-      if (!spec.required.includes(key)) errors.push(`${group}.${key}: not in the contract (add it to tokens/contract.json first)`);
+      if (!spec.required.includes(key) && !(spec.optional ?? []).includes(key)) errors.push(`${group}.${key}: not in the contract (add it to tokens/contract.json first)`);
     }
   }
   if (t.style !== style) errors.push(`"style" is "${t.style}", folder is "${style}"`);
@@ -90,8 +93,16 @@ function css(t) {
       } else if (spec.fields) {
         for (const f of spec.fields) common.push(`  ${varName(group, key, f)}: ${v[f]};`);
       } else {
-        common.push(`  ${varName(group, key)}: ${v};`);
+        // @req STY-044
+        // Fonts take a `-custom` override (HA theme variable or panel layout) before the style's own value.
+        common.push(group === "font" ? `  ${varName(group, key)}: var(${varName(group, key)}-custom, ${v});` : `  ${varName(group, key)}: ${v};`);
       }
+    }
+    // @req STY-041, STY-044
+    // Optional keys (font.google): always exposed, `none` when the style sets none, so an override can still ask for a font.
+    for (const key of spec.optional ?? []) {
+      const v = t[group][key];
+      common.push(`  ${varName(group, key)}: var(${varName(group, key)}-custom, ${typeof v === "string" && v.trim() ? JSON.stringify(v) : "none"});`);
     }
   }
   return [
@@ -143,12 +154,14 @@ for (const style of styles) {
   const tokens = JSON.parse(readFileSync(file, "utf8"));
   const controlsFile = join(stylesDir, style, "controls.json");
   const errors = validate(style, tokens);
-  if (existsSync(controlsFile)) errors.push(...validateControls(style, JSON.parse(readFileSync(controlsFile, "utf8"))));
-  else errors.push("controls.json missing");
+  if (!tokensOnly) {
+    if (existsSync(controlsFile)) errors.push(...validateControls(style, JSON.parse(readFileSync(controlsFile, "utf8"))));
+    else errors.push("controls.json missing");
+  }
   // @req STY-014
   // frame: none (CLAUDE.md §6.4): the style's tile must drop border, background and shadow under [data-frame="none"].
   const partsFile = join(stylesDir, style, "parts.css");
-  if (existsSync(partsFile) && !/\[data-frame=["']none["']\]/.test(readFileSync(partsFile, "utf8"))) {
+  if (!tokensOnly && existsSync(partsFile) && !/\[data-frame=["']none["']\]/.test(readFileSync(partsFile, "utf8"))) {
     errors.push('parts.css: no [data-frame="none"] rule — every style must support frame: none (CLAUDE.md §6.4)');
   }
   if (errors.length) {
@@ -160,7 +173,7 @@ for (const style of styles) {
   writeFileSync(join(stylesDir, style, "tokens.css"), css(tokens));
   writeFileSync(join(stylesDir, style, "theme.yaml"), haTheme(style, tokens));
   const hasParts = existsSync(join(stylesDir, style, "parts.css"));
-  console.log(`✓ ${style}: tokens.css + theme.yaml written, controls complete${hasParts ? "" : "  (warning: parts.css missing)"}`);
+  console.log(`✓ ${style}: tokens.css + theme.yaml written${tokensOnly ? " (tokens only: controls.json and parts.css not checked)" : `, controls complete${hasParts ? "" : "  (warning: parts.css missing)"}`}`);
 }
 // @req STY-017, STY-019, ARC-019
 // catalog.json: every listed style exists; every card whose logic exists has a composition in each of its styles.
