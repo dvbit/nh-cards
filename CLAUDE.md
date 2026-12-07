@@ -135,7 +135,7 @@ A change to a source of truth propagates to its copies **in the same change**. [
 | Backdrop images | sized to the slot, lazy-loaded, no blur, refresh only at the configured interval (§14.5) [PERF-009] | G3 (tests) + G5 (device) |
 
 2. Animations use only `transform` and `opacity`; heavy blur and large shadows are measured on the tablet before they are approved at G-B3. [PERF-010]
-3. **GlassHome benchmark:** GlassHome is installed temporarily as a Home Assistant add-on and compared side by side with NH on the wall tablet, with the same entities: once as the baseline **before the first card is closed**, at that card's HA test (C.6), and again after the first two cards are closed (the baseline was deferred from G-A by the owner on 2026-12-06). Results go in `docs/benchmarks.md`. [PERF-011]
+3. **GlassHome benchmark:** GlassHome is installed temporarily as a Home Assistant add-on and compared side by side with NH on the wall tablet, with the same entities: **once after the first two cards are closed** (a single run: baseline and comparison together). It was first due at G-A, then at the first card's HA test (C.6); the owner deferred it on 2026-12-06 and again on 2026-12-07, so the first card's C.6 measures NH against the budgets alone (§14.1). Results go in `docs/benchmarks.md`. [PERF-011]
 4. If NH is noticeably slower or less smooth than GlassHome, Claude stops and proposes the fix before starting another card. [PERF-012]
 5. **Images (backdrops):**
    - **Resized:** an image is requested and decoded at no more than the slot needs at the device pixel ratio; the decoded-size ceiling is fixed at A.2 and checked on the wall tablet. [PERF-013, PERF-019]

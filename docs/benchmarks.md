@@ -6,7 +6,7 @@ Measurements for CLAUDE.md §14, on the wall tablet unless stated. One section p
 - **Device:** the wall tablet (model, browser/app, HA companion app version). [PERF-018]
 - **Setup:** GlassHome installed temporarily as an HA add-on; NH panel and an NH Lovelace dashboard; the same entities in all three. [PERF-018]
 - **Measures:** tap → visible feedback (ms, slow-motion video or performance trace), drag smoothness (fps, performance trace), first render of a view (ms), memory after 10 minutes, subjective notes. With a backdrop: time until the image is visible, memory with a full-bleed room view open, image requests per minute with a camera `refresh` set (must match the interval). [PERF-018]
-- **Runs:** baseline before the first card is closed, at its HA test C.6 (deferred from G-A by the owner, 2026-12-06); after the first two cards are closed; then whenever a budget looks at risk. [PERF-011]
+- **Runs:** one run after the first two cards are closed (baseline and comparison together; deferred from G-A on 2026-12-06 and from the first card's C.6 on 2026-12-07, both by the owner); then whenever a budget looks at risk. The first card's C.6 measures NH against the budgets of CLAUDE.md §14.1 only. [PERF-011]
 
 ## Budgets fixed at A.3 (owner ok, 2026-12-06)
 Starting values, to be revisited with tablet measurements. [PERF-019]
