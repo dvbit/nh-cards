@@ -153,7 +153,7 @@ Defined in `requirements/cards/entity-tile.yaml` and approved **by ID** at G1; t
 | [CRD-ENTITYTILE-013] | resolve `name` and `icon` from config, then the entity, then a domain default | should | test |
 | [CRD-ENTITYTILE-014] | give each part its ARIA role and a name that includes the state | must | test |
 
-## HA test pack (C.6) [MET-024, HST-007, PERF-011]
+## HA test pack (C.6) [MET-024, HST-007, PERF-004]
 Run with the owner on the wall tablet, then on a phone. Tick each line when it passes; a failure goes back to C.5 on this branch.
 
 **Install the branch bundle.** The integration serves `custom_components/nh/www/nh.js` with a fixed `?v=0.0.1`, so replace that file in `/config/custom_components/nh/www/` with the one from this branch (`card/entity-tile`), restart nothing, and clear the app's frontend cache (companion app: Settings → Companion app → Debugging → Reset frontend cache; browser: hard refresh).
@@ -237,11 +237,11 @@ views:
 - [ ] Phone: S and M fit, targets are easy to hit.
 - [ ] Both hosts in both modes: the pictures look like the showcase (`styles/neumorphic/screenshots/cards/`).
 
-**GlassHome baseline (first card only, PERF-011).** Install GlassHome temporarily as an App; give it the same switch and lock on a view of its own; on the tablet record the screen at 60 fps while tapping each one ten times, and open each view cold three times. Fill the first row of `docs/benchmarks.md` (device, tap-to-feedback in ms for NH panel, NH Lovelace and GlassHome, first render of a view, notes). If NH is noticeably slower or less smooth, we stop and fix it before the next card (PERF-012).
+**Measures for the budgets (CLAUDE.md §14.1, NH alone).** On the tablet, record the screen at 60 fps while tapping the switch ten times in each host and count the frames to the first visible change; open the view cold three times and note how long until it is usable. Put the numbers in the first row of `docs/benchmarks.md` (device, NH panel, NH Lovelace). The GlassHome comparison is not part of this test: the owner deferred it to one run after the first two cards (PERF-011).
 
 ## Gates
 - [x] G1 spec and requirements approved (by ID) — owner, 2026-12-07; D1–D4 accepted as proposed [MET-019]
 - [x] G2 mockups approved — neumorphic [x] (owner, 2026-12-07: "go with your recommendations") (also with `frame: none`; no image, bright and dark fixture) [MET-020]
 - [x] G3 logic tests green (each test named `[ID] …`) [MET-022] — owner's ok 2026-12-07, with the CRD-ENTITYTILE-003 amendment
 - [x] G4 visual tests green (each test named `[ID] …`) — neumorphic [x] (`frame: none` readable; both fixtures) [MET-023] — owner's ok 2026-12-07 ("Go"): the three additions of C.5, the 5% threshold, the keyboard check deferred to C.6
-- [ ] G5 HA test passed — neumorphic [ ] (first card: also the GlassHome baseline, PERF-011) [MET-024]
+- [ ] G5 HA test passed — neumorphic [ ] (NH budgets only; the GlassHome run is after two cards, PERF-011) [MET-024]

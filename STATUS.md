@@ -12,10 +12,10 @@ At the start of a chat, read this file first, then only what "Read for this step
 | Branch | `card/entity-tile` (from `main` at `446f5ac`) |
 | Step | G4 passed (owner ok, 2026-12-07); C.6 (HA test on the wall tablet) prepared |
 | Active styles | `neumorphic` (`material: neumorphic`) — Design System "Neumorphism club": https://claude.ai/artifact/WaPSrkYDvZuPL5HkCYD6dD; mockup canvas: https://claude.ai/artifact/PUi8tzbF4mV43aBtMhTw55 [MET-010] |
-| Waiting for | the owner at the wall tablet: C.6 test pack, GlassHome baseline, then G5 |
+| Waiting for | the owner at the wall tablet: C.6 test pack (no GlassHome comparison: deferred, PR #12), then G5 |
 
 ## Next action
-**C.6 — HA test on the wall tablet (owner + Claude), then G5:** install the branch bundle, run the test pack (both hosts, light and dark, S/M/L, switch and lock, gate and keypad, 15 s timeout, `frame: none`, backgrounds from an image, an area picture and a camera), the keyboard check on a lock tile (deferred from G4), and the **GlassHome baseline** (PERF-011) into `docs/benchmarks.md`. Fixes found go back to C.5 on this branch. Then **C.7** (examples, README rows, PR). [MET-024, PERF-011, PERF-004, PERF-009, HST-007]
+**C.6 — HA test on the wall tablet (owner + Claude), then G5:** install the branch bundle, run the test pack (both hosts, light and dark, S/M/L, switch and lock, gate and keypad, 15 s timeout, `frame: none`, backgrounds from an image, an area picture and a camera), the keyboard check on a lock tile (deferred from G4), and the tap-to-feedback and first-render numbers (NH alone, PERF-004) into `docs/benchmarks.md`; the GlassHome comparison is deferred to one run after two cards (method PR #12, owner's "Defer glass home compare"). Fixes found go back to C.5 on this branch. Then **C.7** (examples, README rows, PR). [MET-024, PERF-004, PERF-009, HST-007]
 
 ## Read for this step [MET-009, MET-049]
 - `docs/specs/entity-tile.md` (Compositions per style, States, Actions)
