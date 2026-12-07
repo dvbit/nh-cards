@@ -25,5 +25,9 @@
   "confirm.unlock": "zum Entriegeln halten",
   "confirm.enter_code": "Code eingeben",
   "confirm.unlock_short": "Entriegeln",
-  "confirm.lock_short": "Verriegeln"
+  "confirm.lock_short": "Verriegeln",
+  "keypad.clear": "löschen",
+  "keypad.enter": "bestätigen",
+  "keypad.display": "eingegebener Code",
+  "keypad.cancel": "abbrechen"
 }

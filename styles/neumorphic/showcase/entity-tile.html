@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- @req DOC-005, STY-016, CRD-ENTITYTILE-009, CRD-ENTITYTILE-010 -->
+<!-- GENERATED from the real composition (styles/neumorphic/cards/entity-tile.ts) by test/styles/neumorphic-entity-tile.showcase.test.ts.
+     One card, its main combinations: size M; off, on, unavailable; light and dark (?mode=light|dark). Screenshots: npm run screenshots. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Neumorphic — Entity Tile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" />
+<link rel="stylesheet" href="../tokens.css" />
+<link rel="stylesheet" href="../parts.css" />
+<link rel="stylesheet" href="../cards/entity-tile.css" />
+<style>
+  /* artboard layout only (CLAUDE.md 4.2): no colours, shadows or sizes of the style */
+  body { margin: 0; }
+  .nh-root { width: 960px; padding: 24px; display: grid; gap: 24px; }
+  .sec { display: grid; gap: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  .cell { width: 280px; }
+  .cap { margin: 0; }
+</style>
+</head>
+<body>
+<div class="nh-root" id="root" data-mode="light">
+  <section class="sec">
+    <span class="nh-label cap">M · switch · off, on, unavailable</span>
+    <div class="row">
+      <div class="cell"><article class="nh-tile et" data-size="m" data-state="off" data-kind="switch" aria-label="Hall light, off"><div class="et-main"><div class="et-head"><svg class="nh-key-icon et-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"></rect><circle cx="16" cy="12" r="2.5"></circle></svg><span class="nh-title et-name">Hall light</span></div>
+      
+      <div class="et-foot"><div class="nh-well" data-tone="off"><span class="nh-dot"></span><span class="nh-state-text">off</span></div><button class="nh-switch" type="button" role="switch" aria-checked="false" aria-label="Hall light, off"><span class="nh-switch-thumb"></span></button></div></div></article></div>
+      <div class="cell"><article class="nh-tile et" data-size="m" data-state="on" data-kind="switch" aria-label="Hall light, on"><div class="et-main"><div class="et-head"><svg class="nh-key-icon et-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"></rect><circle cx="16" cy="12" r="2.5"></circle></svg><span class="nh-title et-name">Hall light</span></div>
+      
+      <div class="et-foot"><div class="nh-well" data-tone="on"><span class="nh-dot"></span><span class="nh-state-text">on</span></div><button class="nh-switch" type="button" role="switch" aria-checked="true" aria-label="Hall light, on"><span class="nh-switch-thumb"></span></button></div></div></article></div>
+      <div class="cell"><article class="nh-tile et" data-size="m" data-state="unavailable" data-kind="switch" aria-label="Hall light, unavailable"><div class="et-main"><div class="et-head"><svg class="nh-key-icon et-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"></rect><circle cx="16" cy="12" r="2.5"></circle></svg><span class="nh-title et-name">Hall light</span></div>
+      
+      <div class="et-foot"><div class="nh-well" data-tone="unavailable"><span class="nh-dot"></span><span class="nh-state-text">unavailable</span></div><button class="nh-switch" type="button" role="switch" aria-checked="false" data-state="unavailable" aria-disabled="true" aria-label="Hall light, unavailable"><span class="nh-switch-thumb"></span></button></div></div></article></div>
+    </div>
+  </section>
+  <section class="sec">
+    <span class="nh-label cap">M · lock · locked, unlocked, unavailable (hold to confirm)</span>
+    <div class="row">
+      <div class="cell"><article class="nh-tile et" data-size="m" data-state="on" data-kind="lock" aria-label="Front door, locked"><div class="et-main"><div class="et-head"><svg class="nh-key-icon et-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span class="nh-title et-name">Front door</span><div class="nh-well" data-tone="on"><span class="nh-dot"></span><span class="nh-state-text">locked</span></div></div><div class="et-foot et-wide"><nh-neumorphic-confirm-hold state="off"><button class="nh-confirm-hold" type="button" style="--nh-hold: 0; --nh-hold-ms: 800ms;" data-state="off" aria-label="Hold to unlock">
+      <span class="nh-confirm-hold-fill"></span>
+      <span class="nh-confirm-hold-label">Hold to unlock</span>
+    </button></nh-neumorphic-confirm-hold></div></div></article></div>
+      <div class="cell"><article class="nh-tile et" data-size="m" data-state="off" data-kind="lock" aria-label="Front door, unlocked"><div class="et-main"><div class="et-head"><svg class="nh-key-icon et-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 7.5-2"></path></svg><span class="nh-title et-name">Front door</span><div class="nh-well" data-tone="off"><span class="nh-dot"></span><span class="nh-state-text">unlocked</span></div></div><div class="et-foot et-wide"><nh-neumorphic-confirm-hold state="off"><button class="nh-confirm-hold" type="button" style="--nh-hold: 0; --nh-hold-ms: 800ms;" data-state="off" aria-label="Hold to lock">
+      <span class="nh-confirm-hold-fill"></span>
+      <span class="nh-confirm-hold-label">Hold to lock</span>
+    </button></nh-neumorphic-confirm-hold></div></div></article></div>
+      <div class="cell"><article class="nh-tile et" data-size="m" data-state="unavailable" data-kind="lock" aria-label="Front door, unavailable"><div class="et-main"><div class="et-head"><svg class="nh-key-icon et-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span class="nh-title et-name">Front door</span><div class="nh-well" data-tone="unavailable"><span class="nh-dot"></span><span class="nh-state-text">unavailable</span></div></div><div class="et-foot et-wide"><nh-neumorphic-confirm-hold state="unavailable"><button class="nh-confirm-hold" type="button" style="--nh-hold: 0; --nh-hold-ms: 800ms;" data-state="unavailable" aria-label="Hold to unlock" disabled="">
+      <span class="nh-confirm-hold-fill"></span>
+      <span class="nh-confirm-hold-label">Hold to unlock</span>
+    </button></nh-neumorphic-confirm-hold></div></div></article></div>
+    </div>
+  </section>
+  <section class="sec">
+    <span class="nh-label cap">M · background · bright fixture, dark fixture (name and state on the scrim; the control stays on the surface)</span>
+    <div class="row">
+      <div class="cell"><article class="nh-tile et" data-size="m" data-state="on" data-kind="switch" aria-label="Hall light, on"><div class="et-main"><div class="nh-backdrop-frame" data-status="ready" style="--nh-focus-x:50%;--nh-focus-y:50%;">
+      <img class="nh-backdrop-image" loading="lazy" decoding="async" src="../../../test/fixtures/backdrop/bright.png" alt="" aria-hidden="true">
+      <div class="nh-backdrop-caption"><span class="nh-dot" data-tone="on"></span><span class="nh-title et-name">Hall light</span><span class="nh-state-text">on</span></div>
+    </div><div class="et-foot"><svg class="nh-key-icon et-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"></rect><circle cx="16" cy="12" r="2.5"></circle></svg><button class="nh-switch" type="button" role="switch" aria-checked="true" aria-label="Hall light, on"><span class="nh-switch-thumb"></span></button></div></div></article></div>
+      <div class="cell"><article class="nh-tile et" data-size="m" data-state="off" data-kind="switch" aria-label="Hall light, off"><div class="et-main"><div class="nh-backdrop-frame" data-status="ready" style="--nh-focus-x:50%;--nh-focus-y:50%;">
+      <img class="nh-backdrop-image" loading="lazy" decoding="async" src="../../../test/fixtures/backdrop/dark.png" alt="" aria-hidden="true">
+      <div class="nh-backdrop-caption"><span class="nh-dot" data-tone="off"></span><span class="nh-title et-name">Hall light</span><span class="nh-state-text">off</span></div>
+    </div><div class="et-foot"><svg class="nh-key-icon et-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"></rect><circle cx="16" cy="12" r="2.5"></circle></svg><button class="nh-switch" type="button" role="switch" aria-checked="false" aria-label="Hall light, off"><span class="nh-switch-thumb"></span></button></div></div></article></div>
+    </div>
+  </section>
+  <section class="sec" data-frame="none">
+    <span class="nh-label cap">frame: none · M · no border, background or shadow; the state lives in the content</span>
+    <div class="row">
+      <div class="cell"><article class="nh-tile et" data-size="m" data-state="off" data-kind="switch" aria-label="Hall light, off"><div class="et-main"><div class="et-head"><svg class="nh-key-icon et-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"></rect><circle cx="16" cy="12" r="2.5"></circle></svg><span class="nh-title et-name">Hall light</span></div>
+      
+      <div class="et-foot"><div class="nh-well" data-tone="off"><span class="nh-dot"></span><span class="nh-state-text">off</span></div><button class="nh-switch" type="button" role="switch" aria-checked="false" aria-label="Hall light, off"><span class="nh-switch-thumb"></span></button></div></div></article></div>
+      <div class="cell"><article class="nh-tile et" data-size="m" data-state="on" data-kind="switch" aria-label="Hall light, on"><div class="et-main"><div class="et-head"><svg class="nh-key-icon et-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"></rect><circle cx="16" cy="12" r="2.5"></circle></svg><span class="nh-title et-name">Hall light</span></div>
+      
+      <div class="et-foot"><div class="nh-well" data-tone="on"><span class="nh-dot"></span><span class="nh-state-text">on</span></div><button class="nh-switch" type="button" role="switch" aria-checked="true" aria-label="Hall light, on"><span class="nh-switch-thumb"></span></button></div></div></article></div>
+      <div class="cell"><article class="nh-tile et" data-size="m" data-state="on" data-kind="lock" aria-label="Front door, locked"><div class="et-main"><div class="et-head"><svg class="nh-key-icon et-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span class="nh-title et-name">Front door</span><div class="nh-well" data-tone="on"><span class="nh-dot"></span><span class="nh-state-text">locked</span></div></div><div class="et-foot et-wide"><nh-neumorphic-confirm-hold state="off"><button class="nh-confirm-hold" type="button" style="--nh-hold: 0; --nh-hold-ms: 800ms;" data-state="off" aria-label="Hold to unlock">
+      <span class="nh-confirm-hold-fill"></span>
+      <span class="nh-confirm-hold-label">Hold to unlock</span>
+    </button></nh-neumorphic-confirm-hold></div></div></article></div>
+    </div>
+  </section>
+</div>
+<script>
+  // ?mode=light|dark picks the mode for the screenshot script; nothing else is scripted here
+  const mode = new URLSearchParams(location.search).get("mode") === "dark" ? "dark" : "light";
+  document.getElementById("root").dataset.mode = mode;
+</script>
+</body>
+</html>

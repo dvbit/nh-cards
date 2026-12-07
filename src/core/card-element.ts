@@ -4,7 +4,7 @@
 import { LitElement, css, html, nothing, unsafeCSS, type CSSResultGroup, type PropertyValues, type TemplateResult } from "lit";
 import catalog from "../../catalog.json";
 import { runAction, type Gesture } from "./actions";
-import { resolveBackdrop } from "./backdrop";
+import { BackdropController } from "./backdrop-controller";
 import { cardTag, define } from "./define";
 import { ensureFonts } from "./fonts";
 import { languageOf, translatorFor, type Translate } from "./i18n";
@@ -74,8 +74,33 @@ export class NhCardElement<C extends CommonConfig = CommonConfig, VM extends Vie
   private readonly local: Record<string, unknown> = {};
   private readonly disposers: (() => void)[] = [];
 
+  private readonly backdrops = new BackdropController(() => this.requestUpdate());
+  private observer?: IntersectionObserver;
+  private onScreen = true;
+
+  /** The card loads its background only while it is connected, on screen and the page is visible (PERF-014). */
+  private updateVisibility = (): void => this.backdrops.setVisible(this.isConnected && this.onScreen && document.visibilityState !== "hidden");
+
+  connectedCallback(): void {
+    super.connectedCallback();
+    document.addEventListener("visibilitychange", this.updateVisibility);
+    if (typeof IntersectionObserver === "function") {
+      this.observer = new IntersectionObserver((entries) => {
+        this.onScreen = entries.at(-1)?.isIntersecting ?? true;
+        this.updateVisibility();
+      });
+      this.observer.observe(this);
+    }
+    this.backdrops.sync();
+    this.updateVisibility();
+  }
+
   disconnectedCallback(): void {
     super.disconnectedCallback();
+    document.removeEventListener("visibilitychange", this.updateVisibility);
+    this.observer?.disconnect();
+    this.observer = undefined;
+    this.backdrops.dispose();
     // one-shot timers end with the element (PERF-002); a reconnected element starts clean
     for (const fn of this.disposers.splice(0)) fn();
     for (const k of Object.keys(this.local)) delete this.local[k];
@@ -154,7 +179,7 @@ export class NhCardElement<C extends CommonConfig = CommonConfig, VM extends Vie
       this.setAttribute("data-frame", frame);
       const ctx: CompositionContext = {
         config, hass, t, state: vm.state, size, frame, mode,
-        backdrop: resolveBackdrop(config.background, hass, { width: this.clientWidth || 320, height: this.clientHeight || 180, dpr: globalThis.devicePixelRatio || 1 }),
+        backdrop: this.backdrops.resolve(config.background, hass, { width: this.clientWidth || 320, height: this.clientHeight || 180, dpr: globalThis.devicePixelRatio || 1 }),
         act: (gesture: Gesture, opts) => runAction(this, config, gesture, opts),
       };
       return html`${style.css ? html`<style>${unsafeCSS(style.css)}</style>` : nothing}<div class="nh-root" data-material=${style.id} data-frame=${frame} data-mode=${mode} data-state=${vm.state} data-size=${size}>${(composition as (vm: unknown, c: CompositionContext) => TemplateResult)(vm, ctx)}</div>`;
@@ -169,6 +194,8 @@ export class NhCardElement<C extends CommonConfig = CommonConfig, VM extends Vie
   /** Adds the style's (or the owner's) Google Fonts stylesheet once, after the first render and when the style or theme changes (STY-043). */
   protected updated(changed: PropertyValues): void {
     super.updated(changed);
+    this.backdrops.sync();
+    this.updateVisibility();
     const key = `${this._config?.material}|${this.layoutMaterial}|${this.hass?.themes?.theme}`;
     if (key === this.fontKey || !this._config) return;
     this.fontKey = key;

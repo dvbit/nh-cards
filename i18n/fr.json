@@ -25,5 +25,9 @@
   "confirm.unlock": "maintenir pour déverrouiller",
   "confirm.enter_code": "saisir le code",
   "confirm.unlock_short": "Déverrouiller",
-  "confirm.lock_short": "Verrouiller"
+  "confirm.lock_short": "Verrouiller",
+  "keypad.clear": "effacer",
+  "keypad.enter": "valider",
+  "keypad.display": "code saisi",
+  "keypad.cancel": "annuler"
 }

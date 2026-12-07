@@ -39,7 +39,7 @@ requirements:
     history:
       - pr: null
         commit: null
-        change: "amended at C.4 to match the implementation (keypad for pin locks; backdrop through the composition context); proposed to the owner at G3, pending his ok"
+        change: "amended at C.4 to match the implementation (keypad for pin locks; backdrop through the composition context); approved by the owner at G3 (2026-12-07)"
   - id: CRD-ENTITYTILE-004
     title: States
     statement: "The card shall derive off, on, pending, unavailable and error as in the spec's States table, shall show pending locally on a command and shall show error when the state has not changed 15 seconds after it."

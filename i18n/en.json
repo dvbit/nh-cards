@@ -25,5 +25,9 @@
   "confirm.unlock": "hold to unlock",
   "confirm.enter_code": "enter the code",
   "confirm.unlock_short": "Unlock",
-  "confirm.lock_short": "Lock"
+  "confirm.lock_short": "Lock",
+  "keypad.clear": "clear",
+  "keypad.enter": "enter",
+  "keypad.display": "code entered",
+  "keypad.cancel": "cancel"
 }

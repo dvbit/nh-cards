@@ -25,5 +25,9 @@
   "confirm.unlock": "tieni premuto per sbloccare",
   "confirm.enter_code": "inserisci il codice",
   "confirm.unlock_short": "Sblocca",
-  "confirm.lock_short": "Blocca"
+  "confirm.lock_short": "Blocca",
+  "keypad.clear": "cancella",
+  "keypad.enter": "invia",
+  "keypad.display": "codice inserito",
+  "keypad.cancel": "annulla"
 }

@@ -156,9 +156,27 @@ describe("card element", () => {
     const events: Event[] = [];
     el.addEventListener("hass-action", (e) => events.push(e));
     await show(el, { background: { image: "/local/a.jpg" }, tap_action: { action: "toggle" } });
-    expect(seen.backdrop).toMatchObject({ kind: "backdrop", src: "/local/a.jpg" });
+    expect(seen.backdrop).toMatchObject({ kind: "backdrop", source: "image" }); // the picture is requested lazily and reaches the control only once decoded
     expect(seen.act!()).toBe("fired");
     expect(events).toHaveLength(1);
+  });
+
+  it("[ARC-015, PERF-014] the element loads the background once it is connected and visible, then renders the decoded frame; removed, it stops", async () => {
+    const loaded: string[] = [];
+    vi.stubGlobal("Image", class { decoding = ""; set src(v: string) { loaded.push(v); } decode = () => Promise.resolve(); });
+    const seen: unknown[] = [];
+    const name = `t${counter++}`;
+    createCardElement({ name, internal: true, watched: () => [], logic: () => ({ state: "on" }) });
+    registerStyle({ id: "alpha", compositions: { [name]: (_vm: ViewModel, ctx) => { seen.push(ctx.backdrop); return html`x`; } } });
+    const el = document.createElement(`nh-${name}`) as NhCardElement;
+    document.body.append(el);
+    await show(el, { background: { image: "/local/a.jpg" } });
+    await new Promise((r) => setTimeout(r, 0));
+    await el.updateComplete;
+    expect(loaded).toEqual(["/local/a.jpg"]);
+    expect(seen.at(-1)).toMatchObject({ status: "ready", src: "/local/a.jpg" });
+    el.remove();
+    vi.unstubAllGlobals();
   });
   it("[STY-043] after rendering, the card adds the Google Fonts stylesheet once, and again only when the theme changes", async () => {
     document.head.querySelectorAll("link[data-nh-fonts]").forEach((l) => l.remove());

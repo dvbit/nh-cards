@@ -73,6 +73,8 @@ Drawn on the style's canvas «NH Neumorphic mockups» (boards "Entity Tile, ligh
 - **M:** switch — icon and name on top; state well and switch below. Lock — icon, name and state well on top; a full-width `confirm-hold` ("Hold to unlock" / "Hold to lock") below.
 - **L:** as M; without an image the state is read large (`hero` type). With an image: `backdrop-frame` (150 px) carries name and state on the scrim; icon and control stay on the surface below it. A lock with `code_format` swaps the content for `keypad` (display, 3×4 keys) and a cancel key; the tile is about 340 px tall.
 - **With a background at M and L:** name and state move from the tile into the scrim caption; no image (loading, missing, failed) leaves a flat sunken frame with the name, never an empty tile. [CRD-ENTITYTILE-009]
+- **Added at C.5 (not in the drawing, flagged to the owner at G4):** (1) the flat frame shown while the image loads or is missing also says the **state** next to the name, because the state must not depend on the image (STY-023); (2) a lock with a code shows a plain `key` ("Enter the code") in place of the gate: at **L** it opens the keypad in the tile, at **S** and **M** it opens more-info (D4); (3) the icon: the domain defaults are drawn by the style (`mdi:toggle-switch`, `mdi:toggle-switch-outline`, `mdi:lightbulb`, `mdi:lock` / `mdi:lock-open-variant` when unlocked, `mdi:help-circle`); any other `mdi:` name is given to HA's `<ha-icon>` and falls back to the plain help glyph when it does not exist. [CRD-ENTITYTILE-009, CRD-ENTITYTILE-013]
+- **Gestures on the tile body:** tap, hold and double tap run the configured actions (`src/core/gestures.ts`); a gesture that starts on a control belongs to the control. A plain `toggle` goes through the view-model (pending at once); a lock's `more-info` is not gated; anything else on a gated control waits for the gate. [CRD-ENTITYTILE-008, SEC-002]
 - **Exception to the map:** the lock replaces `switch` by `confirm-hold` (the map's part for `confirm: hold`) and `keypad` for `pin`; this is the style's own ConfirmGate, not an ad-hoc part. [SEC-002, CRD-ENTITYTILE-006]
 - **Decided at G2:** in the error state only the control (switch, `confirm-hold`) carries the "!" badge; the state well shows the alarm tone without a badge. [CRD-ENTITYTILE-004]
 
@@ -120,6 +122,10 @@ Switch: `role="switch"` and `aria-checked`; `confirm-hold`: role and instruction
 | `confirm.enter_code` | enter the code |
 | `confirm.unlock_short` | Unlock |
 | `confirm.lock_short` | Lock |
+| `keypad.clear` | clear |
+| `keypad.enter` | enter |
+| `keypad.display` | code entered |
+| `keypad.cancel` | cancel |
 
 ## Decisions for G1
 - **D1 — lock polarity.** `on` = **locked**, so the accent colour means "secured" and `jammed` / `unlocked` read as the calmer / alarming ones through the tone. The opposite (`on` = unlocked, as HA's lock binary sensors do) is possible; it changes only the logic and the mockups. [CRD-ENTITYTILE-002]
@@ -150,6 +156,6 @@ Defined in `requirements/cards/entity-tile.yaml` and approved **by ID** at G1; t
 ## Gates
 - [x] G1 spec and requirements approved (by ID) — owner, 2026-12-07; D1–D4 accepted as proposed [MET-019]
 - [x] G2 mockups approved — neumorphic [x] (owner, 2026-12-07: "go with your recommendations") (also with `frame: none`; no image, bright and dark fixture) [MET-020]
-- [ ] G3 logic tests green (each test named `[ID] …`) [MET-022]
+- [x] G3 logic tests green (each test named `[ID] …`) [MET-022] — owner's ok 2026-12-07, with the CRD-ENTITYTILE-003 amendment
 - [ ] G4 visual tests green (each test named `[ID] …`) — neumorphic [ ] (`frame: none` readable; both fixtures) [MET-023]
 - [ ] G5 HA test passed — neumorphic [ ] (first card: also the GlassHome baseline, PERF-011) [MET-024]
