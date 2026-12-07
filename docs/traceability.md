@@ -44,7 +44,7 @@ Requirement → documents that state it → code that implements it → tests th
 | MET-023 | Path C, C.5: compositions, showcase and gate G4 | must | approved | test | `docs/04-procedure.md`<br>`docs/specs/_template.md` | — | — | — | #4 |
 | MET-024 | Path C, C.6: HA test on the wall tablet and gate G5 | must | approved | device-test | `docs/04-procedure.md`<br>`docs/specs/_template.md` | — | — | — | #1, #4 |
 | MET-025 | Path C, C.7: closing and pull request | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
-| MET-026 | Path C, C.8: next card and second benchmark | must | approved | inspection | `docs/04-procedure.md` | — | — | — | #1 |
+| MET-026 | Path C, C.8: next card and second benchmark | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #1 |
 | MET-027 | A "no" at a gate sends the work back | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
 | MET-028 | One chat per path, style or card | must | approved | inspection | `README.md`<br>`docs/04-procedure.md` | — | — | — | — |
 | MET-029 | No logic before G2, no compositions before G3 | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
@@ -66,7 +66,7 @@ Requirement → documents that state it → code that implements it → tests th
 | MET-045 | C.1 defines the card's requirements, G1 approves them by ID | must | approved | inspection | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md` | — | — | — | #5 |
 | MET-046 | C.4 and C.5 tests name requirement IDs | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | — | — | — | #5 |
 | MET-047 | C.7 pull request lists every ID touched with evidence | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | `scripts/trace.mjs` | — | — | #5 |
-| MET-048 | Method changes edit requirements the same way | must | approved | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `e029bb8` `fd67f9d` | #5 |
+| MET-048 | Method changes edit requirements the same way | must | approved | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `e029bb8` `fd67f9d` `eb83b0f` | #5 |
 | MET-049 | STATUS.md lists only the relevant registry files | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #5 |
 | MET-050 | Requirement lifecycle | must | implemented | script | `docs/06-traceability.md` | `scripts/trace.mjs` | — | — | #5 |
 
@@ -186,10 +186,10 @@ Requirement → documents that state it → code that implements it → tests th
 | STY-013 | frame: default \| none on every card and style | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md` | `styles/neumorphic/parts.css` | `test/core/card-element.test.ts` | — | #4 |
 | STY-014 | parts.css handles frame: none | must | implemented | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md` | `scripts/build-tokens.mjs`<br>`styles/neumorphic/parts.css` | `test/styles/neumorphic-parts.test.ts` | `571ce6a` | #4 |
 | STY-015 | frame: none keeps state, tap feedback and focus | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md`<br>`docs/specs/_template.md` | `styles/neumorphic/parts.css` | — | — | #4 |
-| STY-016 | Visual test per composition and style | must | approved | test | `CLAUDE.md`<br>`STATUS.md` | — | — | — | — |
+| STY-016 | Visual test per composition and style | must | approved | test | `CLAUDE.md`<br>`STATUS.md` | — | — | `eb83b0f` | — |
 | STY-017 | catalog.json: styles of each card | must | implemented | script | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/specs/_template.md` | `catalog.json`<br>`custom_components/nh/www/nh.js`<br>`scripts/build-tokens.mjs` | — | — | #1 |
 | STY-018 | Exclusive card keeps shared logic | must | approved | inspection | `CLAUDE.md` | — | — | — | #1 |
-| STY-019 | A composition for every style of a card that has logic | must | implemented | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | `scripts/build-tokens.mjs`<br>`scripts/registered-cards.mjs` | `test/scripts/registered-cards.test.ts` | — | #1 |
+| STY-019 | A composition for every style of a card that has logic | must | implemented | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | `scripts/build-tokens.mjs`<br>`scripts/registered-cards.mjs` | `test/scripts/registered-cards.test.ts` | `eb83b0f` | #1 |
 | STY-020 | An exclusive card speaks only its style's language | must | approved | inspection | `CLAUDE.md`<br>`docs/specs/_template.md` | — | — | — | #1 |
 | STY-021 | Images are content, not skin | must | approved | inspection | `CLAUDE.md`<br>`README.md`<br>`docs/02-styles.md`<br>`docs/04-procedure.md` | — | — | — | #4 |
 | STY-022 | background is a common field, identical in every style | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/specs/_template.md` | — | — | — | #4 |

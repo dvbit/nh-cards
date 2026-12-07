@@ -12,10 +12,10 @@ For a new style: add its column in D, its table in E and its three columns in F 
 | A2 | Repository: Vite + TS + Lit, single bundle, lint, test runner, `mock-hass`, readability fixtures `test/fixtures/backdrop/` (bright, dark) (A.2) [MET-011] | [x] | F1 |
 | A2b | Integration `nh`: registers the panel, serves the bundle, registers the Lovelace resource (A.2) — installed from the Marketplace and running in HA 2026.12.0 (A.3) | [x] | F1 |
 | A3 | Panel visible in HA + Lovelace test dashboard, installed from the Marketplace (A.3, gate G-A passed 2026-12-06; benchmark deferred, see A3b/A3d) [MET-012] | [x] | F1 |
-| A3b | GlassHome installed temporarily as an add-on (benchmark) — **deferred** to the first card's C.6 (owner, 2026-12-06) [PERF-011] | [ ] | F1 |
+| A3b | GlassHome installed temporarily as an add-on (benchmark) — **deferred** to after the first two cards (owner, 2026-12-06 and 2026-12-07) [PERF-011] | [ ] | F1 |
 | A3c | Bundle-size budget fixed: 100 kB gzip, checked by `npm run bundle-size` [PERF-007] | [x] | F1 |
-| A3d | Benchmark baseline (`docs/benchmarks.md`) — **deferred** from G-A to the first card's C.6 (owner, 2026-12-06) [PERF-011] | [ ] | F1 |
-| A3e | Benchmark after the first two cards [PERF-011] | [ ] | F1 |
+| A3d | Benchmark baseline (`docs/benchmarks.md`) — **merged into A3e**: one run after the first two cards (owner, 2026-12-07) [PERF-011] | [ ] | F1 |
+| A3e | GlassHome benchmark after the first two cards: baseline and comparison in one run [PERF-011] | [ ] | F1 |
 | A3f | Image budgets fixed: decoded-size ceiling 1280 px, refresh minimum 10 s (CLAUDE.md §14.5) [PERF-019] | [x] | F1 |
 | A3g | Marketplace-compliant repository: public, brand images, committed bundle, HACS + hassfest workflows [HST-008, GH-014] | [x] | F1 |
 | A4 | GitHub repository (public since 2026-12-06 for Marketplace distribution [GH-001]), rules of `docs/05-github.md` applied; `setup` pull request open (A.4) | [~] | F1 |
