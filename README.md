@@ -129,9 +129,9 @@ Same information, different language and layout.
 
 ### Cards
 
-| Card | *(one column per style)* | Example |
+| Card | Neumorphic | Example |
 |---|---|---|
-| *(no card closed yet)* | | | |
+| Entity Tile | ![Entity Tile, Neumorphic, light](styles/neumorphic/screenshots/cards/entity-tile-light.png) | [`examples/entity-tile.yaml`](examples/entity-tile.yaml) |
 
 ## Getting started
 

@@ -9,9 +9,9 @@ Requirement → documents that state it → code that implements it → tests th
 | Status | Requirements |
 |---|---|
 | proposed | 0 |
-| approved | 195 |
+| approved | 180 |
 | implemented | 26 |
-| verified | 9 |
+| verified | 24 |
 | retired | 0 |
 | **total** | **230** |
 
@@ -42,9 +42,9 @@ Requirement → documents that state it → code that implements it → tests th
 | MET-021 | Path C, C.3: new parts only when a mockup needs them | must | approved | script | `STATUS.md`<br>`docs/04-procedure.md` | — | — | `eafc557` | — |
 | MET-022 | Path C, C.4: logic, texts, tests and gate G3 | must | approved | test | `docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | — | #1, #4 |
 | MET-023 | Path C, C.5: compositions, showcase and gate G4 | must | approved | test | `STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | `66d7920` | #4 |
-| MET-024 | Path C, C.6: HA test on the wall tablet and gate G5 | must | approved | device-test | `STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | `66d7920` `c9d1187` | #1, #4 |
+| MET-024 | Path C, C.6: HA test on the wall tablet and gate G5 | must | approved | device-test | `docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | `66d7920` `c9d1187` | #1, #4 |
 | MET-025 | Path C, C.7: closing and pull request | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
-| MET-026 | Path C, C.8: next card and second benchmark | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #1 |
+| MET-026 | Path C, C.8: next card and second benchmark | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | `a86380e` | #1 |
 | MET-027 | A "no" at a gate sends the work back | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
 | MET-028 | One chat per path, style or card | must | approved | inspection | `README.md`<br>`docs/04-procedure.md` | — | — | — | — |
 | MET-029 | No logic before G2, no compositions before G3 | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
@@ -66,7 +66,7 @@ Requirement → documents that state it → code that implements it → tests th
 | MET-045 | C.1 defines the card's requirements, G1 approves them by ID | must | approved | inspection | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | `41efaab` | #5 |
 | MET-046 | C.4 and C.5 tests name requirement IDs | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | — | — | — | #5 |
 | MET-047 | C.7 pull request lists every ID touched with evidence | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | `scripts/trace.mjs` | — | — | #5 |
-| MET-048 | Method changes edit requirements the same way | must | approved | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `e029bb8` `fd67f9d` `eb83b0f` | #5 |
+| MET-048 | Method changes edit requirements the same way | must | approved | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `e029bb8` `fd67f9d` `eb83b0f` `a86380e` | #5 |
 | MET-049 | STATUS.md lists only the relevant registry files | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #5 |
 | MET-050 | Requirement lifecycle | must | implemented | script | `docs/06-traceability.md` | `scripts/trace.mjs` | — | — | #5 |
 
@@ -141,7 +141,7 @@ Requirement → documents that state it → code that implements it → tests th
 | HST-004 | Host adapters | must | approved | test | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/01-architecture.md` | `hosts/entry.ts`<br>`hosts/lovelace/base-card.ts`<br>`hosts/lovelace/editor.ts`<br>`hosts/panel/nh-panel.ts` | `test/hosts.test.ts` | `a0db42b` `fe6a8b6` | #1 |
 | HST-005 | BaseCard hides HA's own card chrome with frame: none | must | approved | device-test | `CLAUDE.md`<br>`docs/01-architecture.md` | `hosts/lovelace/base-card.ts` | `test/hosts.test.ts` | `a0db42b` | #4 |
 | HST-006 | Development and test dashboard | should | approved | inspection | `docs/03-workflow.md`<br>`examples/README.md` | `custom_components/nh/__init__.py`<br>`vite.config.ts` | — | — | — |
-| HST-007 | HA test in both hosts | must | approved | device-test | `CLAUDE.md`<br>`STATUS.md`<br>`docs/specs/entity-tile.md` | — | — | — | #1 |
+| HST-007 | HA test in both hosts | must | approved | device-test | `CLAUDE.md`<br>`docs/specs/entity-tile.md` | — | — | — | #1 |
 | HST-008 | Installable from the Home Assistant Marketplace | must | approved | inspection | `CHECKLIST.md`<br>`STATUS.md`<br>`docs/05-github.md` | `.github/workflows/hassfest.yml`<br>`.github/workflows/validate.yml`<br>`scripts/gen-brand.mjs` | — | `548129f` `196a3eb` `264babc` `e6340c5` `d689863` `fe6a8b6` | — |
 
 ## LAY
@@ -279,15 +279,15 @@ Requirement → documents that state it → code that implements it → tests th
 | PERF-001 | No polling; subscriptions with unsubscribe | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/01-architecture.md` | `src/core/hass-subscriptions.ts` | `test/core/subscriptions.test.ts` | `a0db42b` `e029bb8` | #4 |
 | PERF-002 | Timers - the backdrop refresh and one-shot command timeouts | must | approved | test | `CLAUDE.md`<br>`STATUS.md` | `src/cards/entity-tile/logic.ts`<br>`src/core/backdrop-controller.ts`<br>`src/core/backdrop.ts` | `test/core/card-element.test.ts`<br>`test/core/gestures.test.ts` | `e029bb8` `fd67f9d` `dd62ce7` | #4 |
 | PERF-003 | Measured in both hosts on the wall tablet | must | approved | benchmark | `CLAUDE.md` | — | — | — | #1 |
-| PERF-004 | Tap feedback under 100 ms | must | approved | device-test | `CLAUDE.md`<br>`STATUS.md`<br>`docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts`<br>`src/core/card-element.ts`<br>`src/core/gestures.ts`<br>`styles/neumorphic/parts/confirm-hold.ts`<br>`styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/slider.ts` | `test/core/card-element.test.ts`<br>`test/styles/neumorphic-entity-tile.test.ts`<br>`test/styles/neumorphic-parts.test.ts` | `c9d1187` `2b529ba` | #1 |
+| PERF-004 | Tap feedback under 100 ms | must | approved | device-test | `CLAUDE.md`<br>`docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts`<br>`src/core/card-element.ts`<br>`src/core/gestures.ts`<br>`styles/neumorphic/parts/confirm-hold.ts`<br>`styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/slider.ts` | `test/core/card-element.test.ts`<br>`test/styles/neumorphic-entity-tile.test.ts`<br>`test/styles/neumorphic-parts.test.ts` | `c9d1187` `2b529ba` | #1 |
 | PERF-005 | Drag at 60 fps with local value | must | approved | device-test | `CLAUDE.md`<br>`STATUS.md` | `styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/range.ts`<br>`styles/neumorphic/parts/slider.ts` | `test/styles/neumorphic-parts.test.ts` | `571ce6a` | #1 |
 | PERF-006 | No re-render on unrelated state change | must | approved | test | `CLAUDE.md` | `src/core/card-element.ts` | `test/core/card-element.test.ts` | — | #1 |
 | PERF-007 | Bundle-size budget | must | approved | script | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md`<br>`docs/benchmarks.md` | `scripts/check-bundle.mjs` | — | `548129f` | #1 |
-| PERF-008 | Visual difference from the approved mockup | must | approved | test | `CLAUDE.md`<br>`STATUS.md` | — | `test/fixtures/mockups/neumorphic/entity-tile.json`<br>`test/styles/neumorphic-entity-tile.mockup.test.ts` | `66d7920` `42b6450` | #1 |
-| PERF-009 | Backdrop image budget | must | approved | device-test | `CLAUDE.md`<br>`STATUS.md` | — | — | — | #4 |
+| PERF-008 | Visual difference from the approved mockup | must | verified | test | `CLAUDE.md`<br>`STATUS.md` | — | `test/fixtures/mockups/neumorphic/entity-tile.json`<br>`test/styles/neumorphic-entity-tile.mockup.test.ts` | `66d7920` `42b6450` | #1 |
+| PERF-009 | Backdrop image budget | must | approved | device-test | `CLAUDE.md` | — | — | — | #4 |
 | PERF-010 | Animations use only transform and opacity | must | approved | device-test | `CLAUDE.md` | — | `test/styles/neumorphic-parts.test.ts` | — | #1 |
-| PERF-011 | GlassHome benchmark | must | approved | benchmark | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md`<br>`docs/benchmarks.md` | — | — | `bc0ffe0` `61164f1` `66d7920` | #1 |
-| PERF-012 | Stop and fix when NH trails GlassHome | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `bc0ffe0` | #1 |
+| PERF-011 | GlassHome benchmark | must | approved | benchmark | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md`<br>`docs/benchmarks.md` | — | — | `bc0ffe0` `61164f1` `66d7920` `a86380e` `71b1d92` | #1 |
+| PERF-012 | Stop and fix when NH trails GlassHome | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `bc0ffe0` `a86380e` | #1 |
 | PERF-013 | Images resized to the slot | must | approved | device-test | `CLAUDE.md`<br>`docs/benchmarks.md` | `src/core/backdrop-controller.ts`<br>`src/core/backdrop.ts` | `test/core/backdrop.test.ts` | — | #4 |
 | PERF-014 | Images lazy-loaded and released | must | approved | test | `CLAUDE.md` | `src/core/backdrop-controller.ts`<br>`src/core/backdrop.ts` | `test/core/backdrop-controller.test.ts`<br>`test/core/backdrop.test.ts`<br>`test/core/card-element.test.ts` | `a5e0e50` | #4 |
 | PERF-015 | No blur on or over images | must | approved | device-test | `CLAUDE.md`<br>`docs/02-styles.md`<br>`docs/04-procedure.md` | — | — | — | #4 |
@@ -300,18 +300,18 @@ Requirement → documents that state it → code that implements it → tests th
 
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| CRD-ENTITYTILE-001 | Supported domains | must | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` `dd62ce7` | — |
-| CRD-ENTITYTILE-002 | State reading and commands | must | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` `dd62ce7` | — |
-| CRD-ENTITYTILE-003 | View-model | must | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts`<br>`styles/neumorphic/cards/entity-tile.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` `dd62ce7` `805b5e3` `a5e0e50` `9d1d80a` | — |
-| CRD-ENTITYTILE-004 | States | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts`<br>`test/styles/neumorphic-entity-tile.test.ts`<br>`test/styles/neumorphic-entity-tile.visual.test.ts` | `41efaab` `8b0a5ef` `eafc557` `dd62ce7` `a5e0e50` | — |
-| CRD-ENTITYTILE-005 | Lock transitional states | must | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts`<br>`test/styles/neumorphic-entity-tile.test.ts` | `41efaab` `dd62ce7` | — |
-| CRD-ENTITYTILE-006 | Lock confirmation | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts`<br>`styles/neumorphic/cards/entity-tile.ts` | `src/cards/entity-tile/logic.test.ts`<br>`test/styles/neumorphic-entity-tile.test.ts` | `41efaab` `8b0a5ef` `eafc557` `dd62ce7` `a5e0e50` | — |
-| CRD-ENTITYTILE-007 | Lock code never kept | must | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts`<br>`test/styles/neumorphic-entity-tile.test.ts` | `41efaab` `dd62ce7` | — |
-| CRD-ENTITYTILE-008 | Default gestures | must | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts`<br>`src/core/gestures.ts`<br>`styles/neumorphic/cards/entity-tile.ts` | `src/cards/entity-tile/logic.test.ts`<br>`test/core/gestures.test.ts`<br>`test/styles/neumorphic-entity-tile.test.ts` | `41efaab` `dd62ce7` `a5e0e50` | — |
-| CRD-ENTITYTILE-009 | Backdrop | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | `styles/neumorphic/cards/entity-tile.css`<br>`styles/neumorphic/cards/entity-tile.ts` | `test/styles/neumorphic-entity-tile.showcase.test.ts`<br>`test/styles/neumorphic-entity-tile.test.ts`<br>`test/styles/neumorphic-entity-tile.visual.test.ts` | `41efaab` `8b0a5ef` `dd62ce7` `a5e0e50` | — |
-| CRD-ENTITYTILE-010 | Frame none | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | `styles/neumorphic/cards/entity-tile.css`<br>`styles/neumorphic/cards/entity-tile.ts` | `test/styles/neumorphic-entity-tile.showcase.test.ts`<br>`test/styles/neumorphic-entity-tile.test.ts`<br>`test/styles/neumorphic-entity-tile.visual.test.ts` | `41efaab` `8b0a5ef` `dd62ce7` `a5e0e50` | — |
-| CRD-ENTITYTILE-011 | Sizes and targets | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | `styles/neumorphic/cards/entity-tile.css`<br>`styles/neumorphic/cards/entity-tile.ts` | `test/styles/neumorphic-entity-tile.test.ts`<br>`test/styles/neumorphic-entity-tile.visual.test.ts` | `41efaab` `eafc557` `dd62ce7` `a5e0e50` | — |
-| CRD-ENTITYTILE-012 | Watched entities | must | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts`<br>`test/styles/neumorphic-entity-tile.test.ts` | `41efaab` `dd62ce7` | — |
-| CRD-ENTITYTILE-013 | Name and icon | should | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts`<br>`styles/neumorphic/cards/icons.ts` | `src/cards/entity-tile/logic.test.ts`<br>`test/styles/neumorphic-entity-tile.test.ts` | `41efaab` `dd62ce7` `a5e0e50` | — |
-| CRD-ENTITYTILE-014 | Accessibility | must | approved | test | `docs/specs/entity-tile.md` | `styles/neumorphic/cards/entity-tile.ts` | `test/styles/neumorphic-entity-tile.test.ts` | `41efaab` `a5e0e50` | — |
+| CRD-ENTITYTILE-001 | Supported domains | must | verified | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` `dd62ce7` | — |
+| CRD-ENTITYTILE-002 | State reading and commands | must | verified | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` `dd62ce7` | — |
+| CRD-ENTITYTILE-003 | View-model | must | verified | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts`<br>`styles/neumorphic/cards/entity-tile.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` `dd62ce7` `805b5e3` `a5e0e50` `9d1d80a` | — |
+| CRD-ENTITYTILE-004 | States | must | verified | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts`<br>`test/styles/neumorphic-entity-tile.test.ts`<br>`test/styles/neumorphic-entity-tile.visual.test.ts` | `41efaab` `8b0a5ef` `eafc557` `dd62ce7` `a5e0e50` | — |
+| CRD-ENTITYTILE-005 | Lock transitional states | must | verified | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts`<br>`test/styles/neumorphic-entity-tile.test.ts` | `41efaab` `dd62ce7` | — |
+| CRD-ENTITYTILE-006 | Lock confirmation | must | verified | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts`<br>`styles/neumorphic/cards/entity-tile.ts` | `src/cards/entity-tile/logic.test.ts`<br>`test/styles/neumorphic-entity-tile.test.ts` | `41efaab` `8b0a5ef` `eafc557` `dd62ce7` `a5e0e50` | — |
+| CRD-ENTITYTILE-007 | Lock code never kept | must | verified | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts`<br>`test/styles/neumorphic-entity-tile.test.ts` | `41efaab` `dd62ce7` | — |
+| CRD-ENTITYTILE-008 | Default gestures | must | verified | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts`<br>`src/core/gestures.ts`<br>`styles/neumorphic/cards/entity-tile.ts` | `src/cards/entity-tile/logic.test.ts`<br>`test/core/gestures.test.ts`<br>`test/styles/neumorphic-entity-tile.test.ts` | `41efaab` `dd62ce7` `a5e0e50` | — |
+| CRD-ENTITYTILE-009 | Backdrop | must | verified | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | `styles/neumorphic/cards/entity-tile.css`<br>`styles/neumorphic/cards/entity-tile.ts` | `test/styles/neumorphic-entity-tile.showcase.test.ts`<br>`test/styles/neumorphic-entity-tile.test.ts`<br>`test/styles/neumorphic-entity-tile.visual.test.ts` | `41efaab` `8b0a5ef` `dd62ce7` `a5e0e50` | — |
+| CRD-ENTITYTILE-010 | Frame none | must | verified | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | `styles/neumorphic/cards/entity-tile.css`<br>`styles/neumorphic/cards/entity-tile.ts` | `test/styles/neumorphic-entity-tile.showcase.test.ts`<br>`test/styles/neumorphic-entity-tile.test.ts`<br>`test/styles/neumorphic-entity-tile.visual.test.ts` | `41efaab` `8b0a5ef` `dd62ce7` `a5e0e50` | — |
+| CRD-ENTITYTILE-011 | Sizes and targets | must | verified | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | `styles/neumorphic/cards/entity-tile.css`<br>`styles/neumorphic/cards/entity-tile.ts` | `test/styles/neumorphic-entity-tile.test.ts`<br>`test/styles/neumorphic-entity-tile.visual.test.ts` | `41efaab` `eafc557` `dd62ce7` `a5e0e50` | — |
+| CRD-ENTITYTILE-012 | Watched entities | must | verified | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts`<br>`test/styles/neumorphic-entity-tile.test.ts` | `41efaab` `dd62ce7` | — |
+| CRD-ENTITYTILE-013 | Name and icon | should | verified | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts`<br>`styles/neumorphic/cards/icons.ts` | `src/cards/entity-tile/logic.test.ts`<br>`test/styles/neumorphic-entity-tile.test.ts` | `41efaab` `dd62ce7` `a5e0e50` | — |
+| CRD-ENTITYTILE-014 | Accessibility | must | verified | test | `docs/specs/entity-tile.md` | `styles/neumorphic/cards/entity-tile.ts` | `test/styles/neumorphic-entity-tile.test.ts` | `41efaab` `a5e0e50` | — |
 

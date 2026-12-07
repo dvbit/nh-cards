@@ -42,4 +42,4 @@ Full map: `controls.json`. Readability measurements: `SOURCE.md`.
 
 | Card | Light | Dark | Example |
 |---|---|---|---|
-| *(no card closed yet)* | | | |
+| Entity Tile | ![Entity Tile, light](screenshots/cards/entity-tile-light.png) | ![Entity Tile, dark](screenshots/cards/entity-tile-dark.png) | [`examples/entity-tile.yaml`](../../examples/entity-tile.yaml) |

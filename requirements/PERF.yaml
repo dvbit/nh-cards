@@ -107,7 +107,7 @@ requirements:
     source: CLAUDE.md §14.1
     priority: must
     verification: test
-    status: approved
+    status: verified
     introduced_in:
       pr: 1
       commit: 006ca97

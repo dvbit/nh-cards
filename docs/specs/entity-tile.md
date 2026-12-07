@@ -244,4 +244,4 @@ views:
 - [x] G2 mockups approved — neumorphic [x] (owner, 2026-12-07: "go with your recommendations") (also with `frame: none`; no image, bright and dark fixture) [MET-020]
 - [x] G3 logic tests green (each test named `[ID] …`) [MET-022] — owner's ok 2026-12-07, with the CRD-ENTITYTILE-003 amendment
 - [x] G4 visual tests green (each test named `[ID] …`) — neumorphic [x] (`frame: none` readable; both fixtures) [MET-023] — owner's ok 2026-12-07 ("Go"): the three additions of C.5, the 5% threshold, the keyboard check deferred to C.6
-- [ ] G5 HA test passed — neumorphic [ ] (NH budgets only; the GlassHome run is after two cards, PERF-011) [MET-024]
+- [x] G5 HA test passed — neumorphic [x] (NH budgets only; the GlassHome run is after two cards, PERF-011) [MET-024] — owner's ok 2026-12-07 ("All ok on tablet"): panel and Lovelace, light and dark
