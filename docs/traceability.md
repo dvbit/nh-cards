@@ -118,7 +118,7 @@ Requirement → documents that state it → code that implements it → tests th
 | ARC-005 | Host independence | must | approved | script | `CLAUDE.md` | `src/core/types.ts` | `test/rules.test.ts` | `e790eb5` | #1 |
 | ARC-006 | Sources of truth | must | approved | inspection | `CLAUDE.md`<br>`docs/03-workflow.md` | — | — | — | #1 |
 | ARC-007 | Changes propagate to copies in the same change | must | approved | inspection | `CLAUDE.md`<br>`docs/03-workflow.md` | — | — | — | — |
-| ARC-008 | A card is one custom element that works on its own | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md` | `src/cards/dev-test/logic.ts`<br>`src/cards/entity-tile/logic.ts`<br>`src/cards/index.ts`<br>`src/core/card-element.ts` | `test/core/card-element.test.ts` | `a0db42b` | #1 |
+| ARC-008 | A card is one custom element that works on its own | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md` | `src/cards/dev-test/logic.ts`<br>`src/cards/entity-tile/logic.ts`<br>`src/cards/index.ts`<br>`src/core/card-element.ts` | `test/core/card-element.test.ts` | `a0db42b` `dd62ce7` | #1 |
 | ARC-009 | Common card configuration | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md` | `hosts/lovelace/editor.ts`<br>`src/core/schema.ts` | `test/core/card-element.test.ts`<br>`test/core/schema.test.ts`<br>`test/hosts.test.ts` | `a0db42b` | #4 |
 | ARC-010 | watched, grid options, stub config | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md` | `hosts/lovelace/base-card.ts`<br>`src/cards/dev-test/logic.ts`<br>`src/cards/entity-tile/logic.ts`<br>`src/core/card-element.ts` | `src/cards/dev-test/logic.test.ts`<br>`test/core/card-element.test.ts` | `a0db42b` | — |
 | ARC-011 | Common states with error isolation | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md` | `src/cards/dev-test/logic.ts`<br>`src/cards/entity-tile/logic.ts`<br>`src/core/card-element.ts` | `src/cards/dev-test/logic.test.ts`<br>`test/core/card-element.test.ts` | `a0db42b` | — |
@@ -277,7 +277,7 @@ Requirement → documents that state it → code that implements it → tests th
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | PERF-001 | No polling; subscriptions with unsubscribe | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/01-architecture.md` | `src/core/hass-subscriptions.ts` | `test/core/subscriptions.test.ts` | `a0db42b` `e029bb8` | #4 |
-| PERF-002 | Timers - the backdrop refresh and one-shot command timeouts | must | approved | test | `CLAUDE.md`<br>`STATUS.md` | `src/cards/entity-tile/logic.ts`<br>`src/core/backdrop.ts` | `test/core/card-element.test.ts` | `e029bb8` `fd67f9d` | #4 |
+| PERF-002 | Timers - the backdrop refresh and one-shot command timeouts | must | approved | test | `CLAUDE.md`<br>`STATUS.md` | `src/cards/entity-tile/logic.ts`<br>`src/core/backdrop.ts` | `test/core/card-element.test.ts` | `e029bb8` `fd67f9d` `dd62ce7` | #4 |
 | PERF-003 | Measured in both hosts on the wall tablet | must | approved | benchmark | `CLAUDE.md` | — | — | — | #1 |
 | PERF-004 | Tap feedback under 100 ms | must | approved | device-test | `CLAUDE.md` | `src/cards/entity-tile/logic.ts`<br>`src/core/card-element.ts`<br>`styles/neumorphic/parts/confirm-hold.ts`<br>`styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/slider.ts` | `test/core/card-element.test.ts`<br>`test/styles/neumorphic-parts.test.ts` | — | #1 |
 | PERF-005 | Drag at 60 fps with local value | must | approved | device-test | `CLAUDE.md`<br>`STATUS.md` | `styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/range.ts`<br>`styles/neumorphic/parts/slider.ts` | `test/styles/neumorphic-parts.test.ts` | `571ce6a` | #1 |
@@ -300,18 +300,18 @@ Requirement → documents that state it → code that implements it → tests th
 
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| CRD-ENTITYTILE-001 | Supported domains | must | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` | — |
-| CRD-ENTITYTILE-002 | State reading and commands | must | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` | — |
-| CRD-ENTITYTILE-003 | View-model | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` | — |
-| CRD-ENTITYTILE-004 | States | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` `8b0a5ef` `eafc557` | — |
-| CRD-ENTITYTILE-005 | Lock transitional states | must | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` | — |
-| CRD-ENTITYTILE-006 | Lock confirmation | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` `8b0a5ef` `eafc557` | — |
-| CRD-ENTITYTILE-007 | Lock code never kept | must | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` | — |
-| CRD-ENTITYTILE-008 | Default gestures | must | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` | — |
-| CRD-ENTITYTILE-009 | Backdrop | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | — | — | `41efaab` `8b0a5ef` | — |
-| CRD-ENTITYTILE-010 | Frame none | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | — | — | `41efaab` `8b0a5ef` | — |
-| CRD-ENTITYTILE-011 | Sizes and targets | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | — | — | `41efaab` `eafc557` | — |
-| CRD-ENTITYTILE-012 | Watched entities | must | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` | — |
-| CRD-ENTITYTILE-013 | Name and icon | should | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` | — |
+| CRD-ENTITYTILE-001 | Supported domains | must | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` `dd62ce7` | — |
+| CRD-ENTITYTILE-002 | State reading and commands | must | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` `dd62ce7` | — |
+| CRD-ENTITYTILE-003 | View-model | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` `dd62ce7` | — |
+| CRD-ENTITYTILE-004 | States | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` `8b0a5ef` `eafc557` `dd62ce7` | — |
+| CRD-ENTITYTILE-005 | Lock transitional states | must | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` `dd62ce7` | — |
+| CRD-ENTITYTILE-006 | Lock confirmation | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` `8b0a5ef` `eafc557` `dd62ce7` | — |
+| CRD-ENTITYTILE-007 | Lock code never kept | must | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` `dd62ce7` | — |
+| CRD-ENTITYTILE-008 | Default gestures | must | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` `dd62ce7` | — |
+| CRD-ENTITYTILE-009 | Backdrop | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | — | — | `41efaab` `8b0a5ef` `dd62ce7` | — |
+| CRD-ENTITYTILE-010 | Frame none | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | — | — | `41efaab` `8b0a5ef` `dd62ce7` | — |
+| CRD-ENTITYTILE-011 | Sizes and targets | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | — | — | `41efaab` `eafc557` `dd62ce7` | — |
+| CRD-ENTITYTILE-012 | Watched entities | must | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` `dd62ce7` | — |
+| CRD-ENTITYTILE-013 | Name and icon | should | approved | test | `docs/specs/entity-tile.md` | `src/cards/entity-tile/logic.ts` | `src/cards/entity-tile/logic.test.ts` | `41efaab` `dd62ce7` | — |
 | CRD-ENTITYTILE-014 | Accessibility | must | approved | test | `docs/specs/entity-tile.md` | — | — | `41efaab` | — |
 
