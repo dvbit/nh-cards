@@ -6,15 +6,18 @@ import tokens from "./tokens.css?inline";
 import parts from "./parts.css?inline";
 import entityTileCss from "./cards/entity-tile.css?inline";
 import { entityTile } from "./cards/entity-tile";
+import lightCss from "./cards/light.css?inline";
+import { light } from "./cards/light";
 import { registerParts } from "./parts";
 
 registerParts();
 
 const style: StyleModule = {
   id: "neumorphic",
-  css: `${tokens}\n${parts}\n${entityTileCss}`,
+  css: `${tokens}\n${parts}\n${entityTileCss}\n${lightCss}`,
   compositions: {
     "entity-tile": entityTile, // styles/neumorphic/cards/entity-tile.ts
+    light, // styles/neumorphic/cards/light.ts
   },
 };
 

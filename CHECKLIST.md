@@ -123,7 +123,7 @@ Exclusive cards (`catalog.json`): `—` in the columns of excluded styles. Colum
 | # | Card | Spec (G1) | Logic (G3) | Neumorphic M | Neumorphic C | Neumorphic P | V | PR | Phase |
 |---|---|---|---|---|---|---|---|---|---|
 | F1 | Entity Tile | [x] | [x] | [x] | [x] | [x] | [x] | [x] | F1 |
-| F2 | Light | [x] | [~] | [x] | [ ] | [ ] | [ ] | [ ] | F1 |
+| F2 | Light | [x] | [x] | [x] | [~] | [ ] | [ ] | [ ] | F1 |
 | F3 | Action Button | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |
 | F4 | Metric | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |
 | F5 | Cover | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | F2 |

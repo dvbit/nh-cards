@@ -1,0 +1,13 @@
+/* @req CRD-LIGHT-010, CRD-LIGHT-011, CRD-LIGHT-012, STY-012 */
+/* Composition of the Light in Neumorphic: structural layout only, every value from var(--nh-*) (CLAUDE.md 1.3).
+   It reuses the Entity Tile's rows (.et-head, .et-foot) and the style's parts; the swatch colours are content, set inline as --nh-swatch. */
+.lt { align-content: start; }
+.lt-controls { display: grid; gap: var(--nh-space-3); }
+/* eight colours in two rows of four, so every swatch keeps its 44 px target on a narrow tile */
+.lt-hues { display: grid; grid-template-columns: repeat(4, var(--nh-size-key)); gap: var(--nh-space-2); }
+/* the state lives in the content, not in the tile (CRD-LIGHT-011) */
+.lt[data-state="unavailable"] .et-head { opacity: var(--nh-behavior-unavailable-opacity); }
+/* the switch keeps its 44 px target when a long message ("no response from <name>") fills the well: the text wraps, the control does not shrink */
+.lt .et-foot .nh-switch { flex: none; }
+.lt .et-foot .nh-well { flex: 1; min-width: 0; }
+.lt .et-foot .nh-state-text { overflow-wrap: anywhere; }

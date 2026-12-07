@@ -79,6 +79,7 @@ Drawn on the style's canvas «NH Neumorphic mockups» (boards "Light, light" and
 - **L:** about **320 px** wide, as M plus the colour rows, each only when the light supports it: the 5 temperature swatches in one row, the 8 hue swatches in two rows of four (so every swatch keeps its 44 px target). No "hero" state at L: the well stays as at M.
 - **With a background at M and L:** name and state move into the scrim caption; no image (loading, missing, failed) leaves a flat sunken frame with the name and the state, never an empty tile. Switch, slider and swatches stay on the tile's surface. [CRD-LIGHT-010]
 - **Gestures on the tile body:** tap, hold and double tap run the configured actions (`src/core/gestures.ts`); a gesture that starts on a control belongs to the control. [CRD-LIGHT-009]
+- **Long messages (found at C.5):** the state well wraps a long text ("no response from <name>") and the switch keeps its 44 px width; the drawing showed the short form. [CRD-LIGHT-012]
 - **Inactive controls (D2) are drawn with the part's own `unavailable` look** (reduced opacity, no pointer events, `aria-disabled`), also in the error state; the error "!" badge stays on the switch only, as in the Entity Tile.
 - **No exception to the map.** The swatch's colour is passed to the part as `--nh-swatch` (and `--nh-swatch-gradient` for a track, not used here); the Neumorphic `swatch-row` already exists in `parts.css` (B.4). Every other part is the style's default.
 
@@ -159,6 +160,6 @@ Defined at C.1 in `requirements/cards/light.yaml` (IDs `CRD-LIGHT-NNN`, CLAUDE.m
 ## Gates
 - [x] G1 spec and requirements approved (by ID) [MET-019] — owner's ok 2026-12-07, D1–D5 as written
 - [x] G2 mockups approved — neumorphic [x] (boards published 2026-12-07; owner's ok 2026-12-07, with the swatch ring) (also with `frame: none`; with no image, bright and dark fixture) [MET-020]
-- [ ] G3 logic tests green (each test named `[ID] …`) [MET-022]
+- [x] G3 logic tests green (each test named `[ID] …`) [MET-022]
 - [ ] G4 visual tests green (each test named `[ID] …`) — neumorphic [ ] (`frame: none` readable; both fixtures) [MET-023]
 - [ ] G5 HA test passed — neumorphic [ ] (NH budgets only until the GlassHome run, PERF-011) [MET-024]
