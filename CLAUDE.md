@@ -81,7 +81,7 @@ A change to a source of truth propagates to its copies **in the same change**. [
 ## 9. Quality
 1. **Accessibility** in every composition: contrast as per Design System, touch targets ≥ 44px, visible focus, ARIA consistent with the control (`aria-pressed`, `role="slider"`, `role="radiogroup"`…), `prefers-reduced-motion`. [A11Y-001, A11Y-002, A11Y-003, A11Y-004, A11Y-005]
 2. **Languages**: the UI ships in **English, Italian, Spanish, German and French** (`i18n/<lang>.json`); the language follows the HA user, with English as fallback. Every UI text lives in the i18n files (never in templates) and must exist in **all five** languages; the script checks it. Code, identifiers, commits and documentation are in English. [DOC-001, I18N-001, I18N-002, I18N-003, I18N-004]
-3. **Performance**: no polling; WebSocket subscriptions with unsubscribe. The only timer allowed is a backdrop's `refresh` for entity snapshots, at the configured interval and only while visible (§14.5). [PERF-001, PERF-002]
+3. **Performance**: no polling; WebSocket subscriptions with unsubscribe. The only timers allowed are a backdrop's `refresh` for entity snapshots, at the configured interval and only while visible (§14.5), and **one-shot command timeouts** (a user command starts one; a state change or removing the card cancels it; it never repeats). [PERF-001, PERF-002]
 4. **Tests**: logic has view-model tests (all states and control cases); every composition has a visual test per style. [ARC-014, STY-016]
 
 ## 10. Definition of Done for a card [MET-008]
@@ -141,7 +141,7 @@ A change to a source of truth propagates to its copies **in the same change**. [
    - **Resized:** an image is requested and decoded at no more than the slot needs at the device pixel ratio; the decoded-size ceiling is fixed at A.2 and checked on the wall tablet. [PERF-013, PERF-019]
    - **Lazy:** an image loads only when its card or view is about to be visible; a view that is no longer active releases its images; decoding never blocks the main thread; the image appears with an `opacity` fade only (§14.2). [PERF-014]
    - **No blur** (`filter: blur`, `backdrop-filter`) on or over an image unless it was measured on the wall tablet and approved at G-B3. The scrim is a flat colour layer. [PERF-015]
-   - **Camera refresh only at the configured interval:** `refresh` (never below the schema minimum) reloads a still snapshot, never a stream; it runs only while the backdrop is visible (view active, page visible, screen awake), one request at a time, keeping the previous frame until the new one is decoded. No other timer or polling. A picture that changes with the entity's state (cover art) reloads from the state subscription. [PERF-016, PERF-019]
+   - **Camera refresh only at the configured interval:** `refresh` (never below the schema minimum) reloads a still snapshot, never a stream; it runs only while the backdrop is visible (view active, page visible, screen awake), one request at a time, keeping the previous frame until the new one is decoded. No other timer for images and no polling. A picture that changes with the entity's state (cover art) reloads from the state subscription. [PERF-016, PERF-019]
    - Tests (G3) prove it with fake timers: no request before the interval, none while hidden, none for a view that is not active. [PERF-017]
 
 ## 15. Images (backdrops)

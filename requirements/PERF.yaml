@@ -18,10 +18,13 @@ requirements:
         commit: bee24bb
         change: the backdrop refresh timer is the only exception (PERF-002)
   - id: PERF-002
-    title: The only timer is the backdrop refresh
-    statement: The only timer allowed shall be a backdrop's refresh for entity snapshots, at the
-      configured interval and only while visible.
-    rationale: Cameras need a refresh; nothing else does.
+    title: Timers - the backdrop refresh and one-shot command timeouts
+    statement: The only timers allowed shall be a backdrop's refresh for entity snapshots, at the
+      configured interval and only while visible, and one-shot command timeouts, each started by a
+      user command, cancelled when the entity's state changes or the card is removed, and never
+      repeating, never started by a state change or on a schedule.
+    rationale: Cameras need a refresh and a command that no device answers needs an end, but nothing
+      else may keep the tablet awake.
     source: CLAUDE.md §9.3; §14.5
     priority: must
     verification: test
@@ -29,7 +32,10 @@ requirements:
     introduced_in:
       pr: 4
       commit: bee24bb
-    history: []
+    history:
+      - pr: null
+        commit: null
+        change: one-shot command timeouts added as the second allowed timer, by the owner on 2026-12-07, for the Entity Tile no-response state (CRD-ENTITYTILE-004)
   - id: PERF-003
     title: Measured in both hosts on the wall tablet
     statement: Performance and fidelity shall be measured on the slowest real target, the wall tablet,
@@ -209,8 +215,8 @@ requirements:
     title: Camera refresh only at the configured interval
     statement: refresh (never below the schema minimum) shall reload a still snapshot, never a stream,
       and only while the backdrop is visible (view active, page visible, screen awake), one request
-      at a time, keeping the previous frame until the new one is decoded; no other timer or polling
-      shall exist, and a picture that changes with the entity's state shall reload from the state
+      at a time, keeping the previous frame until the new one is decoded; no other timer for images
+      and no polling shall exist, and a picture that changes with the entity's state shall reload from the state
       subscription.
     rationale: Predictable network and CPU use.
     source: CLAUDE.md §14.5
@@ -220,7 +226,10 @@ requirements:
     introduced_in:
       pr: 4
       commit: bee24bb
-    history: []
+    history:
+      - pr: null
+        commit: null
+        change: wording follows PERF-002, which now also allows one-shot command timeouts
   - id: PERF-017
     title: Image timing proven with fake timers
     statement: G3 tests shall prove with fake timers that no request happens before the interval, none
