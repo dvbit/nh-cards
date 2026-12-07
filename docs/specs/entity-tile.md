@@ -153,9 +153,95 @@ Defined in `requirements/cards/entity-tile.yaml` and approved **by ID** at G1; t
 | [CRD-ENTITYTILE-013] | resolve `name` and `icon` from config, then the entity, then a domain default | should | test |
 | [CRD-ENTITYTILE-014] | give each part its ARIA role and a name that includes the state | must | test |
 
+## HA test pack (C.6) [MET-024, HST-007, PERF-011]
+Run with the owner on the wall tablet, then on a phone. Tick each line when it passes; a failure goes back to C.5 on this branch.
+
+**Install the branch bundle.** The integration serves `custom_components/nh/www/nh.js` with a fixed `?v=0.0.1`, so replace that file in `/config/custom_components/nh/www/` with the one from this branch (`card/entity-tile`), restart nothing, and clear the app's frontend cache (companion app: Settings → Companion app → Debugging → Reset frontend cache; browser: hard refresh).
+
+**Test entities** (`configuration.yaml`, then restart; real entities work as well):
+
+```yaml
+input_boolean:
+  nh_test_lock_state:
+  nh_test_lock_pin_state:
+template:
+  - switch:
+      - name: NH test switch            # answers: toggles an input_boolean
+        unique_id: nh_test_switch
+        state: "{{ is_state('input_boolean.nh_test_lock_state', 'on') }}"
+        turn_on:  { action: input_boolean.turn_on,  target: { entity_id: input_boolean.nh_test_lock_state } }
+        turn_off: { action: input_boolean.turn_off, target: { entity_id: input_boolean.nh_test_lock_state } }
+      - name: NH test silent switch     # never answers: the 15 s no-response error
+        unique_id: nh_test_silent
+        state: "{{ false }}"
+        turn_on: []
+        turn_off: []
+  - lock:
+      - name: NH test lock
+        unique_id: nh_test_lock
+        state: "{{ is_state('input_boolean.nh_test_lock_state', 'on') }}"
+        lock:   { action: input_boolean.turn_on,  target: { entity_id: input_boolean.nh_test_lock_state } }
+        unlock: { action: input_boolean.turn_off, target: { entity_id: input_boolean.nh_test_lock_state } }
+      - name: NH test lock with code
+        unique_id: nh_test_lock_pin
+        code_format: "^\\d{4}$"
+        state: "{{ is_state('input_boolean.nh_test_lock_pin_state', 'on') }}"
+        lock:   { action: input_boolean.turn_on,  target: { entity_id: input_boolean.nh_test_lock_pin_state } }
+        unlock:                          # the code is 1234; any other code is rejected with an error
+          - if: "{{ code | default('') != '1234' }}"
+            then: [ { stop: "Wrong code", error: true } ]
+          - { action: input_boolean.turn_off, target: { entity_id: input_boolean.nh_test_lock_pin_state } }
+```
+
+If your HA version has no `code_format` on template locks, use any real lock that asks for a code and tell me.
+
+(One switch and one lock share a helper, which is fine for the test; the two switches and two locks differ only in how they answer.)
+
+**Panel host** (`/config/nh-layout.yaml`; reload the panel):
+
+```yaml
+material: neumorphic
+views:
+  - id: test
+    title: Entity Tile
+    slots:
+      - { card: nh-entity-tile, entity: switch.nh_test_switch, size: s }
+      - { card: nh-entity-tile, entity: switch.nh_test_switch, size: m }
+      - { card: nh-entity-tile, entity: switch.nh_test_switch, size: l }
+      - { card: nh-entity-tile, entity: switch.nh_test_silent, size: m, name: Silent }
+      - { card: nh-entity-tile, entity: lock.nh_test_lock, size: s }
+      - { card: nh-entity-tile, entity: lock.nh_test_lock, size: m }
+      - { card: nh-entity-tile, entity: lock.nh_test_lock, size: l }
+      - { card: nh-entity-tile, entity: lock.nh_test_lock_with_code, size: m }
+      - { card: nh-entity-tile, entity: lock.nh_test_lock_with_code, size: l }
+      - { card: nh-entity-tile, entity: switch.nh_test_switch, size: m, frame: none }
+      - { card: nh-entity-tile, entity: lock.nh_test_lock, size: m, frame: none }
+      - { card: nh-entity-tile, entity: switch.nh_test_switch, size: m, background: { area: <an area with a picture> } }
+      - { card: nh-entity-tile, entity: lock.nh_test_lock, size: l, background: { entity: <a camera>, refresh: 30 } }
+```
+
+**Lovelace host:** a Sections dashboard with the same cards as `type: custom:nh-entity-tile` (same keys), `material: neumorphic` on one of them.
+
+**Checks** (both hosts unless stated; light and dark: Profile → Theme → dark/light):
+- [ ] S, M, L render at their size; no card breaks the others; the name truncates, the control never does.
+- [ ] Switch: tap on the switch and on the body: one toggle each, the switch moves at once (record the screen, count frames: under 100 ms to the first visible change, PERF-004).
+- [ ] `NH test silent switch`: after the tap the tile shows pending, and after 15 s "no response from Silent" with the badge on the switch only; a state change clears it.
+- [ ] Switch hold (about half a second) on the body opens more-info; the next tap still works.
+- [ ] Lock: tap on the body opens more-info and does **not** lock; the gate needs the hold (about 0.8 s) and only then calls the service; released early, nothing happens; labels "Hold to unlock" / "Hold to lock" and short ones at S.
+- [ ] Lock with code, L: the key opens the keypad inside the tile; 1234 and Enter unlock; a wrong code shows HA's "Wrong code" error once; the code is not visible anywhere afterwards. At S and M the key opens more-info.
+- [ ] Developer tools → States → set `lock.nh_test_lock` to `jammed`, `locking`, `unlocking`, `open`, `unavailable`: the tile follows (alarm tone, pending, unavailable).
+- [ ] Non-admin user: the tile works as for an admin, the lock still needs the gate (hiding is not protection, SEC-004).
+- [ ] `frame: none`: every state stays readable on the dashboard background in light and dark, focus is visible with a keyboard.
+- [ ] Keyboard: Tab reaches the switch / the gate / the keypad; Space or Enter works; **can a keyboard user reach a lock's more-info?** (deferred from G4: write down what we find).
+- [ ] Background from an area picture and from a camera: the image fades in, name and state stay readable, no blur, the camera makes one request per `refresh` interval (check the network tab or HA's access log: PERF-009, PERF-016) and none while the view is not open.
+- [ ] Phone: S and M fit, targets are easy to hit.
+- [ ] Both hosts in both modes: the pictures look like the showcase (`styles/neumorphic/screenshots/cards/`).
+
+**GlassHome baseline (first card only, PERF-011).** Install GlassHome temporarily as an App; give it the same switch and lock on a view of its own; on the tablet record the screen at 60 fps while tapping each one ten times, and open each view cold three times. Fill the first row of `docs/benchmarks.md` (device, tap-to-feedback in ms for NH panel, NH Lovelace and GlassHome, first render of a view, notes). If NH is noticeably slower or less smooth, we stop and fix it before the next card (PERF-012).
+
 ## Gates
 - [x] G1 spec and requirements approved (by ID) — owner, 2026-12-07; D1–D4 accepted as proposed [MET-019]
 - [x] G2 mockups approved — neumorphic [x] (owner, 2026-12-07: "go with your recommendations") (also with `frame: none`; no image, bright and dark fixture) [MET-020]
 - [x] G3 logic tests green (each test named `[ID] …`) [MET-022] — owner's ok 2026-12-07, with the CRD-ENTITYTILE-003 amendment
-- [ ] G4 visual tests green (each test named `[ID] …`) — neumorphic [ ] (`frame: none` readable; both fixtures) [MET-023]
+- [x] G4 visual tests green (each test named `[ID] …`) — neumorphic [x] (`frame: none` readable; both fixtures) [MET-023] — owner's ok 2026-12-07 ("Go"): the three additions of C.5, the 5% threshold, the keyboard check deferred to C.6
 - [ ] G5 HA test passed — neumorphic [ ] (first card: also the GlassHome baseline, PERF-011) [MET-024]

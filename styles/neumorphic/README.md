@@ -36,6 +36,8 @@ One monochrome ground, every shape extruded from it by a highlight at the top-le
 
 Full map: `controls.json`. Readability measurements: `SOURCE.md`.
 
+**Visual-difference threshold (PERF-008):** a composition may differ from its approved mockup in at most **5%** of its pixels (owner, 2026-12-07); `test/styles/neumorphic-<card>.mockup.test.ts` renders both side by side in the same browser.
+
 ## Cards
 
 | Card | Light | Dark | Example |

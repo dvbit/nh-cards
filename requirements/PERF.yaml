@@ -102,7 +102,7 @@ requirements:
   - id: PERF-008
     title: Visual difference from the approved mockup
     statement: The visual difference of a composition from its approved mockup shall be below the
-      threshold fixed for the style at G-B3, checked at G4.
+      threshold fixed for the style (at G-B3, or at the G4 of its first card), checked at G4.
     rationale: Compositions stay faithful to the design.
     source: CLAUDE.md §14.1
     priority: must
@@ -111,7 +111,10 @@ requirements:
     introduced_in:
       pr: 1
       commit: 006ca97
-    history: []
+    history:
+      - pr: null
+        commit: null
+        change: "Neumorphic threshold fixed at 5% of pixels by the owner at G4 of the Entity Tile (2026-12-07); the style's G-B3 had left it open, so a style may fix it at the G4 of its first card"
   - id: PERF-009
     title: Backdrop image budget
     statement: Backdrop images shall be sized to the slot, lazy-loaded, without blur and refreshed only
