@@ -10,18 +10,18 @@ At the start of a chat, read this file first, then only what "Read for this step
 | Path | C — Card |
 | Active element | F1 Entity Tile (`entity-tile`) |
 | Branch | `card/entity-tile` (from `main` at `446f5ac`) |
-| Step | C.1: spec and requirements written; waiting for G1 |
+| Step | C.2: mockups drawn on the canvas; waiting for G2 |
 | Active styles | `neumorphic` (`material: neumorphic`) — Design System "Neumorphism club": https://claude.ai/artifact/WaPSrkYDvZuPL5HkCYD6dD; mockup canvas: https://claude.ai/artifact/PUi8tzbF4mV43aBtMhTw55 [MET-010] |
-| Waiting for | owner's G1: `docs/specs/entity-tile.md` and `requirements/cards/entity-tile.yaml` (CRD-ENTITYTILE-001 … 014), by ID, and the four decisions D1–D4 |
+| Waiting for | owner's G2: the Neumorphic mockups on the canvas (boards "Entity Tile, light / dark") |
 
 ## Next action
-**G1** — the owner approves the spec, the styles (all, today Neumorphic) and the 14 requirements by ID, and answers D1 (lock polarity: `on` = locked), D2 (locking also confirmed), D3 (15 s no-response) and D4 (keypad in the tile at L only). Then **C.2**: mockups for Neumorphic on its canvas (all states × S/M/L × light/dark, `frame: none`, no image / bright / dark fixture, the lock with `confirm-hold` and with `keypad`). [MET-019, MET-020, MET-045]
+**G2** — the owner looks at the boards "Entity Tile, light" and "Entity Tile, dark" (https://claude.ai/artifact/PUi8tzbF4mV43aBtMhTw55) and approves or asks for changes: five states × S/M/L, the lock (`confirm-hold`, `keypad`), background (no image, bright, dark, loading), `frame: none`. Points to decide: S needs ~300 px; L is tall for the keypad; duplicated "!" badge on a lock in error; short labels "Unlock"/"Lock" at S. Then **C.3** (parts): none expected, every part used already exists. [MET-020, MET-021, STY-010]
 
 ## Read for this step [MET-009, MET-049]
 - `docs/specs/entity-tile.md`
-- `docs/03-workflow.md`; `docs/02-styles.md` § 2–3, § 5 and § 6
-- `styles/neumorphic/controls.json`, `parts.css`, `gallery.html`
-- `requirements/STY.yaml`, `requirements/CTL.yaml`, `requirements/A11Y.yaml`, `requirements/cards/entity-tile.yaml`
+- `docs/02-styles.md` § 3 and § 5
+- `styles/neumorphic/controls.json`, `parts.css`
+- `requirements/STY.yaml`, `requirements/CTL.yaml`, `requirements/cards/entity-tile.yaml`
 
 ## Open decisions
 
@@ -38,6 +38,7 @@ At the start of a chat, read this file first, then only what "Read for this step
 |---|---|---|---|
 | 2026-12-06 | setup | A.3 / G-A | **G-A passed (owner ok):** NH panel in the sidebar and `custom:nh-dev-test` in the Lovelace test dashboard, both on HA 2026.12.0 (installed from the Marketplace); with one style the `material:` switch check does not apply; the GlassHome baseline is deferred to the first card's C.6 (PR #7); budgets fixed (100 kB gzip, 1280 px, 10 s) [MET-012, PERF-007, PERF-019, PERF-011] |
 | 2026-12-06 | setup | A.3 step 3 | Lovelace test dashboard `NH test` with two `custom:nh-dev-test` cards (a real light and an unknown entity): both render the explicit "no style available" state, the generated editor opens, no "custom element doesn't exist" error (owner screenshot); README install section now has the full `nh:` block [HST-002, HST-004, HST-008] |
+| 2026-12-07 | card/entity-tile | C.2 | **G1 passed (owner ok):** spec and CRD-ENTITYTILE-001…014 approved, D1–D4 as proposed (requirements now `approved`; F1 Spec ticked). Mockups on the style's canvas, boards "Entity Tile, light" and "Entity Tile, dark": switch S/M/L × five states; L without image; background (loading, bright, dark fixture); lock S/M (locked, unlocked, locking, unavailable, error, jammed) and with a background; keypad (empty, 2 digits, wrong code); `frame: none` M. Spec section "Compositions" updated to the drawing [MET-020, STY-009, STY-010, CRD-ENTITYTILE-004, CRD-ENTITYTILE-006, CRD-ENTITYTILE-009, CRD-ENTITYTILE-010] |
 | 2026-12-07 | card/entity-tile | C.1 | spec `docs/specs/entity-tile.md` (switch, input_boolean, light on/off, lock; `background` supported and lock in scope, as the owner answered; controls `toggle`, `state`, `backdrop`; Neumorphic composition proposed) and 14 requirements `CRD-ENTITYTILE-001…014` (status `proposed`); `catalog.json` already lists the card for every style; B.6 recorded as merged (PR #9). Open decisions D1–D4 in the spec [MET-019, MET-045, MET-007, SEC-002, SEC-003, STY-017] |
 | 2026-12-07 | style/neumorphic | B.6 merged | **PR #9 merged by the owner.** Its first check failed (no Chrome for the screenshots on the runner; PR table with several IDs per row): fixed in `5181768` and the PR description [MET-044, MET-042] |
 | 2026-12-07 | style/neumorphic | B.6 / G-B3 | **G-B3 passed (owner ok):** parts and theme, `framed` + `scrim`, `frame: none`, raised keys stay shadow-only. Design System «Neumorphism club» aligned additively (`nh/tokens.css`, `nh/parts.css`, component `NhParts`, "Mapping to Lovelace" page); mockup canvas «NH Neumorphic mockups»: https://claude.ai/artifact/PUi8tzbF4mV43aBtMhTw55; `styles/neumorphic/README.md`, main README Styles and Comparison rows; SOURCE.md links; CHECKLIST B.5/B.6 and § E ticked; pull request `style/neumorphic` opened. **Open:** visual-difference threshold and tablet shadow measurement [MET-016, MET-017, STY-002, STY-008, STY-009, CTL-007, DOC-005, A11Y-006, A11Y-007] |
