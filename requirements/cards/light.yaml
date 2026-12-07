@@ -10,8 +10,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 14
+      commit: 0bf27f2
     history: []
   - id: CRD-LIGHT-002
     title: State reading and commands
@@ -22,8 +22,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 14
+      commit: 0bf27f2
     history: []
   - id: CRD-LIGHT-003
     title: Capability detection
@@ -34,8 +34,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 14
+      commit: 0bf27f2
     history: []
   - id: CRD-LIGHT-004
     title: View-model
@@ -46,8 +46,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 14
+      commit: 0bf27f2
     history: []
   - id: CRD-LIGHT-005
     title: States and timeout
@@ -58,8 +58,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 14
+      commit: 0bf27f2
     history: []
   - id: CRD-LIGHT-006
     title: Brightness
@@ -70,8 +70,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 14
+      commit: 0bf27f2
     history: []
   - id: CRD-LIGHT-007
     title: Colour presets
@@ -82,8 +82,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 14
+      commit: 0bf27f2
     history: []
   - id: CRD-LIGHT-008
     title: Inactive controls
@@ -94,8 +94,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 14
+      commit: 0bf27f2
     history: []
   - id: CRD-LIGHT-009
     title: Default gestures
@@ -106,8 +106,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 14
+      commit: 0bf27f2
     history: []
   - id: CRD-LIGHT-010
     title: Backdrop
@@ -118,8 +118,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 14
+      commit: 0bf27f2
     history: []
   - id: CRD-LIGHT-011
     title: Frame none
@@ -130,8 +130,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 14
+      commit: 0bf27f2
     history: []
   - id: CRD-LIGHT-012
     title: Sizes and targets
@@ -142,8 +142,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 14
+      commit: 0bf27f2
     history: []
   - id: CRD-LIGHT-013
     title: Watched entities
@@ -154,8 +154,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 14
+      commit: 0bf27f2
     history: []
   - id: CRD-LIGHT-014
     title: Name and icon
@@ -166,8 +166,8 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 14
+      commit: 0bf27f2
     history: []
   - id: CRD-LIGHT-015
     title: Accessibility
@@ -178,6 +178,6 @@ requirements:
     verification: test
     status: verified
     introduced_in:
-      pr: null
-      commit: null
+      pr: 14
+      commit: 0bf27f2
     history: []
