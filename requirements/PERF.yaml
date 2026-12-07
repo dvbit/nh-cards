@@ -145,9 +145,8 @@ requirements:
   - id: PERF-011
     title: GlassHome benchmark
     statement: GlassHome shall be installed temporarily as a Home Assistant add-on and compared side by
-      side with NH on the wall tablet with the same entities, once as the baseline before the first
-      card is closed (at that card's HA test, C.6) and again after the first two cards are closed,
-      with results in docs/benchmarks.md.
+      side with NH on the wall tablet with the same entities, once after the first two cards are
+      closed (baseline and comparison in one run), with results in docs/benchmarks.md.
     rationale: NH must not be slower than the alternative it replaces.
     source: CLAUDE.md §14.3; docs/benchmarks.md
     priority: must
@@ -160,6 +159,9 @@ requirements:
       - pr: null
         commit: null
         change: baseline moved from G-A to before the first card is closed, by the owner on 2026-12-06
+      - pr: null
+        commit: null
+        change: "baseline deferred again by the owner on 2026-12-07 (at the Entity Tile's C.6): one run after the first two cards are closed, replacing both the baseline and the second run; the first card's C.6 checks the budgets of CLAUDE.md §14.1 without the comparison"
   - id: PERF-012
     title: Stop and fix when NH trails GlassHome
     statement: If NH is noticeably slower or less smooth than GlassHome, or a performance budget is

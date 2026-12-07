@@ -446,7 +446,7 @@ requirements:
   - id: MET-026
     title: "Path C, C.8: next card and second benchmark"
     statement: After the merge Claude shall propose the next card; after the second card is closed it
-      shall propose the second GlassHome benchmark first.
+      shall propose the GlassHome benchmark (the single run, baseline and comparison together) first.
     rationale: Performance is compared with GlassHome early, while changes are cheap.
     source: docs/04-procedure.md §4
     priority: must
