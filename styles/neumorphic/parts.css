@@ -2,6 +2,7 @@
    One section per part of controls.json, plus .nh-tile and typography. Classes: .nh-<part>; states via data-state
    (off | on | pending | unavailable | error); a part's 0..100 value arrives as --nh-value. Only var(--nh-*).
    Language: out = off, in = on; three depths (rest, pressed, well/on); colour only as a signal.
+   Wells and tracks also carry a 1px color.line boundary: shadow alone reaches only 1.1-1.35:1 against ground (3:1 needed, A11Y-001).
    Animations: transform and opacity only (CLAUDE.md 14.2). Shadows change instantly, so tap feedback is < 100 ms. */
 
 /* ---------- root, typography -------------------------------------------------------------------------- */
@@ -148,6 +149,7 @@ nh-neumorphic-confirm-hold { display: inline-block; }
   content: "";
   position: absolute;
   inset: 8px 0;
+  border: 1px solid var(--nh-color-line);
   border-radius: var(--nh-radius-pill);
   background: var(--nh-color-surface-sunk);
   box-shadow: var(--nh-elevation-well);
@@ -188,6 +190,7 @@ nh-neumorphic-confirm-hold { display: inline-block; }
   right: 0;
   top: calc(50% - var(--nh-size-range-height) / 2);
   height: var(--nh-size-range-height);
+  border: 1px solid var(--nh-color-line);
   border-radius: var(--nh-radius-pill);
   background: var(--nh-color-surface-sunk);
   box-shadow: var(--nh-elevation-well);
@@ -225,6 +228,7 @@ nh-neumorphic-confirm-hold { display: inline-block; }
   display: flex;
   gap: var(--nh-space-1);
   padding: var(--nh-space-1);
+  border: 1px solid var(--nh-color-line);
   border-radius: var(--nh-radius-sm);
   background: var(--nh-color-surface-sunk);
   box-shadow: var(--nh-elevation-well);
@@ -255,6 +259,7 @@ nh-neumorphic-confirm-hold { display: inline-block; }
   place-items: center;
   width: 128px;
   height: 128px;
+  border: 1px solid var(--nh-color-line);
   border-radius: var(--nh-radius-round);
   background: var(--nh-color-surface-sunk);
   box-shadow: var(--nh-elevation-well);
@@ -346,6 +351,7 @@ nh-neumorphic-confirm-hold { display: inline-block; }
   gap: var(--nh-space-2);
   min-height: var(--nh-size-key);
   padding: var(--nh-space-2) var(--nh-space-3);
+  border: 1px solid var(--nh-color-line);
   border-radius: var(--nh-radius-sm);
   background: var(--nh-color-surface-sunk);
   box-shadow: var(--nh-elevation-well);
@@ -385,6 +391,7 @@ nh-neumorphic-confirm-hold { display: inline-block; }
   width: 100%;
   min-height: 56px;
   padding: var(--nh-space-2);
+  border: 1px solid var(--nh-color-line);
   border-radius: var(--nh-radius-sm);
   background: var(--nh-color-surface-sunk);
   box-shadow: var(--nh-elevation-well);
@@ -400,6 +407,7 @@ nh-neumorphic-confirm-hold { display: inline-block; }
   margin: 0;
   padding: var(--nh-space-2) var(--nh-space-3);
   list-style: none;
+  border: 1px solid var(--nh-color-line);
   border-radius: var(--nh-radius-sm);
   background: var(--nh-color-surface-sunk);
   box-shadow: var(--nh-elevation-well);
@@ -413,6 +421,7 @@ nh-neumorphic-confirm-hold { display: inline-block; }
 .nh-frame {
   display: block;
   padding: var(--nh-space-1);
+  border: 1px solid var(--nh-color-line);
   border-radius: var(--nh-radius-sm);
   background: var(--nh-color-surface-sunk);
   box-shadow: var(--nh-elevation-well);
@@ -430,6 +439,7 @@ nh-neumorphic-confirm-hold { display: inline-block; }
   position: relative;
   overflow: hidden;
   min-height: 96px;
+  border: 1px solid var(--nh-color-line);
   border-radius: var(--nh-radius-sm);
   background: var(--nh-color-surface-sunk);
   box-shadow: var(--nh-elevation-well);

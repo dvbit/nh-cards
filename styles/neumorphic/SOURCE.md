@@ -46,3 +46,22 @@ Not carried into the contract (no slot, owner decision at B.2): `primary-strong`
 
 ## Parts
 Decided at B.3 (docs/04-procedure.md § 3). The Design System's components are examples only.
+
+## Readability measurements (B.5, 2026-12-07)
+Measured on the rendered gallery (Chrome, deviceScaleFactor 2), light and dark. Worst pixel behind each element, not an average. [A11Y-001, A11Y-006, A11Y-007]
+
+| What | Result | Needs |
+|---|---|---|
+| Caption on `scrim`, bright fixture, light / dark | 11.59 / 6.44 | 4.5 (text), 3 (icons) |
+| Caption on `scrim`, dark fixture, light / dark | 7.52 / 12.08 | same |
+| `ink`, `ink-muted`, `accent-text`, `danger` on `ground` (`frame: none`), light | 11.70, 6.02, 5.41, 4.91 | 4.5 |
+| same, dark | 11.94, 6.46, 8.04, 6.05 | 4.5 |
+| `on-accent` on `primary-action`, light / dark | 6.07 / 8.58 | 4.5 |
+| `accent` (fill, thumb, arc) and `danger` vs `ground`, light / dark | 5.41, 4.91 / 8.04, 6.05 | 3 |
+| Boundary of wells and tracks, before the `color.line` border | 1.12 to 1.35 | 3 (**failed**) |
+| Boundary of wells and tracks, with the 1px `color.line` border | 3.82 to 4.02 | 3 |
+| Boundary of a raised key or of the tile (shadow only) | 1.21 to 1.34 | 3 (**open**, see below) |
+
+- The `framed` treatment puts only the caption over the image, on the flat `scrim`; the image area carries no text or control. No `blur` or `backdrop-filter` is used anywhere.
+- The `unavailable` look (50% opacity) is exempt from contrast, as a disabled control.
+- Open: a raised key is identified by its label or glyph (≥ 4.5:1), not by its shadow. Icon-only keys (transport, keypad) rely on the glyph. Giving keys the `line` border too would reach 3:1 and flatten the look: the owner decides at G-B3.
