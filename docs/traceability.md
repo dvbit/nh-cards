@@ -40,7 +40,7 @@ Requirement → documents that state it → code that implements it → tests th
 | MET-019 | Path C, C.1: spec and gate G1 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | `41efaab` `8b0a5ef` `ad18a40` `61b0e73` | #1, #4 |
 | MET-020 | Path C, C.2: mockups and gate G2 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | `8b0a5ef` `eafc557` `61b0e73` | #4 |
 | MET-021 | Path C, C.3: new parts only when a mockup needs them | must | approved | script | `STATUS.md`<br>`docs/04-procedure.md` | — | — | `eafc557` `e69427a` `778670e` | — |
-| MET-022 | Path C, C.4: logic, texts, tests and gate G3 | must | approved | test | `docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | — | #1, #4 |
+| MET-022 | Path C, C.4: logic, texts, tests and gate G3 | must | approved | test | `docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | `c07ab78` | #1, #4 |
 | MET-023 | Path C, C.5: compositions, showcase and gate G4 | must | approved | test | `STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | `66d7920` | #4 |
 | MET-024 | Path C, C.6: HA test on the wall tablet and gate G5 | must | approved | device-test | `docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | `66d7920` `c9d1187` | #1, #4 |
 | MET-025 | Path C, C.7: closing and pull request | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
@@ -64,7 +64,7 @@ Requirement → documents that state it → code that implements it → tests th
 | MET-043 | Trace script and generated traceability matrix | must | verified | script | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/06-traceability.md` | `.github/workflows/check.yml`<br>`scripts/trace.mjs` | — | `805b5e3` `9d1d80a` `42b6450` `2b529ba` `0e7e02a` `cebf35c` `778670e` | #5 |
 | MET-044 | GitHub Action on pull requests | must | implemented | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/05-github.md` | `.github/workflows/check.yml` | — | `5181768` | #5 |
 | MET-045 | C.1 defines the card's requirements, G1 approves them by ID | must | approved | inspection | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | — | — | `41efaab` `ad18a40` `cebf35c` | #5 |
-| MET-046 | C.4 and C.5 tests name requirement IDs | must | approved | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #5 |
+| MET-046 | C.4 and C.5 tests name requirement IDs | must | approved | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `c07ab78` | #5 |
 | MET-047 | C.7 pull request lists every ID touched with evidence | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | `scripts/trace.mjs` | — | `1cbbbcb` `f9cb218` `0e7e02a` | #5 |
 | MET-048 | Method changes edit requirements the same way | must | approved | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `e029bb8` `fd67f9d` `eb83b0f` `a86380e` | #5 |
 | MET-049 | STATUS.md lists only the relevant registry files | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #5 |
@@ -221,7 +221,7 @@ Requirement → documents that state it → code that implements it → tests th
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | CTL-001 | View-model is made of vocabulary controls | must | approved | test | `CLAUDE.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | `src/cards/dev-test/logic.ts`<br>`src/cards/entity-tile/logic.ts`<br>`src/cards/light/logic.ts` | `src/cards/dev-test/logic.test.ts` | — | — |
-| CTL-002 | Controls expose all vocabulary fields | must | approved | test | `CLAUDE.md` | `styles/neumorphic/parts/range.ts` | `test/styles/neumorphic-parts.test.ts` | — | — |
+| CTL-002 | Controls expose all vocabulary fields | must | approved | test | `CLAUDE.md` | `styles/neumorphic/parts/range.ts` | `test/styles/neumorphic-parts.test.ts` | `c07ab78` | — |
 | CTL-003 | Style declares parts and the control-to-part map | must | implemented | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/02-styles.md` | `scripts/build-tokens.mjs`<br>`styles/neumorphic/cards/entity-tile.ts`<br>`styles/neumorphic/controls.json`<br>`styles/neumorphic/index.ts`<br>`styles/neumorphic/parts/confirm-hold.ts`<br>`styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/index.ts`<br>`styles/neumorphic/parts/keypad.ts`<br>`styles/neumorphic/parts/slider.ts` | — | `3a53a44` `571ce6a` | — |
 | CTL-004 | Completeness of the map | must | implemented | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/02-styles.md` | `scripts/build-tokens.mjs`<br>`styles/neumorphic/controls.json`<br>`styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/slider.ts` | — | `3a53a44` | — |
 | CTL-005 | The map is a default; exceptions are in the spec | must | approved | inspection | `CLAUDE.md`<br>`docs/02-styles.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`docs/specs/light.md` | `styles/neumorphic/cards/entity-tile.ts` | — | — | — |
@@ -319,19 +319,19 @@ Requirement → documents that state it → code that implements it → tests th
 
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| CRD-LIGHT-001 | Supported domain | must | approved | test | `docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` | — |
-| CRD-LIGHT-002 | State reading and commands | must | approved | test | `docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` | — |
-| CRD-LIGHT-003 | Capability detection | must | approved | test | `docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` | — |
-| CRD-LIGHT-004 | View-model | must | approved | test | `docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` | — |
-| CRD-LIGHT-005 | States and timeout | must | approved | test | `docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` | — |
-| CRD-LIGHT-006 | Brightness | must | approved | test | `docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` | — |
-| CRD-LIGHT-007 | Colour presets | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` `61b0e73` `e69427a` | — |
-| CRD-LIGHT-008 | Inactive controls | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` `61b0e73` | — |
-| CRD-LIGHT-009 | Default gestures | must | approved | test | `docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` | — |
+| CRD-LIGHT-001 | Supported domain | must | approved | test | `docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` `c07ab78` | — |
+| CRD-LIGHT-002 | State reading and commands | must | approved | test | `docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` `c07ab78` | — |
+| CRD-LIGHT-003 | Capability detection | must | approved | test | `docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` `c07ab78` | — |
+| CRD-LIGHT-004 | View-model | must | approved | test | `docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` `c07ab78` | — |
+| CRD-LIGHT-005 | States and timeout | must | approved | test | `docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` `c07ab78` | — |
+| CRD-LIGHT-006 | Brightness | must | approved | test | `docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` `c07ab78` | — |
+| CRD-LIGHT-007 | Colour presets | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` `61b0e73` `e69427a` `c07ab78` | — |
+| CRD-LIGHT-008 | Inactive controls | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` `61b0e73` `c07ab78` | — |
+| CRD-LIGHT-009 | Default gestures | must | approved | test | `docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` `c07ab78` | — |
 | CRD-LIGHT-010 | Backdrop | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | — | — | `ad18a40` `61b0e73` | — |
 | CRD-LIGHT-011 | Frame none | must | approved | test | `STATUS.md`<br>`docs/specs/light.md` | — | — | `ad18a40` `61b0e73` | — |
 | CRD-LIGHT-012 | Sizes and targets | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
-| CRD-LIGHT-013 | Watched entities | must | approved | test | `docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` | — |
-| CRD-LIGHT-014 | Name and icon | should | approved | test | `docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` | — |
+| CRD-LIGHT-013 | Watched entities | must | approved | test | `docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` `c07ab78` | — |
+| CRD-LIGHT-014 | Name and icon | should | approved | test | `docs/specs/light.md` | `src/cards/light/logic.ts` | `src/cards/light/logic.test.ts` | `ad18a40` `c07ab78` | — |
 | CRD-LIGHT-015 | Accessibility | must | approved | test | `docs/specs/light.md` | — | — | `ad18a40` | — |
 
