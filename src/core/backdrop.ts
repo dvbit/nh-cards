@@ -84,7 +84,7 @@ export interface BackdropLoaderOptions {
 
 /**
  * Loads a backdrop lazily and refreshes an entity snapshot at the configured interval.
- * The only timer in NH (PERF-002). It runs only while the backdrop is visible (view active, page visible, screen awake),
+ * The only repeating timer in NH (PERF-002). It runs only while the backdrop is visible (view active, page visible, screen awake),
  * one request at a time, and keeps the previous frame until the new one is decoded (PERF-016).
  */
 export class BackdropLoader {
