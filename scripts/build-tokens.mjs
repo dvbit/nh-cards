@@ -3,13 +3,14 @@
 //   - tokens.json against tokens/contract.json (the skin)          → writes styles/<style>/tokens.css and theme.yaml (HA theme)
 //   - controls.json against controls/vocabulary.json (completeness: every kind/case mapped to a declared part)
 //   - parts.css handles frame: none (a [data-frame="none"] rule)
-//   - catalog.json (styles of each card exist; a card with logic has a composition in each of its styles)
+//   - catalog.json (styles of each card exist; a card registered in src/cards/index.ts has a composition in each of its styles)
 //   - i18n/<lang>.json (en, it, es, de, fr complete)
 // Usage: node scripts/build-tokens.mjs [--tokens-only] [style ...]   (no styles = all; folders starting with "_" are skipped)
 //   --tokens-only: validate and write tokens.css + theme.yaml only, for a style still being set up (Path B.2, before controls.json and parts.css exist)
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { registeredCards } from "./registered-cards.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const contract = JSON.parse(readFileSync(join(root, "tokens/contract.json"), "utf8"));
@@ -176,20 +177,22 @@ for (const style of styles) {
   console.log(`✓ ${style}: tokens.css + theme.yaml written${tokensOnly ? " (tokens only: controls.json and parts.css not checked)" : `, controls complete${hasParts ? "" : "  (warning: parts.css missing)"}`}`);
 }
 // @req STY-017, STY-019, ARC-019
-// catalog.json: every listed style exists; every card whose logic exists has a composition in each of its styles.
+// catalog.json: every listed style exists; every registered card (src/cards/index.ts) has a composition in each of its styles.
 const allStyles = readdirSync(stylesDir).filter((d) => !d.startsWith("_") && statSync(join(stylesDir, d)).isDirectory());
 const catalogFile = join(root, "catalog.json");
 if (!allStyles.length) console.log("• no active styles yet (styles/ holds only _template): style checks skipped");
 if (existsSync(catalogFile)) {
   const catalog = JSON.parse(readFileSync(catalogFile, "utf8"));
   const errors = [];
+  const indexFile = join(root, "src", "cards", "index.ts");
+  const registered = existsSync(indexFile) ? registeredCards(readFileSync(indexFile, "utf8")) : [];
   for (const [id, card] of Object.entries(catalog.cards ?? {})) {
     const cardStyles = card.styles === "*" ? allStyles : card.styles;
     if (card.styles !== "*" && (!Array.isArray(cardStyles) || !cardStyles.length)) { errors.push(`${id}: "styles" must be "*" or a non-empty list`); continue; }
     for (const st of cardStyles) if (!allStyles.includes(st)) errors.push(`${id}: style "${st}" does not exist in styles/`);
-    if (existsSync(join(root, "src", "cards", id))) {
+    if (registered.includes(id)) {
       for (const st of cardStyles) {
-        if (!existsSync(join(stylesDir, st, "cards", `${id}.ts`))) errors.push(`${id}: logic exists but styles/${st}/cards/${id}.ts is missing`);
+        if (!existsSync(join(stylesDir, st, "cards", `${id}.ts`))) errors.push(`${id}: registered in src/cards/index.ts but styles/${st}/cards/${id}.ts is missing`);
       }
     }
   }
