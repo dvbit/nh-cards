@@ -249,9 +249,10 @@ requirements:
     history: []
   - id: STY-019
     title: A composition for every style of a card that has logic
-    statement: When src/cards/<card>/ exists, every style of the card shall have
+    statement: When a card is registered in src/cards/index.ts, every style of the card shall have
       styles/<style>/cards/<card>.ts, and build-tokens shall fail when one is missing.
-    rationale: No silent gaps between logic and styles.
+    rationale: No silent gaps between logic and styles; a card whose logic is written but not yet
+      registered (step C.4) is not exposed to users, so it needs no composition until C.5 registers it.
     source: CLAUDE.md §10; scripts/build-tokens.mjs
     priority: must
     verification: script
@@ -259,7 +260,10 @@ requirements:
     introduced_in:
       pr: 1
       commit: 2cfc3fa
-    history: []
+    history:
+      - pr: null
+        commit: null
+        change: the check applies to registered cards, not to every src/cards/<card>/ directory, so C.4 (logic, unregistered) and C.5 (composition, registration) can be separate green steps; by the owner on 2026-12-07
   - id: STY-020
     title: An exclusive card speaks only its style's language
     statement: An exclusive card shall use only its style's tokens, parts and control map, and a new
