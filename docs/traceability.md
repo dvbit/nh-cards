@@ -38,8 +38,8 @@ Requirement → documents that state it → code that implements it → tests th
 | MET-017 | Path B, B.6 and B.7: Design System alignment, style PR, closed cards | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | `6c05e68` | — |
 | MET-018 | Path C applies to every card and panel element in checklist order | must | approved | inspection | `docs/04-procedure.md` | — | — | — | #1 |
 | MET-019 | Path C, C.1: spec and gate G1 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | `41efaab` `8b0a5ef` | #1, #4 |
-| MET-020 | Path C, C.2: mockups and gate G2 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | `8b0a5ef` | #4 |
-| MET-021 | Path C, C.3: new parts only when a mockup needs them | must | approved | script | `STATUS.md`<br>`docs/04-procedure.md` | — | — | — | — |
+| MET-020 | Path C, C.2: mockups and gate G2 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | `8b0a5ef` `eafc557` | #4 |
+| MET-021 | Path C, C.3: new parts only when a mockup needs them | must | approved | script | `STATUS.md`<br>`docs/04-procedure.md` | — | — | `eafc557` | — |
 | MET-022 | Path C, C.4: logic, texts, tests and gate G3 | must | approved | test | `STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | — | #1, #4 |
 | MET-023 | Path C, C.5: compositions, showcase and gate G4 | must | approved | test | `docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | — | #4 |
 | MET-024 | Path C, C.6: HA test on the wall tablet and gate G5 | must | approved | device-test | `docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | — | #1, #4 |
@@ -66,7 +66,7 @@ Requirement → documents that state it → code that implements it → tests th
 | MET-045 | C.1 defines the card's requirements, G1 approves them by ID | must | approved | inspection | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | `41efaab` | #5 |
 | MET-046 | C.4 and C.5 tests name requirement IDs | must | approved | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #5 |
 | MET-047 | C.7 pull request lists every ID touched with evidence | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | `scripts/trace.mjs` | — | — | #5 |
-| MET-048 | Method changes edit requirements the same way | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | — | — | — | #5 |
+| MET-048 | Method changes edit requirements the same way | must | approved | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #5 |
 | MET-049 | STATUS.md lists only the relevant registry files | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #5 |
 | MET-050 | Requirement lifecycle | must | implemented | script | `docs/06-traceability.md` | `scripts/trace.mjs` | — | — | #5 |
 
@@ -276,8 +276,8 @@ Requirement → documents that state it → code that implements it → tests th
 
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| PERF-001 | No polling; subscriptions with unsubscribe | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md` | `src/core/hass-subscriptions.ts` | `test/core/subscriptions.test.ts` | `a0db42b` | #4 |
-| PERF-002 | The only timer is the backdrop refresh | must | approved | test | `CLAUDE.md` | `src/core/backdrop.ts` | — | — | #4 |
+| PERF-001 | No polling; subscriptions with unsubscribe | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/01-architecture.md` | `src/core/hass-subscriptions.ts` | `test/core/subscriptions.test.ts` | `a0db42b` | #4 |
+| PERF-002 | Timers - the backdrop refresh and one-shot command timeouts | must | approved | test | `CLAUDE.md`<br>`STATUS.md` | `src/core/backdrop.ts` | — | — | #4 |
 | PERF-003 | Measured in both hosts on the wall tablet | must | approved | benchmark | `CLAUDE.md` | — | — | — | #1 |
 | PERF-004 | Tap feedback under 100 ms | must | approved | device-test | `CLAUDE.md` | `styles/neumorphic/parts/confirm-hold.ts`<br>`styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/slider.ts` | `test/styles/neumorphic-parts.test.ts` | — | #1 |
 | PERF-005 | Drag at 60 fps with local value | must | approved | device-test | `CLAUDE.md`<br>`STATUS.md` | `styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/range.ts`<br>`styles/neumorphic/parts/slider.ts` | `test/styles/neumorphic-parts.test.ts` | `571ce6a` | #1 |
@@ -291,7 +291,7 @@ Requirement → documents that state it → code that implements it → tests th
 | PERF-013 | Images resized to the slot | must | approved | device-test | `CLAUDE.md`<br>`docs/benchmarks.md` | `src/core/backdrop.ts` | `test/core/backdrop.test.ts` | — | #4 |
 | PERF-014 | Images lazy-loaded and released | must | approved | test | `CLAUDE.md` | `src/core/backdrop.ts` | `test/core/backdrop.test.ts` | — | #4 |
 | PERF-015 | No blur on or over images | must | approved | device-test | `CLAUDE.md`<br>`docs/02-styles.md`<br>`docs/04-procedure.md` | — | — | — | #4 |
-| PERF-016 | Camera refresh only at the configured interval | must | approved | test | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/benchmarks.md` | `src/core/backdrop.ts` | `test/core/backdrop.test.ts` | — | #4 |
+| PERF-016 | Camera refresh only at the configured interval | must | approved | test | `CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md`<br>`docs/benchmarks.md` | `src/core/backdrop.ts` | `test/core/backdrop.test.ts` | — | #4 |
 | PERF-017 | Image timing proven with fake timers | must | approved | test | `CLAUDE.md` | — | `test/core/backdrop.test.ts` | — | #4 |
 | PERF-018 | Benchmark method | should | approved | benchmark | `docs/benchmarks.md` | — | — | — | #1, #4 |
 | PERF-019 | Image budgets are starting values | should | approved | benchmark | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/01-architecture.md`<br>`docs/04-procedure.md`<br>`docs/benchmarks.md` | — | — | `548129f` | #4 |
@@ -303,14 +303,14 @@ Requirement → documents that state it → code that implements it → tests th
 | CRD-ENTITYTILE-001 | Supported domains | must | approved | test | `docs/specs/entity-tile.md` | — | — | `41efaab` | — |
 | CRD-ENTITYTILE-002 | State reading and commands | must | approved | test | `docs/specs/entity-tile.md` | — | — | `41efaab` | — |
 | CRD-ENTITYTILE-003 | View-model | must | approved | test | `docs/specs/entity-tile.md` | — | — | `41efaab` | — |
-| CRD-ENTITYTILE-004 | States | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | — | — | `41efaab` `8b0a5ef` | — |
+| CRD-ENTITYTILE-004 | States | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | — | — | `41efaab` `8b0a5ef` `eafc557` | — |
 | CRD-ENTITYTILE-005 | Lock transitional states | must | approved | test | `docs/specs/entity-tile.md` | — | — | `41efaab` | — |
-| CRD-ENTITYTILE-006 | Lock confirmation | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | — | — | `41efaab` `8b0a5ef` | — |
+| CRD-ENTITYTILE-006 | Lock confirmation | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | — | — | `41efaab` `8b0a5ef` `eafc557` | — |
 | CRD-ENTITYTILE-007 | Lock code never kept | must | approved | test | `docs/specs/entity-tile.md` | — | — | `41efaab` | — |
 | CRD-ENTITYTILE-008 | Default gestures | must | approved | test | `docs/specs/entity-tile.md` | — | — | `41efaab` | — |
 | CRD-ENTITYTILE-009 | Backdrop | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | — | — | `41efaab` `8b0a5ef` | — |
 | CRD-ENTITYTILE-010 | Frame none | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | — | — | `41efaab` `8b0a5ef` | — |
-| CRD-ENTITYTILE-011 | Sizes and targets | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | — | — | `41efaab` | — |
+| CRD-ENTITYTILE-011 | Sizes and targets | must | approved | test | `STATUS.md`<br>`docs/specs/entity-tile.md` | — | — | `41efaab` `eafc557` | — |
 | CRD-ENTITYTILE-012 | Watched entities | must | approved | test | `docs/specs/entity-tile.md` | — | — | `41efaab` | — |
 | CRD-ENTITYTILE-013 | Name and icon | should | approved | test | `docs/specs/entity-tile.md` | — | — | `41efaab` | — |
 | CRD-ENTITYTILE-014 | Accessibility | must | approved | test | `docs/specs/entity-tile.md` | — | — | `41efaab` | — |
