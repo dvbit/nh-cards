@@ -8,12 +8,12 @@ Requirement → documents that state it → code that implements it → tests th
 
 | Status | Requirements |
 |---|---|
-| proposed | 0 |
+| proposed | 14 |
 | approved | 181 |
 | implemented | 26 |
 | verified | 9 |
 | retired | 0 |
-| **total** | **216** |
+| **total** | **230** |
 
 ## MET
 
@@ -25,7 +25,7 @@ Requirement → documents that state it → code that implements it → tests th
 | MET-004 | The rules bind every change | must | approved | inspection | `CLAUDE.md` | — | — | — | — |
 | MET-005 | Format of every proposal | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
 | MET-006 | Structure of STATUS.md | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | — | #2 |
-| MET-007 | Every element has a spec from the template | must | approved | inspection | `CLAUDE.md`<br>`docs/specs/_template.md` | — | — | — | #1, #4 |
+| MET-007 | Every element has a spec from the template | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | — | #1, #4 |
 | MET-008 | Definition of Done of a card | must | approved | inspection | `CLAUDE.md` | — | — | — | #1, #4, #5 |
 | MET-009 | Reading list for the next step is written at every step close | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | `82c79c4` | #2 |
 | MET-010 | Path A, A.1: styles and Design Systems | must | approved | inspection | `README.md`<br>`STATUS.md`<br>`docs/04-procedure.md` | — | — | `f29d7f5` `82c79c4` `e6741e3` | #3, #4 |
@@ -34,15 +34,15 @@ Requirement → documents that state it → code that implements it → tests th
 | MET-013 | Path A, A.4 and A.5: setup PR and start of Path B | must | approved | inspection | `docs/04-procedure.md` | — | — | `61164f1` | — |
 | MET-014 | Path B, B.1: language of the style and gate G-B1 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | `e6741e3` | — |
 | MET-015 | Path B, B.2 and B.3: tokens, parts, map and gate G-B2 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | `db641b0` | #4 |
-| MET-016 | Path B, B.4 and B.5: parts, theme and gate G-B3 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | `56a6461` | #1, #4 |
-| MET-017 | Path B, B.6 and B.7: Design System alignment, style PR, closed cards | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | — | — |
+| MET-016 | Path B, B.4 and B.5: parts, theme and gate G-B3 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | `56a6461` `6c05e68` | #1, #4 |
+| MET-017 | Path B, B.6 and B.7: Design System alignment, style PR, closed cards | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md` | — | — | `6c05e68` | — |
 | MET-018 | Path C applies to every card and panel element in checklist order | must | approved | inspection | `docs/04-procedure.md` | — | — | — | #1 |
-| MET-019 | Path C, C.1: spec and gate G1 | must | approved | inspection | `docs/04-procedure.md`<br>`docs/specs/_template.md` | — | — | — | #1, #4 |
-| MET-020 | Path C, C.2: mockups and gate G2 | must | approved | inspection | `docs/04-procedure.md`<br>`docs/specs/_template.md` | — | — | — | #4 |
+| MET-019 | Path C, C.1: spec and gate G1 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | — | #1, #4 |
+| MET-020 | Path C, C.2: mockups and gate G2 | must | approved | inspection | `STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | — | #4 |
 | MET-021 | Path C, C.3: new parts only when a mockup needs them | must | approved | script | `docs/04-procedure.md` | — | — | — | — |
-| MET-022 | Path C, C.4: logic, texts, tests and gate G3 | must | approved | test | `docs/04-procedure.md`<br>`docs/specs/_template.md` | — | — | — | #1, #4 |
-| MET-023 | Path C, C.5: compositions, showcase and gate G4 | must | approved | test | `docs/04-procedure.md`<br>`docs/specs/_template.md` | — | — | — | #4 |
-| MET-024 | Path C, C.6: HA test on the wall tablet and gate G5 | must | approved | device-test | `docs/04-procedure.md`<br>`docs/specs/_template.md` | — | — | — | #1, #4 |
+| MET-022 | Path C, C.4: logic, texts, tests and gate G3 | must | approved | test | `docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | — | #1, #4 |
+| MET-023 | Path C, C.5: compositions, showcase and gate G4 | must | approved | test | `docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | — | #4 |
+| MET-024 | Path C, C.6: HA test on the wall tablet and gate G5 | must | approved | device-test | `docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | — | #1, #4 |
 | MET-025 | Path C, C.7: closing and pull request | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
 | MET-026 | Path C, C.8: next card and second benchmark | must | approved | inspection | `docs/04-procedure.md` | — | — | — | #1 |
 | MET-027 | A "no" at a gate sends the work back | must | approved | inspection | `docs/04-procedure.md` | — | — | — | — |
@@ -60,10 +60,10 @@ Requirement → documents that state it → code that implements it → tests th
 | MET-039 | Inline tags on every rule in CLAUDE.md and docs/ | must | implemented | script | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/06-traceability.md` | `scripts/trace.mjs` | — | — | #5 |
 | MET-040 | Requirement tags in code and tests | must | implemented | script | `CLAUDE.md`<br>`docs/06-traceability.md` | `scripts/trace.mjs` | — | — | #5 |
 | MET-041 | Commit trailer Refs | must | verified | script | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/05-github.md` | `scripts/trace.mjs` | — | — | #5 |
-| MET-042 | Pull request template with a Requirements table | must | implemented | script | `CLAUDE.md`<br>`docs/05-github.md` | `.github/workflows/check.yml`<br>`scripts/trace.mjs` | — | — | #5 |
+| MET-042 | Pull request template with a Requirements table | must | implemented | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/05-github.md` | `.github/workflows/check.yml`<br>`scripts/trace.mjs` | — | — | #5 |
 | MET-043 | Trace script and generated traceability matrix | must | verified | script | `CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/06-traceability.md` | `.github/workflows/check.yml`<br>`scripts/trace.mjs` | — | — | #5 |
-| MET-044 | GitHub Action on pull requests | must | implemented | script | `CLAUDE.md`<br>`docs/05-github.md` | `.github/workflows/check.yml` | — | — | #5 |
-| MET-045 | C.1 defines the card's requirements, G1 approves them by ID | must | approved | inspection | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md` | — | — | — | #5 |
+| MET-044 | GitHub Action on pull requests | must | implemented | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/05-github.md` | `.github/workflows/check.yml` | — | `5181768` | #5 |
+| MET-045 | C.1 defines the card's requirements, G1 approves them by ID | must | approved | inspection | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | — | #5 |
 | MET-046 | C.4 and C.5 tests name requirement IDs | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | — | — | — | #5 |
 | MET-047 | C.7 pull request lists every ID touched with evidence | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | `scripts/trace.mjs` | — | — | #5 |
 | MET-048 | Method changes edit requirements the same way | must | approved | script | `CLAUDE.md`<br>`docs/04-procedure.md` | — | — | — | #5 |
@@ -97,8 +97,8 @@ Requirement → documents that state it → code that implements it → tests th
 | DOC-001 | Code, identifiers, commits and documentation in English | must | approved | inspection | `CLAUDE.md` | — | — | — | #1 |
 | DOC-002 | Every change updates CHECKLIST.md and STATUS.md | must | approved | inspection | `CLAUDE.md` | — | — | `f29d7f5` `82c79c4` | — |
 | DOC-003 | Screenshots only from the script | must | implemented | inspection | `CLAUDE.md`<br>`docs/03-workflow.md`<br>`docs/05-github.md` | `scripts/screenshots.mjs` | — | — | — |
-| DOC-004 | Screenshot script contract | must | implemented | script | `docs/05-github.md` | `scripts/screenshots.mjs` | — | — | #3 |
-| DOC-005 | Showcase of every closed card | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/05-github.md` | — | — | — | — |
+| DOC-004 | Screenshot script contract | must | implemented | script | `docs/05-github.md` | `scripts/screenshots.mjs` | — | `5181768` | #3 |
+| DOC-005 | Showcase of every closed card | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/05-github.md` | — | — | `6c05e68` | — |
 | DOC-006 | Example and comparison dashboard of every closed card | must | approved | inspection | `CLAUDE.md`<br>`docs/05-github.md`<br>`examples/README.md` | — | — | — | — |
 | DOC-007 | Excluded styles shown as —, exclusive cards named in the comparison | must | approved | inspection | `CLAUDE.md`<br>`docs/05-github.md` | — | — | — | #1 |
 | DOC-008 | Style showcase README | should | approved | inspection | `docs/05-github.md` | — | — | — | — |
@@ -172,27 +172,27 @@ Requirement → documents that state it → code that implements it → tests th
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | STY-001 | Token contract completeness | must | implemented | script | `CLAUDE.md`<br>`STATUS.md` | `scripts/build-tokens.mjs`<br>`tokens/contract.json` | `test/tokens.test.ts` | `db641b0` | — |
-| STY-002 | Semantic token names | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`styles/neumorphic/SOURCE.md` | — | — | — | — |
+| STY-002 | Semantic token names | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`styles/neumorphic/SOURCE.md` | — | — | `6c05e68` | — |
 | STY-003 | New token only with a value in every style | must | approved | inspection | `CLAUDE.md` | — | — | — | — |
 | STY-004 | Home Assistant theme generated from tokens | must | implemented | script | `CLAUDE.md`<br>`docs/02-styles.md` | `scripts/build-tokens.mjs`<br>`tokens/ha-theme-map.json` | — | — | #1 |
 | STY-005 | Active style resolution order | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md` | `src/core/style.ts` | `test/core/card-element.test.ts`<br>`test/core/style.test.ts` | — | #1 |
 | STY-006 | Scrim and backdrop-treatment are skin tokens | must | implemented | script | `CLAUDE.md`<br>`docs/02-styles.md`<br>`docs/03-workflow.md` | `scripts/build-tokens.mjs`<br>`tokens/contract.json` | — | — | #4 |
 | STY-007 | size.tile-border, 0 allowed, becomes ha-card-border-width | must | implemented | script | `CLAUDE.md`<br>`docs/02-styles.md`<br>`docs/03-workflow.md` | `scripts/build-tokens.mjs`<br>`tokens/contract.json` | — | — | #4 |
-| STY-008 | Each style has its own Design System and mockup canvas | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/03-workflow.md` | — | — | — | — |
-| STY-009 | A mockup is the composition | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/03-workflow.md` | — | — | — | — |
+| STY-008 | Each style has its own Design System and mockup canvas | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/03-workflow.md` | — | — | `6c05e68` | — |
+| STY-009 | A mockup is the composition | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/03-workflow.md` | — | — | `6c05e68` | — |
 | STY-010 | Mockups before code, for every style, state, size and mode | must | approved | inspection | `CLAUDE.md`<br>`docs/02-styles.md`<br>`docs/03-workflow.md` | — | — | — | #1, #4 |
 | STY-011 | Missing parts go into the style, not into the mockup | must | approved | inspection | `CLAUDE.md` | — | — | — | — |
 | STY-012 | No literal skin values in src/ and compositions | must | approved | script | `CLAUDE.md` | — | `test/rules.test.ts`<br>`test/styles/neumorphic-parts.test.ts` | — | — |
 | STY-013 | frame: default \| none on every card and style | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md` | `styles/neumorphic/parts.css` | `test/core/card-element.test.ts` | — | #4 |
 | STY-014 | parts.css handles frame: none | must | implemented | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md` | `scripts/build-tokens.mjs`<br>`styles/neumorphic/parts.css` | `test/styles/neumorphic-parts.test.ts` | `571ce6a` | #4 |
-| STY-015 | frame: none keeps state, tap feedback and focus | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md`<br>`docs/specs/_template.md` | `styles/neumorphic/parts.css` | — | — | #4 |
+| STY-015 | frame: none keeps state, tap feedback and focus | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | `styles/neumorphic/parts.css` | — | — | #4 |
 | STY-016 | Visual test per composition and style | must | approved | test | `CLAUDE.md` | — | — | — | — |
-| STY-017 | catalog.json: styles of each card | must | implemented | script | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/specs/_template.md` | `catalog.json`<br>`custom_components/nh/www/nh.js`<br>`scripts/build-tokens.mjs` | — | — | #1 |
+| STY-017 | catalog.json: styles of each card | must | implemented | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/01-architecture.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | `catalog.json`<br>`custom_components/nh/www/nh.js`<br>`scripts/build-tokens.mjs` | — | — | #1 |
 | STY-018 | Exclusive card keeps shared logic | must | approved | inspection | `CLAUDE.md` | — | — | — | #1 |
 | STY-019 | A composition for every style of a card that has logic | must | implemented | script | `CLAUDE.md` | `scripts/build-tokens.mjs` | — | — | #1 |
 | STY-020 | An exclusive card speaks only its style's language | must | approved | inspection | `CLAUDE.md`<br>`docs/specs/_template.md` | — | — | — | #1 |
 | STY-021 | Images are content, not skin | must | approved | inspection | `CLAUDE.md`<br>`README.md`<br>`docs/02-styles.md`<br>`docs/04-procedure.md` | — | — | — | #4 |
-| STY-022 | background is a common field, identical in every style | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/specs/_template.md` | — | — | — | #4 |
+| STY-022 | background is a common field, identical in every style | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | — | #4 |
 | STY-023 | Content never depends on the image | must | approved | test | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md` | `src/core/backdrop.ts` | `test/core/backdrop.test.ts` | — | #4 |
 | STY-024 | Style folder structure | must | implemented | script | `docs/02-styles.md` | `scripts/build-tokens.mjs` | — | — | #1 |
 | STY-025 | Token contract content | must | implemented | inspection | `STATUS.md`<br>`docs/02-styles.md` | `tokens/contract.json` | — | `db641b0` | #4 |
@@ -203,7 +203,7 @@ Requirement → documents that state it → code that implements it → tests th
 | STY-030 | New style procedure | must | approved | inspection | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/02-styles.md` | — | — | — | #3, #4 |
 | STY-031 | A style provides treatment, scrim and a backdrop part | must | implemented | script | `STATUS.md`<br>`docs/02-styles.md` | `controls/vocabulary.json`<br>`scripts/build-tokens.mjs`<br>`styles/neumorphic/controls.json`<br>`styles/neumorphic/parts.css`<br>`tokens/contract.json` | — | `3a53a44` | #4 |
 | STY-032 | Backdrop treatments | must | approved | inspection | `docs/02-styles.md` | — | — | — | #4 |
-| STY-033 | Treatment exceptions are written in the spec | must | approved | inspection | `docs/02-styles.md`<br>`docs/specs/_template.md` | — | — | — | #4 |
+| STY-033 | Treatment exceptions are written in the spec | must | approved | inspection | `docs/02-styles.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | — | #4 |
 | STY-034 | focus decides the crop | must | approved | test | `docs/02-styles.md` | — | — | — | #4 |
 | STY-035 | Backdrop part draws nothing while loading or missing | must | approved | test | `docs/02-styles.md` | — | — | — | #4 |
 | STY-036 | Mockup to composition pipeline | must | approved | inspection | `docs/03-workflow.md` | — | — | — | — |
@@ -220,13 +220,13 @@ Requirement → documents that state it → code that implements it → tests th
 
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| CTL-001 | View-model is made of vocabulary controls | must | approved | test | `CLAUDE.md`<br>`docs/specs/_template.md` | `src/cards/dev-test/logic.ts` | `src/cards/dev-test/logic.test.ts` | — | — |
+| CTL-001 | View-model is made of vocabulary controls | must | approved | test | `CLAUDE.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | `src/cards/dev-test/logic.ts` | `src/cards/dev-test/logic.test.ts` | — | — |
 | CTL-002 | Controls expose all vocabulary fields | must | approved | test | `CLAUDE.md` | `styles/neumorphic/parts/range.ts` | `test/styles/neumorphic-parts.test.ts` | — | — |
 | CTL-003 | Style declares parts and the control-to-part map | must | implemented | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/02-styles.md` | `scripts/build-tokens.mjs`<br>`styles/neumorphic/controls.json`<br>`styles/neumorphic/index.ts`<br>`styles/neumorphic/parts/confirm-hold.ts`<br>`styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/index.ts`<br>`styles/neumorphic/parts/keypad.ts`<br>`styles/neumorphic/parts/slider.ts` | — | `3a53a44` `571ce6a` | — |
 | CTL-004 | Completeness of the map | must | implemented | script | `CLAUDE.md`<br>`STATUS.md`<br>`docs/02-styles.md` | `scripts/build-tokens.mjs`<br>`styles/neumorphic/controls.json`<br>`styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/slider.ts` | — | `3a53a44` | — |
-| CTL-005 | The map is a default; exceptions are in the spec | must | approved | inspection | `CLAUDE.md`<br>`docs/02-styles.md`<br>`docs/specs/_template.md` | — | — | — | — |
+| CTL-005 | The map is a default; exceptions are in the spec | must | approved | inspection | `CLAUDE.md`<br>`docs/02-styles.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | — | — | — | — |
 | CTL-006 | A new control comes with its mapping in every style | must | implemented | script | `CLAUDE.md`<br>`docs/03-workflow.md`<br>`docs/04-procedure.md` | `scripts/build-tokens.mjs` | — | — | — |
-| CTL-007 | A new part goes in controls.json, parts.css and the Design System together | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/03-workflow.md` | — | `test/styles/neumorphic-parts.test.ts` | — | — |
+| CTL-007 | A new part goes in controls.json, parts.css and the Design System together | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md`<br>`docs/03-workflow.md` | — | `test/styles/neumorphic-parts.test.ts` | `6c05e68` | — |
 | CTL-008 | Cases a part cannot handle are covered by another case | must | approved | inspection | `docs/02-styles.md` | — | — | — | — |
 | CTL-009 | Vocabulary of controls | must | implemented | inspection | `docs/01-architecture.md` | `controls/vocabulary.json`<br>`src/controls/index.ts` | `test/controls.test.ts` | — | #4 |
 | CTL-010 | Case rules of level and mode-select | must | approved | test | `docs/01-architecture.md` | `src/controls/index.ts` | `test/controls.test.ts` | — | — |
@@ -240,7 +240,7 @@ Requirement → documents that state it → code that implements it → tests th
 | ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | SEC-001 | Actions go through hass-action | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md` | `src/core/actions.ts` | `test/core/actions.test.ts`<br>`test/core/card-element.test.ts` | `a0db42b` | — |
-| SEC-002 | ConfirmGate for sensitive actions | must | approved | test | `CLAUDE.md`<br>`STATUS.md`<br>`docs/01-architecture.md` | `src/core/actions.ts`<br>`styles/neumorphic/parts/confirm-hold.ts`<br>`styles/neumorphic/parts/keypad.ts` | `test/core/actions.test.ts`<br>`test/styles/neumorphic-parts.test.ts` | `a0db42b` `3a53a44` `571ce6a` | — |
+| SEC-002 | ConfirmGate for sensitive actions | must | approved | test | `CLAUDE.md`<br>`STATUS.md`<br>`docs/01-architecture.md`<br>`docs/specs/entity-tile.md` | `src/core/actions.ts`<br>`styles/neumorphic/parts/confirm-hold.ts`<br>`styles/neumorphic/parts/keypad.ts` | `test/core/actions.test.ts`<br>`test/styles/neumorphic-parts.test.ts` | `a0db42b` `3a53a44` `571ce6a` | — |
 | SEC-003 | No PIN in plain text | must | approved | inspection | `CLAUDE.md`<br>`STATUS.md` | `src/core/actions.ts`<br>`styles/neumorphic/parts/keypad.ts` | `test/core/actions.test.ts`<br>`test/styles/neumorphic-parts.test.ts` | `571ce6a` | — |
 | SEC-004 | Sensitive actions for non-admins go through scripts | must | approved | device-test | `CLAUDE.md` | — | — | — | — |
 | SEC-005 | Panel permissions are Home Assistant's | must | approved | device-test | `CLAUDE.md` | `hosts/panel/nh-panel.ts` | `test/hosts.test.ts` | — | #1 |
@@ -252,10 +252,10 @@ Requirement → documents that state it → code that implements it → tests th
 | A11Y-001 | Contrast | must | approved | test | `CLAUDE.md`<br>`STATUS.md`<br>`styles/neumorphic/SOURCE.md` | — | `test/styles/neumorphic-parts.test.ts` | `56a6461` | — |
 | A11Y-002 | Touch targets of at least 44px | must | approved | test | `CLAUDE.md`<br>`STATUS.md`<br>`docs/02-styles.md` | `styles/neumorphic/parts.css`<br>`styles/neumorphic/parts/confirm-hold.ts`<br>`styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/keypad.ts`<br>`styles/neumorphic/parts/slider.ts` | `test/styles/neumorphic-parts.test.ts` | `571ce6a` | — |
 | A11Y-003 | Visible focus | must | approved | test | `CLAUDE.md`<br>`STATUS.md` | `styles/neumorphic/parts.css`<br>`styles/neumorphic/parts/confirm-hold.ts`<br>`styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/keypad.ts`<br>`styles/neumorphic/parts/slider.ts` | `test/styles/neumorphic-parts.test.ts` | `571ce6a` | — |
-| A11Y-004 | ARIA consistent with the control | must | approved | test | `CLAUDE.md`<br>`STATUS.md`<br>`docs/specs/_template.md` | `styles/neumorphic/parts/confirm-hold.ts`<br>`styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/keypad.ts`<br>`styles/neumorphic/parts/range.ts`<br>`styles/neumorphic/parts/slider.ts` | `test/styles/neumorphic-parts.test.ts` | `571ce6a` | — |
+| A11Y-004 | ARIA consistent with the control | must | approved | test | `CLAUDE.md`<br>`STATUS.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md` | `styles/neumorphic/parts/confirm-hold.ts`<br>`styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/keypad.ts`<br>`styles/neumorphic/parts/range.ts`<br>`styles/neumorphic/parts/slider.ts` | `test/styles/neumorphic-parts.test.ts` | `571ce6a` | — |
 | A11Y-005 | prefers-reduced-motion | must | approved | test | `CLAUDE.md`<br>`STATUS.md` | `styles/neumorphic/parts.css` | `test/styles/neumorphic-parts.test.ts` | `571ce6a` | — |
-| A11Y-006 | Readability over images on the two worst cases | must | approved | test | `CLAUDE.md`<br>`STATUS.md`<br>`docs/02-styles.md`<br>`styles/neumorphic/SOURCE.md` | — | — | `56a6461` | #4 |
-| A11Y-007 | Readability with frame: none | must | approved | test | `CLAUDE.md`<br>`STATUS.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md`<br>`styles/neumorphic/SOURCE.md` | — | — | `56a6461` | #4 |
+| A11Y-006 | Readability over images on the two worst cases | must | approved | test | `CLAUDE.md`<br>`STATUS.md`<br>`docs/02-styles.md`<br>`docs/specs/entity-tile.md`<br>`styles/neumorphic/SOURCE.md` | — | — | `56a6461` `6c05e68` | #4 |
+| A11Y-007 | Readability with frame: none | must | approved | test | `CLAUDE.md`<br>`STATUS.md`<br>`docs/01-architecture.md`<br>`docs/02-styles.md`<br>`docs/specs/entity-tile.md`<br>`styles/neumorphic/SOURCE.md` | — | — | `56a6461` `6c05e68` | #4 |
 | A11Y-008 | Decorative backdrops are hidden from assistive technology | must | approved | test | `docs/02-styles.md` | — | — | — | #4 |
 | A11Y-009 | Readability fixtures | must | approved | test | `STATUS.md`<br>`docs/02-styles.md` | `scripts/gen-backdrop-fixtures.mjs` | `test/backdrop-fixtures.test.ts` | `a0db42b` | #4 |
 | A11Y-010 | Readability failures are fixed in the style | must | approved | inspection | `STATUS.md`<br>`docs/02-styles.md` | — | — | `56a6461` | #4 |
@@ -266,7 +266,7 @@ Requirement → documents that state it → code that implements it → tests th
 |---|---|---|---|---|---|---|---|---|---|
 | I18N-001 | UI in five languages | must | verified | script | `CHECKLIST.md`<br>`CLAUDE.md`<br>`i18n/README.md` | `scripts/build-tokens.mjs`<br>`src/core/i18n.ts` | `test/core/i18n.test.ts` | — | #1 |
 | I18N-002 | Language follows the HA user, English fallback | must | approved | test | `CHECKLIST.md`<br>`CLAUDE.md`<br>`docs/01-architecture.md`<br>`i18n/README.md` | `src/core/i18n.ts` | `test/core/i18n.test.ts` | `a0db42b` | #1 |
-| I18N-003 | UI text only in i18n files | must | approved | script | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/specs/_template.md`<br>`i18n/README.md` | `src/core/i18n.ts` | `test/core/i18n.test.ts` | — | — |
+| I18N-003 | UI text only in i18n files | must | approved | script | `CLAUDE.md`<br>`docs/01-architecture.md`<br>`docs/specs/_template.md`<br>`docs/specs/entity-tile.md`<br>`i18n/README.md` | `src/core/i18n.ts` | `test/core/i18n.test.ts` | — | — |
 | I18N-004 | Every key exists in all five languages | must | verified | script | `CHECKLIST.md`<br>`CLAUDE.md`<br>`i18n/README.md` | `scripts/build-tokens.mjs` | `test/core/i18n.test.ts` | — | #1 |
 | I18N-005 | en.json is the reference | must | verified | script | `i18n/README.md` | `scripts/build-tokens.mjs` | — | — | #1 |
 | I18N-006 | Key and placeholder conventions | should | approved | inspection | `i18n/README.md` | `src/core/i18n.ts` | `test/core/i18n.test.ts` | — | #1 |
@@ -283,7 +283,7 @@ Requirement → documents that state it → code that implements it → tests th
 | PERF-005 | Drag at 60 fps with local value | must | approved | device-test | `CLAUDE.md`<br>`STATUS.md` | `styles/neumorphic/parts/dial.ts`<br>`styles/neumorphic/parts/range.ts`<br>`styles/neumorphic/parts/slider.ts` | `test/styles/neumorphic-parts.test.ts` | `571ce6a` | #1 |
 | PERF-006 | No re-render on unrelated state change | must | approved | test | `CLAUDE.md` | `src/core/card-element.ts` | `test/core/card-element.test.ts` | — | #1 |
 | PERF-007 | Bundle-size budget | must | approved | script | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md`<br>`docs/benchmarks.md` | `scripts/check-bundle.mjs` | — | `548129f` | #1 |
-| PERF-008 | Visual difference from the approved mockup | must | approved | test | `CLAUDE.md`<br>`STATUS.md` | — | — | — | #1 |
+| PERF-008 | Visual difference from the approved mockup | must | approved | test | `CLAUDE.md` | — | — | — | #1 |
 | PERF-009 | Backdrop image budget | must | approved | device-test | `CLAUDE.md` | — | — | — | #4 |
 | PERF-010 | Animations use only transform and opacity | must | approved | device-test | `CLAUDE.md` | — | `test/styles/neumorphic-parts.test.ts` | — | #1 |
 | PERF-011 | GlassHome benchmark | must | approved | benchmark | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/04-procedure.md`<br>`docs/benchmarks.md` | — | — | `bc0ffe0` `61164f1` | #1 |
@@ -295,4 +295,23 @@ Requirement → documents that state it → code that implements it → tests th
 | PERF-017 | Image timing proven with fake timers | must | approved | test | `CLAUDE.md` | — | `test/core/backdrop.test.ts` | — | #4 |
 | PERF-018 | Benchmark method | should | approved | benchmark | `docs/benchmarks.md` | — | — | — | #1, #4 |
 | PERF-019 | Image budgets are starting values | should | approved | benchmark | `CHECKLIST.md`<br>`CLAUDE.md`<br>`STATUS.md`<br>`docs/01-architecture.md`<br>`docs/04-procedure.md`<br>`docs/benchmarks.md` | — | — | `548129f` | #4 |
+
+## cards/entity-tile
+
+| ID | Title | Priority | Status | Verification | Documents | Code | Tests | Commits | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| CRD-ENTITYTILE-001 | Supported domains | must | proposed | test | `docs/specs/entity-tile.md` | — | — | — | — |
+| CRD-ENTITYTILE-002 | State reading and commands | must | proposed | test | `docs/specs/entity-tile.md` | — | — | — | — |
+| CRD-ENTITYTILE-003 | View-model | must | proposed | test | `docs/specs/entity-tile.md` | — | — | — | — |
+| CRD-ENTITYTILE-004 | States | must | proposed | test | `docs/specs/entity-tile.md` | — | — | — | — |
+| CRD-ENTITYTILE-005 | Lock transitional states | must | proposed | test | `docs/specs/entity-tile.md` | — | — | — | — |
+| CRD-ENTITYTILE-006 | Lock confirmation | must | proposed | test | `docs/specs/entity-tile.md` | — | — | — | — |
+| CRD-ENTITYTILE-007 | Lock code never kept | must | proposed | test | `docs/specs/entity-tile.md` | — | — | — | — |
+| CRD-ENTITYTILE-008 | Default gestures | must | proposed | test | `docs/specs/entity-tile.md` | — | — | — | — |
+| CRD-ENTITYTILE-009 | Backdrop | must | proposed | test | `docs/specs/entity-tile.md` | — | — | — | — |
+| CRD-ENTITYTILE-010 | Frame none | must | proposed | test | `docs/specs/entity-tile.md` | — | — | — | — |
+| CRD-ENTITYTILE-011 | Sizes and targets | must | proposed | test | `docs/specs/entity-tile.md` | — | — | — | — |
+| CRD-ENTITYTILE-012 | Watched entities | must | proposed | test | `docs/specs/entity-tile.md` | — | — | — | — |
+| CRD-ENTITYTILE-013 | Name and icon | should | proposed | test | `docs/specs/entity-tile.md` | — | — | — | — |
+| CRD-ENTITYTILE-014 | Accessibility | must | proposed | test | `docs/specs/entity-tile.md` | — | — | — | — |
 

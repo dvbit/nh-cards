@@ -1,0 +1,171 @@
+card: entity-tile
+title: "Entity Tile: one on/off entity, with the lock confirmed"
+requirements:
+  - id: CRD-ENTITYTILE-001
+    title: Supported domains
+    statement: "The card shall support the domains switch, input_boolean, light (on/off only) and lock, and shall show the error state \"unsupported entity type\" for any other domain."
+    rationale: "One small card, a clear scope; brightness and colour belong to the Light card."
+    source: docs/specs/entity-tile.md
+    priority: must
+    verification: test
+    status: proposed
+    introduced_in:
+      pr: null
+      commit: null
+    history: []
+  - id: CRD-ENTITYTILE-002
+    title: State reading and commands
+    statement: "The card shall read `on` from the state `on` (for a lock: `locked`) and shall command through `<domain>.toggle` for switch, input_boolean and light, and through `lock.lock` and `lock.unlock` for a lock."
+    rationale: "Locks have no toggle service; the polarity is decision D1 of the spec."
+    source: docs/specs/entity-tile.md
+    priority: must
+    verification: test
+    status: proposed
+    introduced_in:
+      pr: null
+      commit: null
+    history: []
+  - id: CRD-ENTITYTILE-003
+    title: View-model
+    statement: "The card's view-model shall expose only `power` (toggle), `status` (state), `backdrop` (when `background` is set), `title` and `icon`."
+    rationale: "Keeps the card simple and every style complete (CTL-001)."
+    source: docs/specs/entity-tile.md
+    priority: must
+    verification: test
+    status: proposed
+    introduced_in:
+      pr: null
+      commit: null
+    history: []
+  - id: CRD-ENTITYTILE-004
+    title: States
+    statement: "The card shall derive off, on, pending, unavailable and error as in the spec's States table, shall show pending locally on a command and shall show error when the state has not changed 15 seconds after it."
+    rationale: "The same five states in every style; no endless pending."
+    source: docs/specs/entity-tile.md
+    priority: must
+    verification: test
+    status: proposed
+    introduced_in:
+      pr: null
+      commit: null
+    history: []
+  - id: CRD-ENTITYTILE-005
+    title: Lock transitional states
+    statement: "The card shall map the lock states locking, unlocking and opening to pending, and jammed to the state tone `alarm` without adding a state."
+    rationale: "A jam is information, not a new card state."
+    source: docs/specs/entity-tile.md
+    priority: must
+    verification: test
+    status: proposed
+    introduced_in:
+      pr: null
+      commit: null
+    history: []
+  - id: CRD-ENTITYTILE-006
+    title: Lock confirmation
+    statement: "The card shall require a ConfirmGate for every lock command (`hold`, or `pin` when the entity has `code_format`) and shall let the `confirm` config raise but never lower it."
+    rationale: "SEC-002 makes the gate mandatory for locks; a config option must not weaken a safety rule."
+    source: docs/specs/entity-tile.md
+    priority: must
+    verification: test
+    status: proposed
+    introduced_in:
+      pr: null
+      commit: null
+    history: []
+  - id: CRD-ENTITYTILE-007
+    title: Lock code never kept
+    statement: "The card shall pass a lock code straight to the service call and shall not store it, log it or put it in the view-model."
+    rationale: "SEC-003."
+    source: docs/specs/entity-tile.md
+    priority: must
+    verification: test
+    status: proposed
+    introduced_in:
+      pr: null
+      commit: null
+    history: []
+  - id: CRD-ENTITYTILE-008
+    title: Default gestures
+    statement: "The card shall default tap to `toggle`, hold to `more-info` and double tap to none, and for a lock tap to `more-info` with the hold gesture owned by the ConfirmGate on the control."
+    rationale: "A held press on a lock must not open more-info instead of confirming."
+    source: docs/specs/entity-tile.md
+    priority: must
+    verification: test
+    status: proposed
+    introduced_in:
+      pr: null
+      commit: null
+    history: []
+  - id: CRD-ENTITYTILE-009
+    title: Backdrop
+    statement: "The card shall draw only its name and state text over a background image, on the style's scrim, keep its controls on the surface and stay complete without the image."
+    rationale: "Readability (A11Y-006) and content independent of the image (STY-023)."
+    source: docs/specs/entity-tile.md
+    priority: must
+    verification: test
+    status: proposed
+    introduced_in:
+      pr: null
+      commit: null
+    history: []
+  - id: CRD-ENTITYTILE-010
+    title: Frame none
+    statement: "The card shall keep off, on, pending, unavailable and error distinguishable with `frame: none`, in every style of the card."
+    rationale: "CLAUDE.md §6.4 and A11Y-007."
+    source: docs/specs/entity-tile.md
+    priority: must
+    verification: test
+    status: proposed
+    introduced_in:
+      pr: null
+      commit: null
+    history: []
+  - id: CRD-ENTITYTILE-011
+    title: Sizes and targets
+    statement: "The card shall be offered in sizes S, M and L and shall keep every interactive target at least 44 px."
+    rationale: "A11Y-002 on the wall tablet."
+    source: docs/specs/entity-tile.md
+    priority: must
+    verification: test
+    status: proposed
+    introduced_in:
+      pr: null
+      commit: null
+    history: []
+  - id: CRD-ENTITYTILE-012
+    title: Watched entities
+    statement: "The card shall watch only its entity and, when the background source is an entity, that entity, so that an unrelated state change does not re-render it."
+    rationale: "PERF-006."
+    source: docs/specs/entity-tile.md
+    priority: must
+    verification: test
+    status: proposed
+    introduced_in:
+      pr: null
+      commit: null
+    history: []
+  - id: CRD-ENTITYTILE-013
+    title: Name and icon
+    statement: "The card shall resolve its name from `name`, then the entity's friendly name, then the entity id, and its icon from `icon`, then the entity's icon, then a default for the domain."
+    rationale: "Predictable labels."
+    source: docs/specs/entity-tile.md
+    priority: should
+    verification: test
+    status: proposed
+    introduced_in:
+      pr: null
+      commit: null
+    history: []
+  - id: CRD-ENTITYTILE-014
+    title: Accessibility
+    statement: "The card shall give its switch `role=\"switch\"` and `aria-checked`, its ConfirmGate and keypad their part roles, and an accessible name that includes the state."
+    rationale: "A11Y-004."
+    source: docs/specs/entity-tile.md
+    priority: must
+    verification: test
+    status: proposed
+    introduced_in:
+      pr: null
+      commit: null
+    history: []

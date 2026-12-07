@@ -7,25 +7,26 @@ At the start of a chat, read this file first, then only what "Read for this step
 
 | Field | Value |
 |---|---|
-| Path | B — Style setup (Neumorphic) |
-| Active element | style `neumorphic` |
-| Branch | `style/neumorphic` (from `main` at `d3bf1ed`) |
-| Step | B.6 done: Design System aligned, mockup canvas, showcase README; `style/neumorphic` pull request open, waiting for the owner's merge |
-| Active styles | `neumorphic` (`material: neumorphic`) — Design System "Neumorphism club": https://claude.ai/artifact/WaPSrkYDvZuPL5HkCYD6dD [MET-010] |
-| Waiting for | owner's merge of the `style/neumorphic` pull request (then B.7) |
+| Path | C — Card |
+| Active element | F1 Entity Tile (`entity-tile`) |
+| Branch | `card/entity-tile` (from `main` at `446f5ac`) |
+| Step | C.1: spec and requirements written; waiting for G1 |
+| Active styles | `neumorphic` (`material: neumorphic`) — Design System "Neumorphism club": https://claude.ai/artifact/WaPSrkYDvZuPL5HkCYD6dD; mockup canvas: https://claude.ai/artifact/PUi8tzbF4mV43aBtMhTw55 [MET-010] |
+| Waiting for | owner's G1: `docs/specs/entity-tile.md` and `requirements/cards/entity-tile.yaml` (CRD-ENTITYTILE-001 … 014), by ID, and the four decisions D1–D4 |
 
 ## Next action
-**Owner:** review and merge the `style/neumorphic` pull request (B.6 closing). Then **B.7**: open Path C from C.2 for every card already closed (none yet), so the style is ready for the first card; the first card's C.6 runs the GlassHome baseline (PERF-011). Still open from G-B3, to settle with the owner: the visual-difference threshold for the style and the tablet measurement of shadows (no blur is used). Optional follow-up: add the NH-derived tokens (`scrim`, `rest-sm`, `size.icon`, `range-height`, `compact-below`) to the Design System's `tokens.json`; today they are only listed in its mapping page. [MET-016, MET-017, PERF-008]
+**G1** — the owner approves the spec, the styles (all, today Neumorphic) and the 14 requirements by ID, and answers D1 (lock polarity: `on` = locked), D2 (locking also confirmed), D3 (15 s no-response) and D4 (keypad in the tile at L only). Then **C.2**: mockups for Neumorphic on its canvas (all states × S/M/L × light/dark, `frame: none`, no image / bright / dark fixture, the lock with `confirm-hold` and with `keypad`). [MET-019, MET-020, MET-045]
 
 ## Read for this step [MET-009, MET-049]
-- `docs/04-procedure.md` § 3 (Path B, B.7) and § 4 (Path C, C.1)
-- `styles/neumorphic/README.md`, `controls.json`, `SOURCE.md`
-- `catalog.json`
-- `requirements/MET.yaml`, `requirements/STY.yaml` (only the IDs the next card touches)
+- `docs/specs/entity-tile.md`
+- `docs/03-workflow.md`; `docs/02-styles.md` § 2–3, § 5 and § 6
+- `styles/neumorphic/controls.json`, `parts.css`, `gallery.html`
+- `requirements/STY.yaml`, `requirements/CTL.yaml`, `requirements/A11Y.yaml`, `requirements/cards/entity-tile.yaml`
 
 ## Open decisions
 
 - Decided at B.1 (owner, 2026-12-06): the Neumorphic **language** is approved (one surface, light from the top-left, out = off / in = on, three depths, colour as signal, compact density, monospaced type). The Design System's **components are examples, not the final parts**: NH's parts are proposed at B.3. Interactive parts are **44 px** (`control-lg`), not the Design System's 36 px default; images use `framed` with a `scrim` token added at B.3 (approved at G-B3); the five states reuse the Design System's disabled, loading and error looks; the club's sample copy is not used. **Fonts:** may come from Google Fonts, and the owner wants to **choose and change** them — mechanism and default to be settled at B.2.
+- Open from G-B3 (Neumorphic): the visual-difference threshold (PERF-008) and the tablet measurement of shadows are not fixed yet; no blur or backdrop-filter is used. Settle with the owner at the first card's C.5/C.6.
 - Decided at A.1: start with **one style, Neumorphic** (`material: neumorphic`). With one style, the G-A check "switch style with `material:`" does not apply; a second style comes later through Path B. [MET-010]
 - The old Design Systems "GlassHome Rams" and "GlassHome Neumorphic" in Claude Design: not used unless the owner says otherwise. Neumorphic starts from "Neumorphism club" (link above; `project/tokens.json`, `project/README.md`, components Badge, Button, Card, Input, Knob, MediaPlayer, Slider, Switch, Tabs, Thermostat).
 - To settle at B.1/B.2 (seen when reading the Design System, nothing decided): it has no `ground`/`surface-sunk` split (one `surface`), no `scrim`, `tile-border`, `backdrop-treatment` or `unavailable-opacity`, no `backdrop` component and no unavailable/error/pending states; its shadows (`shadow-raised*`, `shadow-inset*`) need mapping to `elevation.*`; its hit areas are 32–44 px (`control-md` 36 px) against CLAUDE.md § 9.1 (≥ 44 px); its copy and brand text are for a members' club, not for a home panel; its README says "no photography" while NH shows HA images as content (`framed` fits).
@@ -37,6 +38,8 @@ At the start of a chat, read this file first, then only what "Read for this step
 |---|---|---|---|
 | 2026-12-06 | setup | A.3 / G-A | **G-A passed (owner ok):** NH panel in the sidebar and `custom:nh-dev-test` in the Lovelace test dashboard, both on HA 2026.12.0 (installed from the Marketplace); with one style the `material:` switch check does not apply; the GlassHome baseline is deferred to the first card's C.6 (PR #7); budgets fixed (100 kB gzip, 1280 px, 10 s) [MET-012, PERF-007, PERF-019, PERF-011] |
 | 2026-12-06 | setup | A.3 step 3 | Lovelace test dashboard `NH test` with two `custom:nh-dev-test` cards (a real light and an unknown entity): both render the explicit "no style available" state, the generated editor opens, no "custom element doesn't exist" error (owner screenshot); README install section now has the full `nh:` block [HST-002, HST-004, HST-008] |
+| 2026-12-07 | card/entity-tile | C.1 | spec `docs/specs/entity-tile.md` (switch, input_boolean, light on/off, lock; `background` supported and lock in scope, as the owner answered; controls `toggle`, `state`, `backdrop`; Neumorphic composition proposed) and 14 requirements `CRD-ENTITYTILE-001…014` (status `proposed`); `catalog.json` already lists the card for every style; B.6 recorded as merged (PR #9). Open decisions D1–D4 in the spec [MET-019, MET-045, MET-007, SEC-002, SEC-003, STY-017] |
+| 2026-12-07 | style/neumorphic | B.6 merged | **PR #9 merged by the owner.** Its first check failed (no Chrome for the screenshots on the runner; PR table with several IDs per row): fixed in `5181768` and the PR description [MET-044, MET-042] |
 | 2026-12-07 | style/neumorphic | B.6 / G-B3 | **G-B3 passed (owner ok):** parts and theme, `framed` + `scrim`, `frame: none`, raised keys stay shadow-only. Design System «Neumorphism club» aligned additively (`nh/tokens.css`, `nh/parts.css`, component `NhParts`, "Mapping to Lovelace" page); mockup canvas «NH Neumorphic mockups»: https://claude.ai/artifact/PUi8tzbF4mV43aBtMhTw55; `styles/neumorphic/README.md`, main README Styles and Comparison rows; SOURCE.md links; CHECKLIST B.5/B.6 and § E ticked; pull request `style/neumorphic` opened. **Open:** visual-difference threshold and tablet shadow measurement [MET-016, MET-017, STY-002, STY-008, STY-009, CTL-007, DOC-005, A11Y-006, A11Y-007] |
 | 2026-12-07 | style/neumorphic | B.5 | readability measured on the rendered gallery (table in `styles/neumorphic/SOURCE.md`): captions on the `scrim` pass on both fixtures, light and dark (worst 6.44:1); tokens pass on `ground`; **failure found and fixed in the style:** wells and tracks had a shadow-only boundary (1.1–1.35:1), now a 1px `color.line` border (3.8–4.0:1, as SOURCE.md already said); raised keys and the tile stay shadow-only (open question for G-B3); screenshots regenerated [A11Y-001, A11Y-006, A11Y-007, A11Y-010] |
 | 2026-12-07 | style/neumorphic | B.4 | `styles/neumorphic/parts.css` (15 parts, five states, 44 px targets, focus, reduced motion, `[data-frame="none"]`); `parts/` light-DOM elements `nh-neumorphic-{slider,dial,confirm-hold,keypad}` (local value, throttled `nh-change`, hold-to-confirm, PIN never stored); `index.ts` registers the style; `gallery.html` and light/dark screenshots; 23 tests; `build-tokens` green. **Changes against the approved B.3:** the ConfirmGate fills like a bar instead of a ring (a ring on a pill key needs more than transform and opacity, CLAUDE.md 14.2), and `keypad` has behaviour too (it holds the digits). `tsconfig` now includes `styles/` [CTL-003, STY-014, STY-039, STY-040, SEC-002, SEC-003, A11Y-002, A11Y-003, A11Y-004, A11Y-005, PERF-005] |

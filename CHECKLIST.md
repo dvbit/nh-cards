@@ -88,7 +88,7 @@ For every control: TypeScript type, builder helper, case computation, tests. [CT
 | B.6 Design System aligned + "Mapping to Lovelace" | [x] |
 | B.6 The style's mockup canvas | [x] |
 | B.6 Showcase README + gallery screenshots | [x] |
-| B.6 Pull request merged | [ ] |
+| B.6 Pull request merged | [x] *(PR #9, 2026-12-07)* |
 
 
 ## E. Parts per style
