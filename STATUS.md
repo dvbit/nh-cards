@@ -8,20 +8,20 @@ At the start of a chat, read this file first, then only what "Read for this step
 | Field | Value |
 |---|---|
 | Path | C — Card |
-| Active element | F1 Entity Tile (`entity-tile`) |
-| Branch | `card/entity-tile` (from `main` at `446f5ac`) |
-| Step | C.7: G5 passed (owner: "All ok on tablet"); examples, README rows and the closing pull request done; waiting for the owner's merge |
+| Active element | F2 Light (`light`) |
+| Branch | `card/light` (from `main` at `5eda42d`) |
+| Step | C.1 Spec: `docs/specs/light.md` and `CRD-LIGHT-001…015` written (status `proposed`); waiting for G1 |
 | Active styles | `neumorphic` (`material: neumorphic`) — Design System "Neumorphism club": https://claude.ai/artifact/WaPSrkYDvZuPL5HkCYD6dD; mockup canvas: https://claude.ai/artifact/PUi8tzbF4mV43aBtMhTw55 [MET-010] |
-| Waiting for | the owner's merge of the `card/entity-tile` pull request (then C.8) |
+| Waiting for | the owner's G1: spec, Neumorphic composition proposal and requirements approved by ID, decisions D1–D5 |
 
 ## Next action
-**Owner:** review and merge the `card/entity-tile` pull request (C.7 closing). Then **C.8**: propose the next card (F2 Light); after the second card closes, propose the GlassHome benchmark first (one run: baseline and comparison, PERF-011). Open for the next cards: tablet measurement of shadows (Neumorphic, still open from G-B3); the tap-to-feedback and first-render numbers of the Entity Tile were not recorded (G5 passed on the owner's word): measure them with a screen recording at the GlassHome run. [MET-003, MET-026, PERF-011]
+**Owner:** read `docs/specs/light.md` and `requirements/cards/light.yaml`, answer D1–D5 and say "ok" for **G1**. Then **C.2**: Neumorphic mockups on the style's canvas for the Light (states × S/M/L × light/dark, cases: on/off only, dimmable, temperature, hue, both; `frame: none`; background with no image and the bright and dark fixtures). After F2 closes: propose the GlassHome benchmark first (PERF-011). Open: tablet measurement of shadows; Entity Tile tap-to-feedback and first-render numbers not recorded; keyboard reach of a lock's more-info. [MET-003, MET-019, PERF-011]
 
 ## Read for this step [MET-009, MET-049]
-- `docs/04-procedure.md` § 4 (Path C, C.1) and C.8
-- `catalog.json`, `CHECKLIST.md` (the next card's row)
-- `styles/neumorphic/README.md`, `controls.json`
-- `docs/specs/entity-tile.md` (as the model for the next spec), `requirements/cards/entity-tile.yaml` (as the model for the requirements)
+- `docs/04-procedure.md` § 4 (C.2, C.3)
+- `docs/specs/light.md`, `requirements/cards/light.yaml`
+- `styles/neumorphic/README.md`, `controls.json`, `parts.css` (`swatch-row`, `slider`, `switch`, `well`)
+- the Entity Tile's boards on the style's canvas (as the model) and `docs/specs/entity-tile.md` § Compositions
 
 ## Open decisions
 
@@ -39,6 +39,7 @@ At the start of a chat, read this file first, then only what "Read for this step
 | 2026-12-06 | setup | A.3 / G-A | **G-A passed (owner ok):** NH panel in the sidebar and `custom:nh-dev-test` in the Lovelace test dashboard, both on HA 2026.12.0 (installed from the Marketplace); with one style the `material:` switch check does not apply; the GlassHome baseline is deferred to the first card's C.6 (PR #7); budgets fixed (100 kB gzip, 1280 px, 10 s) [MET-012, PERF-007, PERF-019, PERF-011] |
 | 2026-12-06 | setup | A.3 step 3 | Lovelace test dashboard `NH test` with two `custom:nh-dev-test` cards (a real light and an unknown entity): both render the explicit "no style available" state, the generated editor opens, no "custom element doesn't exist" error (owner screenshot); README install section now has the full `nh:` block [HST-002, HST-004, HST-008] |
 | 2026-12-07 | method/one-shot-command-timers | method change | **owner's ok (answer to a question raised at C.4 of the Entity Tile):** PERF-002 now allows a second timer, a **one-shot command timeout** (started by a user command, cancelled by a state change or by removing the card, never repeating); PERF-016 and CLAUDE.md §9.3 and §14.5 follow; no behaviour changes. PR #10. The Entity Tile's C.4 resumes after the merge [PERF-002, PERF-016, PERF-001, MET-048] |
+| 2026-12-07 | card/light | C.1 | **F1 Entity Tile merged (PR #13, owner); C.8: F2 Light chosen by the owner, colour = temperature and hue.** `docs/specs/light.md` and `CRD-LIGHT-001…015` (`proposed`); `catalog.json` already lists the card for every style. Controls `toggle`, `state`, `level` (continuous), `color` (modes `temp` and `hs`, as presets on the existing `swatch-row`), `backdrop`; brightness and colour are absent when the light cannot do them. Decisions D1–D5 for G1 (swatch colour is content; controls inactive while off; presets only, no saturation or draggable strip; 15 s timeout; no effects). CHECKLIST: F1 PR ticked, F2 Spec in progress [MET-019, MET-045, MET-007, STY-017, CRD-LIGHT-001…015] |
 | 2026-12-07 | card/entity-tile | C.6 / G5, C.7 | **G5 passed (owner: "All ok on tablet")**, both hosts, light and dark; GlassHome comparison deferred (method PR #12, merged). `examples/entity-tile.yaml`, a section in `examples/dashboard-comparison.yaml`, the card's row in the Neumorphic README and in the main README comparison; CRD-ENTITYTILE-001…014 and PERF-008 are `verified` (each has a test naming its ID); pull request opened for the owner's merge. Tablet numbers were not recorded: noted in `docs/benchmarks.md` [CRD-ENTITYTILE-001…014, PERF-008, DOC-005, DOC-006, MET-047] |
 | 2026-12-07 | card/entity-tile | C.5 / G4 | **G4 passed (owner "Go"):** the three additions of C.5 accepted, Neumorphic threshold fixed at 5%, keyboard access to a lock's more-info to be checked at C.6. PERF-008 is now a test: 17 real tiles (S/M/L, switch and lock, with backgrounds), light and dark, rendered next to the approved mockup markup (`test/fixtures/mockups/neumorphic/entity-tile.json`) in the same Chrome; all under 5% (0.00% except the backgrounds); mutation-checked [PERF-008, STY-009, STY-016, MET-023] |
 | 2026-12-07 | card/entity-tile | C.5 | **G3 passed (owner ok), CRD-ENTITYTILE-003 amendment approved.** `styles/neumorphic/cards/entity-tile.ts` (+ `.css`, `icons.ts`) registered with the card; core gained `BackdropController` (lazy load, refresh only at the interval and only while visible, previous frame kept: until now nothing ever loaded a `background`) and `gestures.ts` (tap, hold, double tap on the tile body); keypad texts in five languages. Tests: 27 structure tests, 19 Chrome pixel tests (contrast over both fixtures, `frame: none`, 44 px targets: worst caption 6.44, matching the B.5 gallery), showcase generated from the real composition; real tiles = approved mockup at 0.00% of pixels. Bundle 26.8 kB gzip [CRD-ENTITYTILE-001…014, STY-016, STY-019, A11Y-006, A11Y-007, PERF-014, PERF-016] |

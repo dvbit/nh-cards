@@ -1,0 +1,158 @@
+# Light [MET-007]
+
+- **Checklist row:** F2
+- **Type:** `custom:nh-light` (panel: `nh-light`)
+- **Styles of the card:** all (`"*"`; today Neumorphic) — in `catalog.json` since A.2, unchanged. [STY-017]
+
+## Purpose
+Lets the household switch one light, set its brightness and, when the light can do it, choose a colour temperature or a hue, from one tile. [CRD-LIGHT-001]
+
+## Domains and entities
+| Domain | Read | Control | Notes |
+|---|---|---|---|
+| `light` | `state` (`on` / `off`), `brightness` (0–255), `color_mode`, `supported_color_modes`, `color_temp_kelvin`, `min_color_temp_kelvin`, `max_color_temp_kelvin`, `hs_color` | `light.toggle`, `light.turn_on` with `brightness_pct`, `color_temp_kelvin` or `hs_color` | what the card shows depends on `supported_color_modes` [CRD-LIGHT-002, CRD-LIGHT-003] |
+| any other domain | — | — | **error** state: "unsupported entity type: <domain>" |
+
+## Configuration (identical in every style)
+```yaml
+type: custom:nh-light
+entity: light.living_room
+name: Living room       # optional
+icon: mdi:ceiling-light # optional
+size: l                 # s | m | l
+frame: default
+background:
+  area: living_room
+```
+| Field | Type | Default | Required | Notes |
+|---|---|---|---|---|
+| `entity` | entity id | — | yes | a `light` |
+| `name`, `icon`, `size`, `material` | common | see below | no | `name` → `friendly_name` → entity id; `icon` → the entity's `icon` → `mdi:lightbulb` (`mdi:lightbulb-outline` when off) [CRD-LIGHT-014] |
+| `frame` | `default` \| `none` | `default` | no | common field, supported by every style (CLAUDE.md §6.4) |
+| `background` | see docs/01-architecture.md | — | no | **supported** (as the Entity Tile); never required |
+| `tap_action` | action | `toggle` | no | |
+| `hold_action` | action | `more-info` | no | |
+| `double_tap_action` | action | `none` | no | |
+| `confirm` | `none` \| `tap` \| `hold` \| `pin` | `none` | no | a light is not a sensitive domain; the common field still lets the owner raise it |
+
+## States
+| State | Condition | Notes |
+|---|---|---|
+| off | `off` | the colour and brightness controls stay drawn but inactive (D2) |
+| on | `on` | |
+| pending | a command was sent and the entity has not reached it yet | the control follows the finger or the tap locally within 100 ms (PERF-004), before HA answers |
+| unavailable | entity missing, `unavailable` or `unknown` | nothing is operable |
+| error | invalid config, unsupported domain, no change within 15 s of a command, service exception | message from i18n; error isolated to this card |
+
+## View-model (semantic controls) [CTL-001]
+| Name | Control | Possible cases | Source (attribute / service) | Confirm |
+|---|---|---|---|---|
+| power | toggle | default | `state` / `light.toggle` | none |
+| status | state | default | `state` + brightness text, tone `on` / `off` / `unavailable` | none |
+| brightness | level | continuous | `brightness` (0–255 shown as 1–100 %) / `light.turn_on` `brightness_pct` | none — **only if the light dims** |
+| temperature | color (mode `temp`) | default | `color_temp_kelvin`, `min_/max_color_temp_kelvin` / `light.turn_on` `color_temp_kelvin` | none — **only if** `color_temp` **is supported** |
+| hue | color (mode `hs`) | default | `hs_color` / `light.turn_on` `hs_color: [hue, 100]` | none — **only if** `hs`, `rgb`, `rgbw`, `rgbww` **or** `xy` **is supported** |
+
+Plus the non-control fields `title` and `icon`. The `backdrop` control is not part of this view-model: the common `background` field resolves it and the composition receives it through its context (ARC-015). A control that the light cannot do is **absent** from the view-model, not disabled. [CRD-LIGHT-003, CRD-LIGHT-004]
+
+- **Brightness** is a `level`: `min` 1, `max` 100, `step` 1, `unit` `%`, no `steps` (case `continuous`). Off is the switch's job; the slider never sends 0.
+- **Temperature** presets: **5** evenly spaced values from the light's minimum to its maximum kelvin (default 2000–6500 K when the light does not say), rounded to 100 K. The active preset is the one the current temperature is closest to, and only while `color_mode` is `color_temp`.
+- **Hue** presets: **8**, every 45° (0, 45 … 315), set at **saturation 100**. The active preset is the one the current hue is closest to, and only while `color_mode` is a colour mode (`hs`, `rgb`, `rgbw`, `rgbww`, `xy`). Saturation is not chosen in this version (D3). [CRD-LIGHT-007]
+
+## Compositions per style [CTL-005]
+Proposed here, drawn and approved at C.2. One subsection per style of the card; bold = differs from the style's default map.
+
+### neumorphic
+| Control | Part | Sizes where it appears |
+|---|---|---|
+| power | `switch` | S, M, L |
+| status | `well` | M, L (S: the state shows through the switch and the icon) |
+| brightness | `slider` | M, L |
+| temperature | `swatch-row` | L |
+| hue | `swatch-row` | L |
+| backdrop | `backdrop-frame` | M, L |
+
+- **S:** one row — icon, name, switch. About **300 px** wide, as the Entity Tile; every target is at least 44 px and the card gives S, M and L through `getGridOptions`. [CRD-LIGHT-012]
+- **M:** switch — icon and name on top; state well (for example "on · 60 %") and switch below; the brightness slider under them.
+- **L:** as M, plus a row of temperature swatches and a row of hue swatches, each only when the light supports it. A light that only dims is M plus nothing; the L tile for an on/off light is the Entity Tile's L.
+- **With a background at M and L:** name and state move into the scrim caption; no image (loading, missing, failed) leaves a flat sunken frame with the name and the state, never an empty tile. Switch, slider and swatches stay on the tile's surface. [CRD-LIGHT-010]
+- **Gestures on the tile body:** tap, hold and double tap run the configured actions (`src/core/gestures.ts`); a gesture that starts on a control belongs to the control. [CRD-LIGHT-009]
+- **No exception to the map.** The swatch's colour is passed to the part as `--nh-swatch` (and `--nh-swatch-gradient` for a track, not used here); the Neumorphic `swatch-row` already exists in `parts.css` (B.4). Every other part is the style's default.
+
+## Frame and backdrop [STY-015, STY-033]
+- **`frame: none`:** the switch, the slider's fill and the checked swatch carry their own on/off look, and the icon and state text carry the accent, so off, on, pending, unavailable and error stay distinguishable with no border, surface or shadow; focus is the part's outline. [CRD-LIGHT-011]
+- **Supports `background`:** yes (same as the Entity Tile). [STY-022]
+- **Default source:** none (the card is not a room card).
+- **Drawn over the image, per style:** only the **name and the state text**, on the style's `scrim`. The controls stay on `surface`, outside the image. [CRD-LIGHT-010]
+- **Treatment exceptions:** none.
+- Readability on the bright and dark fixtures is checked at G2 and G4, with and without `frame: none` (docs/02-styles.md § 5). [A11Y-006, A11Y-007]
+
+## Actions
+| Gesture | Default | Confirm |
+|---|---|---|
+| tap | `toggle` | none |
+| hold | `more-info` | — |
+| double tap | none | — |
+
+## Edge cases
+- Missing or unknown entity → **unavailable**; a domain other than `light` → **error**, not a silent fallback. [CRD-LIGHT-001]
+- `supported_color_modes` is `onoff` only → only power and status; `brightness` only → plus the slider. [CRD-LIGHT-003]
+- `min_/max_color_temp_kelvin` missing → 2000–6500 K. `hs_color` missing while in colour mode → no hue is active.
+- Brightness 1–255 maps to 1–100 % and back with rounding; a light that reports `brightness: 0` while `on` shows 1 %. While `off`, `brightness` is null: the slider rests at its minimum, inactive. [CRD-LIGHT-006]
+- Dragging: the slider follows the finger locally and sends at most one `light.turn_on` per throttle interval, then the last value on release (PERF-005). [CRD-LIGHT-006]
+- Command accepted but the entity never changes: **error** after 15 s, then back to the real state on the next update. [CRD-LIGHT-005]
+- `background` with an `entity` source: the card also watches that entity. [CRD-LIGHT-013]
+- A light in a mode that is neither temperature nor colour (`white`, `brightness`, `onoff`): no swatch is active.
+
+## Accessibility and texts [A11Y-004, I18N-003]
+Switch: `role="switch"` with `aria-checked`. Slider: `role="slider"` with `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and `aria-valuetext` ("60 %"), arrow keys change by 1 and Page keys by 10. Each swatch row: `role="radiogroup"` with a label; each swatch `role="radio"` with `aria-checked` and an accessible name ("2700 K", "hue 45°"). State text is read as part of the card's name. [CRD-LIGHT-015]
+
+| Key | English |
+|---|---|
+| `card.light.name` | Light |
+| `light.unsupported` | unsupported entity type: {domain} |
+| `light.no_response` | no response from {name} |
+| `light.failed` | command failed: {message} |
+| `light.on_percent` | on · {percent} % |
+| `light.brightness` | brightness |
+| `light.temperature` | colour temperature |
+| `light.hue` | colour |
+| `light.kelvin` | {kelvin} K |
+| `light.hue_degrees` | hue {degrees}° |
+
+`state.on`, `state.off`, `state.pending` and `state.unavailable` already exist. The other four languages are added at C.4.
+
+## Requirements [MET-045]
+Defined at C.1 in `requirements/cards/light.yaml` (IDs `CRD-LIGHT-NNN`, CLAUDE.md §16) and approved **by ID** at G1; the tests of C.4 and C.5 name these IDs.
+
+| ID | Statement (shall) | Priority | Verification |
+|---|---|---|---|
+| CRD-LIGHT-001 | support the domain `light`; error state "unsupported entity type" for any other; unavailable for a missing entity | must | test |
+| CRD-LIGHT-002 | read on/off and brightness, command through `light.toggle` and `light.turn_on` (`brightness_pct`, `color_temp_kelvin`, `hs_color`) | must | test |
+| CRD-LIGHT-003 | show brightness, temperature and hue only for what `supported_color_modes` allows | must | test |
+| CRD-LIGHT-004 | view-model: `power`, `status`, `title`, `icon` and the supported ones of `brightness`, `temperature`, `hue`; backdrop through the context | must | test |
+| CRD-LIGHT-005 | states off, on, pending, unavailable, error; local feedback < 100 ms; 15 s no-response timeout is one-shot | must | test |
+| CRD-LIGHT-006 | brightness: 1–100 %, mapping to 0–255, local while dragging, calls throttled, last value on release | must | test |
+| CRD-LIGHT-007 | five temperature presets and eight hue presets; the active one follows `color_mode` | must | test |
+| CRD-LIGHT-008 | brightness and colour controls are drawn but inactive while the light is off, unavailable or in error | must | test |
+| CRD-LIGHT-009 | default gestures tap `toggle`, hold `more-info`, double tap `none`; a gesture on a control belongs to it | must | test |
+| CRD-LIGHT-010 | supports `background`; only name and state sit on the scrim; content never depends on the image | must | test |
+| CRD-LIGHT-011 | `frame: none`: all states distinguishable and focus visible without chrome | must | test |
+| CRD-LIGHT-012 | sizes S, M, L, `getGridOptions`, touch targets ≥ 44 px | must | test |
+| CRD-LIGHT-013 | watch only the light (and the background entity); an unrelated change does not re-render | must | test |
+| CRD-LIGHT-014 | name and icon defaults, `mdi:` fallback | should | test |
+| CRD-LIGHT-015 | roles and accessible names of switch, slider and swatches | must | test |
+
+## Decisions for G1
+- **D1 — swatches are content.** A swatch's colour is the value being chosen (a hue, a white), like a camera image, not skin; the composition turns the preset's value into the `--nh-swatch` property of the part. No other literal colour is used (STY-012). [CRD-LIGHT-007]
+- **D2 — controls are inactive while off.** Brightness and colour stay in place (no layout jump) but do not operate; the household switches the light on first. The alternative, "touching a control turns the light on" as HA's own dialog does, is a logic change only. [CRD-LIGHT-008]
+- **D3 — presets, no saturation, no continuous strip.** "Temperature and hue" (owner, 2026-12-07) is read as a few presets of each, at full saturation, using the Neumorphic `swatch-row` as it is. A continuous hue / temperature strip you can drag, or a saturation choice, needs a new draggable part and a new case of the `color` control in every style (CTL-006, CTL-007): a later change, not this card. [CRD-LIGHT-007]
+- **D4 — 15 s no-response timeout** as the Entity Tile (its value is still to be checked on the tablet). [CRD-LIGHT-005]
+- **D5 — no effects, scenes, white-channel or xy picking** in this version. A colour light that reports `rgb`, `rgbw`, `rgbww` or `xy` is driven only through `hs_color`.
+
+## Gates
+- [ ] G1 spec and requirements approved (by ID) [MET-019]
+- [ ] G2 mockups approved — neumorphic [ ] (also with `frame: none`; with no image, bright and dark fixture) [MET-020]
+- [ ] G3 logic tests green (each test named `[ID] …`) [MET-022]
+- [ ] G4 visual tests green (each test named `[ID] …`) — neumorphic [ ] (`frame: none` readable; both fixtures) [MET-023]
+- [ ] G5 HA test passed — neumorphic [ ] (NH budgets only until the GlassHome run, PERF-011) [MET-024]
