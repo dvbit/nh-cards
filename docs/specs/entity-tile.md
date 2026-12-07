@@ -74,7 +74,7 @@ Drawn on the style's canvas «NH Neumorphic mockups» (boards "Entity Tile, ligh
 - **L:** as M; without an image the state is read large (`hero` type). With an image: `backdrop-frame` (150 px) carries name and state on the scrim; icon and control stay on the surface below it. A lock with `code_format` swaps the content for `keypad` (display, 3×4 keys) and a cancel key; the tile is about 340 px tall.
 - **With a background at M and L:** name and state move from the tile into the scrim caption; no image (loading, missing, failed) leaves a flat sunken frame with the name, never an empty tile. [CRD-ENTITYTILE-009]
 - **Exception to the map:** the lock replaces `switch` by `confirm-hold` (the map's part for `confirm: hold`) and `keypad` for `pin`; this is the style's own ConfirmGate, not an ad-hoc part. [SEC-002, CRD-ENTITYTILE-006]
-- **Seen while drawing (for G2):** on a lock in error both the state well and the `confirm-hold` show the "!" badge; one badge on the control is probably enough.
+- **Decided at G2:** in the error state only the control (switch, `confirm-hold`) carries the "!" badge; the state well shows the alarm tone without a badge. [CRD-ENTITYTILE-004]
 
 ## Frame and backdrop [STY-015, STY-033]
 - **`frame: none`:** the switch / `confirm-hold` carries its own on/off look, and the icon and the state text carry the accent, so on, off, pending, unavailable and error stay distinguishable with no border, surface or shadow; focus is the part's outline. [CRD-ENTITYTILE-010]
@@ -116,12 +116,14 @@ Switch: `role="switch"` and `aria-checked`; `confirm-hold`: role and instruction
 | `confirm.lock` | hold to lock |
 | `confirm.unlock` | hold to unlock |
 | `confirm.enter_code` | enter the code |
+| `confirm.unlock_short` | Unlock |
+| `confirm.lock_short` | Lock |
 
 ## Decisions for G1
 - **D1 — lock polarity.** `on` = **locked**, so the accent colour means "secured" and `jammed` / `unlocked` read as the calmer / alarming ones through the tone. The opposite (`on` = unlocked, as HA's lock binary sensors do) is possible; it changes only the logic and the mockups. [CRD-ENTITYTILE-002]
 - **D2 — both directions confirmed.** SEC-002 says locks are always confirmed; I read it literally, so **locking too** needs the hold. Relaxing locking later is a requirement change, not a config option. [CRD-ENTITYTILE-006]
 - **D3 — 15 s no-response timeout** is a proposed value, to be checked on the tablet at C.6. [CRD-ENTITYTILE-004]
-- **D4 — keypad in the tile** (size L, lock with `code_format`): at S and M the tap opens HA's more-info instead. Drawn at C.2 as a tall L tile (about 340 px); the alternative, a sheet over the panel, belongs to the panel elements that come later.
+- **D4 — keypad in the tile** (size L, lock with `code_format`): at S and M the tap opens HA's more-info instead. Drawn at C.2 as a tall L tile (about 340 px), kept at G2; the alternative, a sheet over the panel, belongs to the panel elements that come later.
 
 ## Requirements [MET-045]
 Defined in `requirements/cards/entity-tile.yaml` and approved **by ID** at G1; the tests of C.4 and C.5 name these IDs.
@@ -145,7 +147,7 @@ Defined in `requirements/cards/entity-tile.yaml` and approved **by ID** at G1; t
 
 ## Gates
 - [x] G1 spec and requirements approved (by ID) — owner, 2026-12-07; D1–D4 accepted as proposed [MET-019]
-- [ ] G2 mockups approved — neumorphic [ ] (also with `frame: none`; no image, bright and dark fixture) [MET-020]
+- [x] G2 mockups approved — neumorphic [x] (owner, 2026-12-07: "go with your recommendations") (also with `frame: none`; no image, bright and dark fixture) [MET-020]
 - [ ] G3 logic tests green (each test named `[ID] …`) [MET-022]
 - [ ] G4 visual tests green (each test named `[ID] …`) — neumorphic [ ] (`frame: none` readable; both fixtures) [MET-023]
 - [ ] G5 HA test passed — neumorphic [ ] (first card: also the GlassHome baseline, PERF-011) [MET-024]
